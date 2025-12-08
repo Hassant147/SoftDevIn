@@ -1,12 +1,11 @@
 import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { FaArrowRight, FaExternalLinkAlt, FaGithub } from 'react-icons/fa';
+import { FaArrowRight, FaExternalLinkAlt } from 'react-icons/fa';
 import { caseStudies } from '../export';
 
 import SeoWrapper from '../components/SeoWrapper';
 import SchemaJsonLd from '../components/SchemaJsonLd';
-import OptimizedImage from '../components/OptimizedImage';
 import SectionLabel from '../components/SectionLabel';
 import SectionTitle from '../components/SectionTitle';
 
@@ -84,31 +83,41 @@ const Work = () => {
                                 transition={{ duration: 0.6 }}
                                 className={`flex flex-col ${index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-12 items-center`}
                             >
-                                {/* Image Side */}
+                                {/* Visual Side (stylized metrics panel) */}
                                 <div className="w-full lg:w-1/2">
-                                    <div className="relative rounded-2xl overflow-hidden shadow-2xl shadow-slate-200 group">
-                                        <OptimizedImage
-                                            src={project.image}
-                                            alt={`${project.title} - ${project.category} case study screenshot`}
-                                            className="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700"
-                                            aspectRatio={16 / 10}
-                                        />
-                                        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-8">
-                                            <div className="flex gap-4">
-                                                <a
-                                                    href={project.demoLink}
-                                                    className="p-3 bg-white/10 backdrop-blur-md rounded-full text-white hover:bg-white hover:text-slate-900 transition-all"
-                                                    aria-label={`View ${project.title} demo`}
-                                                >
-                                                    <FaExternalLinkAlt />
-                                                </a>
-                                                <a
-                                                    href={project.repoLink}
-                                                    className="p-3 bg-white/10 backdrop-blur-md rounded-full text-white hover:bg-white hover:text-slate-900 transition-all"
-                                                    aria-label={`View ${project.title} source code`}
-                                                >
-                                                    <FaGithub />
-                                                </a>
+                                    <div className="relative rounded-3xl overflow-hidden bg-white border border-slate-200 shadow-xl">
+                                        <div className="relative p-6 sm:p-7 flex flex-col gap-5">
+                                            <div className="flex flex-wrap items-center gap-3">
+                                                <span className="text-xs uppercase tracking-[0.18em] font-semibold bg-slate-100 text-slate-700 px-3 py-1 rounded-full">
+                                                    {project.category}
+                                                </span>
+                                                <span className="text-xs uppercase tracking-[0.18em] font-semibold bg-slate-50 text-slate-600 px-3 py-1 rounded-full border border-slate-200 flex items-center gap-2">
+                                                    <FaExternalLinkAlt className="w-3 h-3" />
+                                                    Live
+                                                </span>
+                                            </div>
+
+                                            <div className="grid sm:grid-cols-2 gap-3">
+                                                <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                                                    <p className="text-[11px] uppercase tracking-[0.16em] font-semibold text-slate-500">Impact</p>
+                                                    <p className="text-sm sm:text-base font-medium leading-snug mt-2 text-slate-900">
+                                                        {project.impact}
+                                                    </p>
+                                                </div>
+                                                <div className="bg-white border border-slate-200 rounded-2xl p-4">
+                                                    <p className="text-[11px] uppercase tracking-[0.16em] font-semibold text-slate-500">Stack</p>
+                                                    <p className="text-sm sm:text-base font-medium leading-snug mt-2 text-slate-800">
+                                                        {project.technologies.slice(0, 4).join(' • ')}
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div className="flex flex-wrap gap-2">
+                                                {project.technologies.slice(0, 6).map((tech, i) => (
+                                                    <span key={i} className="text-[11px] font-semibold text-slate-700 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">
+                                                        {tech}
+                                                    </span>
+                                                ))}
                                             </div>
                                         </div>
                                     </div>
