@@ -202,6 +202,7 @@ Estimated score: **92 / 100**
 - Replace default `opengraph-image.png` and `twitter-image.png` with final branded assets.
 - If blog posts get unique hero images, add `ogImage` per post in `blogPosts` for richer sharing.
 - (Optional) Update docs (`README.md`, `SEO_NOTES.md`) that still mention Vite.
+- Security hygiene: keep `.env` and `.next/` out of git; rotate/restrict any leaked API keys.
 
 ## Deployment Notes (Vercel)
 
