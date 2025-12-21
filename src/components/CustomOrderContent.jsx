@@ -121,13 +121,13 @@ const CustomOrderContent = () => {
                         {/* Form Card */}
                         <div className="bg-white border border-slate-200 rounded-3xl shadow-lg p-6 md:p-8">
                             {/* Stepper */}
-                            <div className="flex items-center gap-4 mb-8">
+                            <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-8">
                                 {steps.map((item, idx) => {
                                     const active = step === item.id;
                                     const done = step > item.id;
                                     return (
                                         <React.Fragment key={item.id}>
-                                            <div className="flex items-center gap-3">
+                                            <div className="flex items-center gap-3 w-full sm:w-auto">
                                                 <div
                                                     className={`w-11 h-11 rounded-full flex items-center justify-center text-sm font-bold ${done ? 'bg-primary-600 text-white' : active ? 'border-2 border-primary-600 text-primary-700' : 'border border-slate-200 text-slate-500'
                                                         }`}
@@ -137,7 +137,7 @@ const CustomOrderContent = () => {
                                                 <span className={`text-sm font-semibold ${active ? 'text-primary-700' : 'text-slate-500'}`}>{item.label}</span>
                                             </div>
                                             {idx < totalSteps - 1 && (
-                                                <div className="flex-1 h-px bg-slate-200">
+                                                <div className="hidden sm:block flex-1 h-px bg-slate-200">
                                                     <div
                                                         className="h-px bg-primary-600 transition-all duration-500"
                                                         style={{ width: step > item.id ? '100%' : '0%' }}
@@ -309,11 +309,11 @@ const CustomOrderContent = () => {
                             </AnimatePresence>
 
                             {/* Navigation */}
-                            <div className="mt-10 flex justify-between gap-3">
+                            <div className="mt-10 flex flex-col sm:flex-row sm:justify-between gap-3">
                                 <button
                                     onClick={handleBack}
                                     disabled={step === 1}
-                                    className={`inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold border transition-all ${step === 1
+                                    className={`inline-flex w-full sm:w-auto items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold border transition-all ${step === 1
                                         ? 'border-slate-200 text-slate-400 cursor-not-allowed bg-slate-50'
                                         : 'border-slate-300 text-slate-800 hover:border-primary-600 hover:text-primary-700 hover:-translate-y-0.5'
                                         }`}
@@ -325,7 +325,7 @@ const CustomOrderContent = () => {
                                     <button
                                         onClick={handleNext}
                                         disabled={!isStepValid()}
-                                        className={`inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all ${!isStepValid()
+                                        className={`inline-flex w-full sm:w-auto items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all ${!isStepValid()
                                             ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
                                             : 'bg-gradient-to-r from-primary-500 to-primary-700 text-white hover:-translate-y-0.5 shadow-lg shadow-primary-500/40'
                                             }`}
@@ -336,7 +336,7 @@ const CustomOrderContent = () => {
                                     <button
                                         onClick={handleSubmit}
                                         disabled={!isStepValid()}
-                                        className={`inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all ${!isStepValid()
+                                        className={`inline-flex w-full sm:w-auto items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all ${!isStepValid()
                                             ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
                                             : 'bg-gradient-to-r from-primary-500 to-primary-700 text-white hover:-translate-y-0.5 shadow-lg shadow-primary-500/40'
                                             }`}
