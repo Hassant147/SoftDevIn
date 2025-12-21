@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+
+Host: https://softdevin.com
+Sitemap: https://softdevin.com/sitemap.xml

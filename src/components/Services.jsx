@@ -1,6 +1,6 @@
 // Services.jsx
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { servicesinfo } from '../export';
 import { motion } from 'framer-motion';
 import { FiArrowRight, FiArrowUpRight } from 'react-icons/fi';
@@ -177,7 +177,7 @@ const Services = () => {
                     transition={{ duration: 0.6, delay: 0.4 }}
                 >
                     <Link
-                        to="/work"
+                        href="/work"
                         className="group inline-flex items-center gap-3 px-6 py-4 rounded-2xl border-2 border-slate-200 bg-white text-slate-900 font-semibold hover:border-primary-300 hover:shadow-lg hover:shadow-primary-100/50 hover:-translate-y-0.5 transition-all duration-300"
                     >
                         <span>See our case studies</span>
@@ -187,7 +187,7 @@ const Services = () => {
                     </Link>
 
                     <Link
-                        to="/custom-order"
+                        href="/custom-order"
                         className="group inline-flex items-center gap-3 px-6 py-4 rounded-2xl text-white font-semibold hover:-translate-y-0.5 transition-all duration-300 bg-gradient-to-r from-primary-500 to-primary-700 shadow-lg shadow-primary-500/30"
                     >
                         <span>Start your project</span>

@@ -1,7 +1,8 @@
+'use client';
+
 import React from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { FaArrowUp } from "react-icons/fa";
-import logo from "../assets/web-logo.svg";
 
 const Footer = () => {
   return (
@@ -11,10 +12,10 @@ const Footer = () => {
           <div className="flex flex-col gap-10">
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
               <div className="flex items-center gap-3">
-                <img src={logo} alt="SoftDevIn logo" className="h-10 w-auto" />
+                <img src="/web-logo.svg" alt="SoftDevIn logo" className="h-10 w-auto" width="150" height="40" />
               </div>
               <Link
-                to="/custom-order"
+                href="/custom-order"
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary-500 to-primary-700 text-white px-5 py-3 text-sm font-semibold transition-transform hover:-translate-y-0.5 shadow-md"
               >
                 Start a project
@@ -32,11 +33,11 @@ const Footer = () => {
               <div className="space-y-3">
                 <h4 className="text-sm font-semibold text-slate-900 uppercase tracking-[0.14em]">Company</h4>
                 <div className="flex flex-col gap-2 text-sm text-slate-600">
-                  <Link to="/blog" className="hover:text-primary-700">Blog</Link>
-                  <Link to="/about" className="hover:text-primary-700">About</Link>
-                  <Link to="/careers" className="hover:text-primary-700">Careers</Link>
-                  <Link to="/technologies" className="hover:text-primary-700">Technologies</Link>
-                  <Link to="/custom-order" className="hover:text-primary-700">Get started</Link>
+                  <Link href="/blog" className="hover:text-primary-700">Blog</Link>
+                  <Link href="/about" className="hover:text-primary-700">About</Link>
+                  <Link href="/careers" className="hover:text-primary-700">Careers</Link>
+                  <Link href="/technologies" className="hover:text-primary-700">Technologies</Link>
+                  <Link href="/custom-order" className="hover:text-primary-700">Get started</Link>
                 </div>
               </div>
 

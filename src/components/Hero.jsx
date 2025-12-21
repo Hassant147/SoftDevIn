@@ -1,6 +1,6 @@
 // src/components/Hero.jsx - Updated for routing
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 
 const heroStats = [
     { label: 'Clients shipped for', value: '20+' },
@@ -32,13 +32,13 @@ const Hero = () => {
 
                         <div className="flex flex-wrap gap-3">
                             <Link
-                                to="/custom-order"
+                                href="/custom-order"
                                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary-500 to-primary-700 text-white px-5 py-3 text-sm font-semibold transition-transform hover:-translate-y-0.5 shadow-md"
                             >
                                 Request Consultation
                             </Link>
                             <Link
-                                to="/work"
+                                href="/work"
                                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-900 transition-colors hover:bg-slate-100"
                             >
                                 View Case Studies

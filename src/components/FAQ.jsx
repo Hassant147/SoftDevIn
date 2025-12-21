@@ -1,3 +1,4 @@
+'use client';
 /**
  * FAQ Component with FAQPage Schema
  * 
@@ -6,7 +7,8 @@
  */
 import React, { useState } from 'react';
 import { FiChevronDown, FiHelpCircle } from 'react-icons/fi';
-import SchemaJsonLd from './SchemaJsonLd';
+import { toJsonLd } from '../lib/seo';
+// import SchemaJsonLd from './SchemaJsonLd';
 
 const faqData = [
     {
@@ -57,6 +59,7 @@ const FAQItem = ({ question, answer, isOpen, onClick }) => (
     </div>
 );
 
+
 const FAQ = ({
     title = "Frequently Asked Questions",
     subtitle = "Answers to common questions about working with us.",
@@ -81,7 +84,12 @@ const FAQ = ({
 
     return (
         <section className={`py-16 ${className}`} aria-labelledby="faq-heading">
-            {showSchema && <SchemaJsonLd schema={faqSchema} />}
+            {showSchema && (
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: toJsonLd(faqSchema) }}
+                />
+            )}
 
             <div className="content-container max-w-3xl mx-auto">
                 <div className="text-center mb-10">

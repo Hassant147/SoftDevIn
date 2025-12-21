@@ -1,10 +1,15 @@
-// src/components/Header.jsx - Updated for React Router
+'use client';
+
+// src/components/Header.jsx - Updated for Next.js
 import React, { useState } from 'react';
-import { NavLink, Link } from 'react-router-dom';
-import logo from '../assets/web-logo.svg';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+// import logo from '../assets/web-logo.svg'; // Removed for Next.js best practices
+// Import Image if we want to optimize later, but generic img is fine for now with unoptimized config
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   const toggleMenu = () => setIsMenuOpen((prev) => !prev);
   const closeMenu = () => setIsMenuOpen(false);
@@ -21,35 +26,36 @@ const Header = () => {
 
   return (
     <header className="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-200 shadow-sm">
-      <div className="content-container">
-        <nav className="flex items-center justify-between px-2 sm:px-4 py-2">
-          <Link to="/" className="flex items-center gap-3">
-            <img src={logo} alt="SoftDevIn Logo" className="h-9 w-auto" />
+      <div className="w-full max-w-[1200px] mx-auto px-4 md:px-6">
+        <nav className="flex items-center justify-between py-2">
+          <Link href="/" className="flex items-center gap-3">
+            <img src="/web-logo.svg" alt="SoftDevIn Logo" className="h-9 w-auto" width="150" height="40" />
             {/* <span className="hidden sm:inline-flex text-sm font-semibold text-slate-900 tracking-wide">
               SoftDevIn
             </span> */}
           </Link>
 
           <ul className="hidden lg:flex items-center gap-2">
-            {navItems.map(({ link, path }) => (
-              <NavLink
-                key={path}
-                to={path}
-                className={({ isActive }) =>
-                  `px-3 py-2 text-sm font-semibold transition-colors border-b-2 ${isActive
+            {navItems.map(({ link, path }) => {
+              const isActive = pathname === path;
+              return (
+                <Link
+                  key={path}
+                  href={path}
+                  className={`px-3 py-2 text-sm font-semibold transition-colors border-b-2 ${isActive
                     ? 'text-slate-900 border-primary-500'
                     : 'text-slate-600 border-transparent hover:text-slate-900 hover:border-primary-200'
-                  }`
-                }
-              >
-                {link}
-              </NavLink>
-            ))}
+                    }`}
+                >
+                  {link}
+                </Link>
+              );
+            })}
           </ul>
 
           <div className="flex items-center gap-3">
             <Link
-              to="/custom-order"
+              href="/custom-order"
               className="hidden md:inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-primary-500 to-primary-700 text-white px-4 py-2 text-sm font-semibold transition-transform hover:-translate-y-0.5 shadow-md"
             >
               Start project
@@ -77,19 +83,20 @@ const Header = () => {
         {isMenuOpen && (
           <div className="lg:hidden mt-2 rounded-2xl border border-slate-200 bg-white shadow-lg backdrop-blur-xl overflow-hidden">
             <ul className="flex flex-col divide-y divide-slate-200">
-              {navItems.map(({ link, path }) => (
-                <NavLink
-                  key={path}
-                  to={path}
-                  onClick={closeMenu}
-                  className={({ isActive }) =>
-                    `px-4 py-3 text-sm font-semibold transition-colors ${isActive ? 'bg-primary-50 text-primary-700' : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
-                    }`
-                  }
-                >
-                  {link}
-                </NavLink>
-              ))}
+              {navItems.map(({ link, path }) => {
+                const isActive = pathname === path;
+                return (
+                  <Link
+                    key={path}
+                    href={path}
+                    onClick={closeMenu}
+                    className={`px-4 py-3 text-sm font-semibold transition-colors ${isActive ? 'bg-primary-50 text-primary-700' : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
+                      }`}
+                  >
+                    {link}
+                  </Link>
+                );
+              })}
             </ul>
           </div>
         )}

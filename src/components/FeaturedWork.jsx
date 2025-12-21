@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { FaArrowRight, FaExternalLinkAlt } from 'react-icons/fa';
 import { caseStudies } from '../export';
 import SectionLabel from './SectionLabel';
@@ -82,7 +82,7 @@ const FeaturedWork = () => {
                                 </div>
 
                                 <Link
-                                    to="/work"
+                                    href="/work"
                                     className="inline-flex items-center gap-2 text-primary-700 font-semibold hover:text-primary-600 transition-colors mt-auto"
                                 >
                                     Read the case study
@@ -95,7 +95,7 @@ const FeaturedWork = () => {
 
                 <div className="flex justify-center">
                     <Link
-                        to="/work"
+                        href="/work"
                         className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-primary-500 to-primary-700 text-white font-semibold shadow-lg shadow-primary-200/60 hover:-translate-y-0.5 transition-transform"
                     >
                         View all case studies
