@@ -5,14 +5,14 @@ import { SITE_URL, toJsonLd } from '../lib/seo';
 
 export const metadata = {
     title: 'Custom Software Development & AI Solutions Agency',
-    description: 'SoftDevIn is a premier software development agency specializing in React, AI solutions, mobile apps, and enterprise software. We build scalable digital products.',
+    description: 'Technology-agnostic custom software development agency delivering web, mobile, and AI products. SoftDevIn builds scalable solutions across any stack.',
     keywords: 'software development, react agency, ai solutions, mobile app development, enterprise software',
     alternates: {
         canonical: '/',
     },
     openGraph: {
         title: 'Custom Software Development & AI Solutions Agency',
-        description: 'SoftDevIn is a premier software development agency specializing in React, AI solutions, mobile apps, and enterprise software. We build scalable digital products.',
+        description: 'Technology-agnostic custom software development agency delivering web, mobile, and AI products. SoftDevIn builds scalable solutions across any stack.',
         url: '/',
         type: 'website',
         siteName: 'SoftDevIn',
@@ -28,7 +28,7 @@ export const metadata = {
     twitter: {
         card: 'summary_large_image',
         title: 'Custom Software Development & AI Solutions Agency',
-        description: 'SoftDevIn is a premier software development agency specializing in React, AI solutions, mobile apps, and enterprise software. We build scalable digital products.',
+        description: 'Technology-agnostic custom software development agency delivering web, mobile, and AI products. SoftDevIn builds scalable solutions across any stack.',
         images: ['/twitter-image.png'],
     },
 };

@@ -12,13 +12,13 @@ export const metadata = {
         default: 'SoftDevIn - Custom Software Development & AI Solutions',
         template: '%s | SoftDevIn',
     },
-    description: 'SoftDevIn is a premier software development agency specializing in React, AI solutions, mobile apps, and enterprise software.',
+    description: 'Technology-agnostic custom software development agency delivering web, mobile, and AI products. SoftDevIn builds scalable solutions across any stack.',
     alternates: {
         canonical: SITE_URL,
     },
     openGraph: {
         title: 'SoftDevIn - Custom Software Development & AI Solutions',
-        description: 'SoftDevIn is a premier software development agency specializing in React, AI solutions, mobile apps, and enterprise software.',
+        description: 'Technology-agnostic custom software development agency delivering web, mobile, and AI products. SoftDevIn builds scalable solutions across any stack.',
         siteName: 'SoftDevIn',
         url: SITE_URL,
         type: 'website',
@@ -34,7 +34,7 @@ export const metadata = {
     twitter: {
         card: 'summary_large_image',
         title: 'SoftDevIn - Custom Software Development & AI Solutions',
-        description: 'SoftDevIn is a premier software development agency specializing in React, AI solutions, mobile apps, and enterprise software.',
+        description: 'Technology-agnostic custom software development agency delivering web, mobile, and AI products. SoftDevIn builds scalable solutions across any stack.',
         images: ['/twitter-image.png'],
     },
     robots: {
@@ -54,7 +54,7 @@ export default function RootLayout({ children }) {
         url: SITE_URL,
         logo: `${SITE_URL}/web-logo1.svg`,
         description:
-            'SoftDevIn is a premier software development agency specializing in React, AI solutions, mobile apps, and enterprise software.',
+            'Technology-agnostic custom software development agency delivering web, mobile, and AI products. SoftDevIn builds scalable solutions across any stack.',
         sameAs: ['https://www.linkedin.com/company/softdevin', 'https://twitter.com/softdevin'],
         address: {
             '@type': 'PostalAddress',
