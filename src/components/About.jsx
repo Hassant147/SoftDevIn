@@ -11,6 +11,8 @@ const SERVICE_LINKS = [
     ['cloud-devops', 'Cloud, DevOps and modernization'],
     ['dedicated-development-teams', 'Dedicated development teams'],
     ['ecommerce-development', 'E-commerce development'],
+    ['app-rescue-and-code-audit', 'App rescue and code audit'],
+    ['spreadsheet-and-access-replacement', 'Spreadsheet and Access replacement'],
 ];
 
 const pillars = [

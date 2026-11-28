@@ -1,6 +1,6 @@
 # SoftDevIn
 
-> SoftDevIn is a software agency based in Gulberg Greens, Islamabad, Pakistan, taking on remote projects from other countries. Its services cover custom software, AI and machine learning, mobile apps, cloud and DevOps, e-commerce and dedicated development teams.
+> SoftDevIn is a software agency based in Gulberg Greens, Islamabad, Pakistan, taking on remote projects from other countries. Its services cover custom software, AI and machine learning, mobile apps, cloud and DevOps, e-commerce, dedicated development teams, app rescue and code audits, and spreadsheet and Access replacement.
 
 ## Services
 
@@ -11,12 +11,27 @@
 - [Cloud, DevOps and legacy modernization](https://www.softdevin.com/services/cloud-devops): AWS, Azure and GCP, infrastructure as code, containers and CI/CD
 - [Dedicated development teams](https://www.softdevin.com/services/dedicated-development-teams): dedicated teams and staff augmentation
 - [E-commerce development](https://www.softdevin.com/services/ecommerce-development): Shopify, WordPress and custom commerce platforms
+- [App rescue and code audit](https://www.softdevin.com/services/app-rescue-and-code-audit): audit and takeover of stalled or AI-built apps
+- [Spreadsheet and Access replacement](https://www.softdevin.com/services/spreadsheet-and-access-replacement): web applications that replace business-critical files
+
+## Working with us from abroad (remote; no offices outside Pakistan)
+
+- [USA](https://www.softdevin.com/regions/usa)
+- [UK and Europe](https://www.softdevin.com/regions/uk-europe)
+- [Australia](https://www.softdevin.com/regions/australia)
+- [UAE, Saudi Arabia, Qatar, Oman and Kuwait](https://www.softdevin.com/regions/gulf)
+
+## Sample demos (made-up data, not client projects)
+
+- [Booking app demo](https://www.softdevin.com/demos/booking-app)
+- [Document assistant demo](https://www.softdevin.com/demos/document-assistant)
+- [Fleet tracking demo](https://www.softdevin.com/demos/fleet-tracking)
 
 ## Main pages
 
 - [Home](https://www.softdevin.com/): company overview
 - [About](https://www.softdevin.com/about): company background and values
-- [Work](https://www.softdevin.com/work): illustrative example projects (not client work)
+- [Work](https://www.softdevin.com/work): illustrative medium, advanced and expert project blueprints (not client work)
 - [Technologies](https://www.softdevin.com/technologies): the technology stack
 - [Blog](https://www.softdevin.com/blog): articles
 - [Careers](https://www.softdevin.com/careers): careers information

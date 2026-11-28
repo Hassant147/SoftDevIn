@@ -128,7 +128,7 @@ export const services = [
           'Priorities can be reordered between 2-week sprints. A change that adds scope can affect timeline or cost, so discuss that before the work starts.',
       },
     ],
-    related: ['cloud-devops', 'dedicated-development-teams', 'ai-development'],
+    related: ['app-rescue-and-code-audit', 'spreadsheet-and-access-replacement', 'cloud-devops'],
   },
   {
     slug: 'ai-development',
@@ -518,6 +518,168 @@ export const services = [
       },
     ],
     related: ['custom-software-development', 'cloud-devops', 'ai-development'],
+  },
+  {
+    slug: 'app-rescue-and-code-audit',
+    name: 'App rescue and code audit',
+    metaTitle: 'App Rescue and Code Audit Services',
+    metaDescription:
+      'Take over an app whose developer has left, or find the risks in an AI-built app before real users rely on it. A paid code audit first, then a fix-or-rebuild plan.',
+    updated: '2026-11-29',
+    summary: 'A code audit and takeover for stalled projects and for apps built with AI tools that now need to be dependable.',
+    intro:
+      'Maybe the developer has gone, or an app built with AI tools such as Lovable, Bolt or Cursor works in a demo and worries you in production. We start with a paid code audit, so you know what you have before deciding whether to fix it or rebuild it.',
+    audience: [
+      'Founders whose developer or agency has stopped responding.',
+      'Teams with an AI-built prototype that real customers are about to use.',
+      'Owners of an app nobody dares to change.',
+      'Buyers who want a second opinion before paying for a rebuild.',
+    ],
+    problems: [
+      {
+        title: 'Nobody knows how it works',
+        text: 'There is no documentation, setup is a mystery and each change risks breaking something else.',
+      },
+      {
+        title: 'Security was never checked',
+        text: 'Access rules, secret keys and input handling may have been left at whatever made the demo work.',
+      },
+      {
+        title: 'Accounts are in the wrong hands',
+        text: 'Code, hosting, domains or app store listings sit in accounts you do not control.',
+      },
+    ],
+    deliverables: [
+      'A written audit covering structure, security risks, dependencies and deployment',
+      'A list of issues in order of risk, in plain language',
+      'A recommendation to fix, partly rebuild or replace, with the reasons',
+      'A setup guide so the project can be run by someone new',
+      'If you continue with us, the agreed fixes with tests around the parts they touch',
+    ],
+    tradeoffs: [
+      {
+        title: 'Fix or rebuild',
+        text: 'Fixing keeps what works and costs less at first. Rebuilding makes sense when the structure itself blocks every change. The audit is there to tell the two apart.',
+      },
+      {
+        title: 'Speed or safety',
+        text: 'Adding features to an unchecked codebase is quick until it is not. Closing security gaps first delays features and lowers the chance of an incident.',
+      },
+      {
+        title: 'What an audit is not',
+        text: 'It is a review of code and configuration. It is not a penetration test or a certification, and no review finds every flaw.',
+      },
+    ],
+    prepare: [
+      'Access to the source code, or a note of who holds it',
+      'A list of the accounts the app depends on and who controls them',
+      'What is broken, and what must keep working',
+      'Whether the app already holds real user data',
+    ],
+    engagement: {
+      discovery: 'Here we agree what the audit covers, how access is granted and how sensitive data is protected.',
+      build: 'Fixes are ordered by risk, so the most urgent problems are dealt with first.',
+      model: 'Start with the audit as a small fixed piece of work. You can take the report elsewhere or continue with us.',
+      // Replaces the shared steps: the audit is the first paid step, with no separate discovery phase.
+      steps: [
+        { title: 'Free 30-minute discovery call', text: 'We talk through the app, what is wrong and who holds access.' },
+        { title: 'Written quote for the audit', text: 'It sets out what is reviewed, the price, how access is granted and how sensitive data is protected.' },
+        { title: 'Paid audit and written report', text: 'You get the findings in order of risk and a fix, partial rebuild or replace recommendation.' },
+        { title: 'Optional fixes', text: 'If you continue with us, fixes are proposed separately and delivered in 2-week sprints with a demo.' },
+      ],
+    },
+    technologies: ['React.js', 'Next.js', 'TypeScript', 'Node.js', 'Python', 'PostgreSQL', 'Firebase', 'AWS'],
+    faqs: [
+      {
+        question: 'Can we take the audit report to another team?',
+        answer: 'Yes. The report is written so that another developer can act on it.',
+      },
+      {
+        question: 'What if we do not have access to the code?',
+        answer: 'Recovering access comes first and may need the previous developer, your agreement with them or legal advice. We can list what you need to ask for.',
+      },
+      {
+        question: 'Will you fix an app built with AI tools?',
+        answer: 'We review the code it produced like any other codebase. The audit says which parts are worth keeping and which are not.',
+      },
+    ],
+    related: ['custom-software-development', 'cloud-devops', 'mobile-app-development'],
+  },
+  {
+    slug: 'spreadsheet-and-access-replacement',
+    name: 'Spreadsheet and Access replacement',
+    metaTitle: 'Replace Spreadsheets or Access With a Web App',
+    metaDescription:
+      'Replace a shared spreadsheet or Microsoft Access database with a web application: what moves first, how data is checked and what you need to prepare.',
+    updated: '2026-11-29',
+    summary: 'Turn a business-critical spreadsheet or Access database into a web application your team can share safely.',
+    intro:
+      'A spreadsheet or Access file often ends up running the business. We replace it with a web application with user accounts and an activity history, one workflow at a time to limit disruption.',
+    audience: [
+      'Operations teams whose process lives in a file only one person understands.',
+      'Businesses that need people in different places to work on the same records.',
+      'Owners of an Access database that is slow, fragile or tied to one computer.',
+      'Teams that need an audit trail of who changed what.',
+    ],
+    problems: [
+      {
+        title: 'Several versions of the truth',
+        text: 'Copies travel by email and totals no longer agree.',
+      },
+      {
+        title: 'One person holds the knowledge',
+        text: 'Formulas and macros nobody else can read become a risk when that person is away.',
+      },
+      {
+        title: 'No permissions or history',
+        text: 'Anyone with the file can change or delete anything, and you cannot tell what happened.',
+      },
+    ],
+    deliverables: [
+      'A written map of the current process, including the rules hidden in formulas',
+      'A web application with roles, permissions and an activity history',
+      'Backups set up in your hosting account, with the proposal saying who checks them after launch',
+      'Import of existing records, with checks and a list of rows that need attention',
+      'Exports so you can still get your data out',
+      'A period of running old and new side by side before the file is retired',
+    ],
+    tradeoffs: [
+      {
+        title: 'Build or buy',
+        text: 'If a packaged product already matches your process, buy it. Build when the workarounds would cost more than the software.',
+      },
+      {
+        title: 'Everything at once or one workflow',
+        text: 'Replacing one painful workflow first shows value early and keeps the risk small. A single large switch is harder to test and to undo.',
+      },
+    ],
+    prepare: [
+      'A copy of the spreadsheet or database, with sensitive values removed or replaced',
+      'Who uses it, how often and for what',
+      'The reports you rely on',
+      'The parts that go wrong most often',
+    ],
+    engagement: {
+      discovery: 'Here we trace the process with the people who use the file and agree which workflow moves first.',
+      build: 'Each sprint ends with something your team can try with sample data.',
+      model: 'A Fixed Price Project suits a clearly bounded first workflow. A Dedicated Team suits a longer programme of replacements.',
+    },
+    technologies: ['React.js', 'Next.js', 'Node.js', 'Python', 'Django', 'Laravel', 'PostgreSQL', 'MySQL'],
+    faqs: [
+      {
+        question: 'Do we have to stop using the spreadsheet during the build?',
+        answer: 'No. Keep working as usual. Data is imported and checked near the switch, and both can run side by side for an agreed period.',
+      },
+      {
+        question: 'Can you work from a copy without real customer data?',
+        answer: 'Usually, yes. Replace names and other personal values with realistic stand-ins before sharing the file.',
+      },
+      {
+        question: 'Who owns the new application and its data?',
+        answer: 'Agree it in writing before work starts. We recommend that the hosting and database accounts are in your company’s name.',
+      },
+    ],
+    related: ['custom-software-development', 'cloud-devops', 'dedicated-development-teams'],
   },
   {
     slug: 'ecommerce-development',

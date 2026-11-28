@@ -11,7 +11,7 @@ import { trackEvent } from './AnalyticsProvider';
 import { servicesinfo } from '../export';
 import { briefSchema, submitLead, SUPPORT_EMAIL } from '../lib/contact';
 
-const serviceOptions = [...servicesinfo.map((service) => service.title), 'Not sure yet'];
+const serviceOptions = [...servicesinfo.map((service) => service.title), 'App Rescue or Audit', 'Replace a Spreadsheet', 'Not sure yet'];
 
 const baseInputClass =
   'w-full bg-white px-4 py-3 rounded-xl text-slate-900 placeholder:text-slate-400 border focus:outline-none focus:ring-2';

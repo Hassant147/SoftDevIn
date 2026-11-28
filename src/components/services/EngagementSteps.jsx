@@ -2,10 +2,10 @@ import React from 'react';
 import { engagementSteps, communicationSummary } from '../../data/services';
 
 // The numbered engagement process. `notes` adds a service-specific line under matching steps.
-const EngagementSteps = ({ notes = {} }) => (
+const EngagementSteps = ({ notes = {}, steps = engagementSteps }) => (
     <>
         <ol className="space-y-4">
-            {engagementSteps.map((step, index) => (
+            {steps.map((step, index) => (
                 <li key={step.title} className="flex gap-4 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
                     <span
                         aria-hidden="true"

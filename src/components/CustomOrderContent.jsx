@@ -29,6 +29,8 @@ const projectTypes = [
     { icon: <FiCloud />, title: 'Cloud Migration', value: 'cloud', description: 'Migrations, infra as code, and observability', color: '#7c3aed' },
     { icon: <FiShoppingBag />, title: 'E-Commerce', value: 'ecommerce', description: 'Commerce platforms built for conversion', color: '#7c3aed' },
     { icon: <FiSettings />, title: 'Enterprise System', value: 'enterprise', description: 'ERP, CRM, and mission-critical tooling', color: '#7c3aed' },
+    { icon: <FiGlobe />, title: 'App Rescue or Audit', value: 'rescue', description: 'Take over or check an existing app', color: '#7c3aed' },
+    { icon: <FiSettings />, title: 'Replace a Spreadsheet', value: 'spreadsheet', description: 'Move a file or Access database to the web', color: '#7c3aed' },
 ];
 
 const budgetRanges = [

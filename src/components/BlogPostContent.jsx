@@ -122,6 +122,21 @@ const BlogPostContent = ({ post }) => {
                     ))}
                 </div>
 
+                {post.sources?.length > 0 && (
+                    <div className="border-t border-slate-200 pt-6">
+                        <h2 className="text-lg font-semibold text-slate-900 mb-3">Sources</h2>
+                        <ul className="space-y-1 text-sm">
+                            {post.sources.map((source) => (
+                                <li key={source.url}>
+                                    <a href={source.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[24px] items-center text-primary-700 underline underline-offset-4">
+                                        {source.label}
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                )}
+
                 {post.relatedService && (
                     <p className="border-t border-slate-200 pt-6 text-sm text-slate-700">
                         Related service:{' '}
@@ -156,7 +171,7 @@ const BlogPostContent = ({ post }) => {
                 <div className="flex items-center justify-between">
                     <div>
                         <p className="text-xs uppercase tracking-[0.14em] font-semibold text-primary-700">Related reads</p>
-                        <h3 className="text-2xl font-bold text-slate-900">Keep exploring</h3>
+                        <h2 className="text-2xl font-bold text-slate-900">Keep exploring</h2>
                     </div>
                     <Link href="/blog" className="text-sm font-semibold text-primary-700 inline-flex items-center gap-1">
                         View all <FiArrowUpRight />
@@ -186,9 +201,9 @@ const BlogPostContent = ({ post }) => {
                                         {item.readTime} min
                                     </span>
                                 </div>
-                                <h4 className="text-lg font-semibold text-slate-900 group-hover:text-primary-700 transition-colors">
+                                <h3 className="text-lg font-semibold text-slate-900 group-hover:text-primary-700 transition-colors">
                                     {item.title}
-                                </h4>
+                                </h3>
                                 <p className="text-sm text-neutral-600 leading-relaxed">{item.excerpt}</p>
                                 <div className="flex items-center justify-between text-sm text-slate-600 mt-auto pt-2">
                                     <span>{formatDate(item.date)}</span>

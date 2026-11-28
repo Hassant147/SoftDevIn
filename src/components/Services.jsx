@@ -188,6 +188,8 @@ const Services = () => {
                     {[
                         ['/services/mobile-app-development', 'Mobile app development'],
                         ['/services/ecommerce-development', 'E-commerce development'],
+                        ['/services/app-rescue-and-code-audit', 'App rescue'],
+                        ['/regions', 'Working with us from abroad'],
                         ['/services', 'See all services'],
                     ].map(([href, label]) => (
                         <Link

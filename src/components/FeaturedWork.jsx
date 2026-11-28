@@ -2,13 +2,13 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { FaArrowRight } from 'react-icons/fa';
-import { exampleProjects } from '../export';
+import { projectLevels, projectsByLevel } from '../data/projects';
 import { slugify } from '../lib/slug';
 import SectionLabel from './SectionLabel';
 
 const FeaturedWork = () => {
-    // Display only the first 3 examples
-    const featuredProjects = exampleProjects.slice(0, 3);
+    // One example from each level
+    const featuredProjects = projectLevels.map((level) => ({ ...projectsByLevel(level.id)[0], levelName: level.name }));
     return (
         <section className="section-container bg-white text-slate-900 border-t border-slate-200">
             <div className="content-container space-y-8">
@@ -30,7 +30,7 @@ const FeaturedWork = () => {
                         transition={{ duration: 0.5, delay: 0.05 }}
                         className="text-slate-600 text-lg max-w-3xl"
                     >
-                        Illustrative outlines of common projects and how we would approach them. They are not past client work.
+                        Medium, advanced and expert examples of how we would approach a project. They are not past client work.
                     </motion.p>
                 </div>
 
@@ -50,7 +50,7 @@ const FeaturedWork = () => {
                                         {project.category}
                                     </span>
                                     <span className="text-[11px] font-semibold text-slate-600 px-3 py-1 rounded-full bg-slate-50 border border-slate-200 flex items-center gap-2">
-                                        Example
+                                        {project.levelName} level example
                                     </span>
                                 </div>
                                 <h3 className="text-xl font-heading font-bold leading-tight mt-3">

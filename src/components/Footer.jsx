@@ -16,6 +16,15 @@ const SERVICE_LINKS = [
   { label: "Cloud & DevOps", href: "/services/cloud-devops" },
   { label: "Dedicated teams", href: "/services/dedicated-development-teams" },
   { label: "E-commerce", href: "/services/ecommerce-development" },
+  { label: "App rescue", href: "/services/app-rescue-and-code-audit" },
+  { label: "Spreadsheet replacement", href: "/services/spreadsheet-and-access-replacement" },
+];
+
+const REGION_LINKS = [
+  { label: "USA", href: "/regions/usa" },
+  { label: "UK & Europe", href: "/regions/uk-europe" },
+  { label: "Australia", href: "/regions/australia" },
+  { label: "Gulf", href: "/regions/gulf" },
 ];
 
 const Footer = () => {
@@ -85,6 +94,13 @@ const Footer = () => {
                 </div>
               </div>
             </div>
+
+            <nav aria-label="Regions" className="border-t border-slate-200 pt-6 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-slate-600">
+              <Link href="/regions" className={`${linkTap} font-semibold text-slate-900 hover:text-primary-700`}>Working with us from abroad</Link>
+              {REGION_LINKS.map(({ label, href }) => (
+                <Link key={href} href={href} className={`${linkTap} hover:text-primary-700`}>{label}</Link>
+              ))}
+            </nav>
 
             <div className="border-t border-slate-200 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-slate-500">
               <span>© {new Date().getFullYear()} SoftDevIn. All rights reserved.</span>

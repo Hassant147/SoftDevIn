@@ -10,7 +10,7 @@ import { SITE_URL, toJsonLd, createBreadcrumbs } from '../../lib/seo';
 
 const title = 'Software Development Services';
 const description =
-    'SoftDevIn software development services: custom software, AI, mobile apps, cloud and DevOps, e-commerce and dedicated development teams.';
+    'SoftDevIn services: custom software, AI, mobile apps, cloud, e-commerce, dedicated teams, app rescue and spreadsheet or Access replacement.';
 
 export const metadata = {
     title,

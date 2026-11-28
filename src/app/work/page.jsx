@@ -1,12 +1,12 @@
 import React from 'react';
 import WorkContent from '../../components/WorkContent';
-import { exampleProjects } from '../../export';
+import { exampleProjects } from '../../data/projects';
 import { SITE_URL, toJsonLd, createBreadcrumbs } from '../../lib/seo';
 import { slugify } from '../../lib/slug';
 
 export const metadata = {
-    title: 'Example Software, App & AI Projects',
-    description: "Example project outlines for an AI assistant, booking app, online store and internal dashboard, showing how SoftDevIn would scope and build them.",
+    title: 'Software Project Examples by Complexity',
+    description: "Medium, advanced and expert software project examples: apps, SaaS, AI and modernization, with architecture, hard parts and timeframes. Not client work.",
     keywords: [
         'example software projects',
         'AI document assistant project',
@@ -18,8 +18,8 @@ export const metadata = {
         canonical: '/work',
     },
     openGraph: {
-        title: 'Example Software, App & AI Projects | SoftDevIn',
-        description: "Example project outlines for an AI assistant, booking app, online store and internal dashboard, showing how SoftDevIn would scope and build them.",
+        title: 'Software Project Examples by Complexity | SoftDevIn',
+        description: "Medium, advanced and expert software project examples: apps, SaaS, AI and modernization, with architecture, hard parts and timeframes. Not client work.",
         url: '/work',
         type: 'website',
         siteName: 'SoftDevIn',
@@ -34,8 +34,8 @@ export const metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Example Software, App & AI Projects | SoftDevIn',
-        description: "Example project outlines for an AI assistant, booking app, online store and internal dashboard, showing how SoftDevIn would scope and build them.",
+        title: 'Software Project Examples by Complexity | SoftDevIn',
+        description: "Medium, advanced and expert software project examples: apps, SaaS, AI and modernization, with architecture, hard parts and timeframes. Not client work.",
         images: ['/twitter-image.png'],
     },
 };
@@ -46,7 +46,7 @@ export default function Page() {
         '@type': 'CollectionPage',
         name: 'SoftDevIn example projects',
         description:
-            'Illustrative project outlines showing how SoftDevIn would scope and build common software projects. They are not past client work.',
+            'Illustrative project blueprints at medium, advanced and expert level showing how SoftDevIn would design and deliver them. They are not past client work.',
         url: `${SITE_URL}/work`,
         mainEntity: {
             '@type': 'ItemList',

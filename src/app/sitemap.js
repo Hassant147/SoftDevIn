@@ -1,5 +1,7 @@
 import { blogPosts } from '../data/blogPosts';
 import { services } from '../data/services';
+import { regions } from '../data/regions';
+import { demos } from '../data/demos';
 import { SITE_URL } from '../lib/seo';
 
 export default function sitemap() {
@@ -34,6 +36,30 @@ export default function sitemap() {
         })),
     ];
 
+    const latestRegionUpdate = regions.map((region) => region.updated).sort().at(-1);
+
+    const regionRoutes = [
+        {
+            url: `${SITE_URL}/regions`,
+            lastModified: new Date(latestRegionUpdate),
+            changeFrequency: 'monthly',
+            priority: 0.7,
+        },
+        ...regions.map((region) => ({
+            url: `${SITE_URL}/regions/${region.slug}`,
+            lastModified: new Date(region.updated),
+            changeFrequency: 'monthly',
+            priority: 0.7,
+        })),
+    ];
+
+    const demoRoutes = demos.map((demo) => ({
+        url: `${SITE_URL}/demos/${demo.slug}`,
+        lastModified: new Date(demo.updated),
+        changeFrequency: 'monthly',
+        priority: 0.6,
+    }));
+
     const blogRoutes = blogPosts.map((post) => ({
         url: `${SITE_URL}/blog/${post.slug}`,
         lastModified: new Date(post.date),
@@ -41,5 +67,5 @@ export default function sitemap() {
         priority: 0.7,
     }));
 
-    return [...staticRoutes, ...serviceRoutes, ...blogRoutes];
+    return [...staticRoutes, ...serviceRoutes, ...regionRoutes, ...demoRoutes, ...blogRoutes];
 }

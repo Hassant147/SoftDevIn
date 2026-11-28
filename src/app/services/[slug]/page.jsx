@@ -69,7 +69,7 @@ export default async function Page({ params }) {
         description: service.metaDescription,
         url,
         provider: { '@id': `${SITE_URL}/#organization` },
-        areaServed: ['US', 'GB', 'PK'],
+        areaServed: ['US', 'GB', 'EU', 'AU', 'AE', 'SA', 'QA', 'OM', 'KW', 'PK'],
     };
 
     const breadcrumbSchema = createBreadcrumbs([

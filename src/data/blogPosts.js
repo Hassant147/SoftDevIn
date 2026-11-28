@@ -10,8 +10,200 @@ export const getAuthorSchema = (author) =>
     : { '@type': 'Person', name: author };
 
 // Optional per post: `relatedService` ({ slug, label }) links to /services/<slug>,
-// and a section may add `paragraphs` (array) after its `paragraph`.
+// a section may add `paragraphs` (array) after its `paragraph`, and a post may list
+// `sources` ({ label, url }) for the facts it states.
 export const blogPosts = [
+  {
+    slug: 'outsourcing-software-development-pakistan-checklist',
+    title: 'Outsourcing to Pakistan: A Buyer’s Checklist',
+    seoTitle: 'Outsourcing Software to Pakistan: Checklist',
+    category: 'Delivery',
+    date: '2026-11-29',
+    readTime: 5,
+    author: TEAM_AUTHOR,
+    heroGradient: 'linear-gradient(135deg, rgba(93,224,230,0.22), rgba(128,40,255,0.2))',
+    excerpt: 'What to check and put in writing before you hire a software team in Pakistan, from time overlap to data safeguards and account ownership.',
+    seoDescription: 'A checklist for hiring a software team in Pakistan: time difference, data transfer safeguards, code and account ownership, contract terms and red flags.',
+    tags: ['Outsourcing', 'Contracts', 'Data protection'],
+    relatedService: { slug: 'dedicated-development-teams', label: 'Dedicated development teams' },
+    keyPoints: [
+      'Put ownership of code and accounts in writing before any work starts.',
+      'Decide what data the team may see, then arrange the safeguard it needs.',
+      'Judge the team on a small paid task before a large commitment.',
+    ],
+    sections: [
+      {
+        heading: 'Disclosure first',
+        paragraph: 'We are a software agency in Pakistan, so we have an interest here. Use this list on us as much as on anyone else.',
+      },
+      {
+        heading: 'Time and communication',
+        paragraph: 'Pakistan is UTC+5 all year. The clock difference is small with the Gulf, though weekends differ, manageable with Europe, falls in the afternoon for eastern Australia and leaves very little overlap with the United States.',
+        bullets: [
+          'Which hours is someone available to talk, in your time zone?',
+          'Where are decisions and progress written down?',
+          'Who is your named contact, and who covers when they are away?',
+          'How does the team keep working through internet or power disruption?',
+        ],
+      },
+      {
+        heading: 'Data protection',
+        paragraph: 'Pakistan is not on the European Commission’s adequacy list, so personal data from the EU normally needs Standard Contractual Clauses. Pakistan is not covered by UK adequacy arrangements either, so UK personal data normally needs its own safeguard, such as the International Data Transfer Agreement or Addendum. Other places have their own transfer rules.',
+        bullets: [
+          'Can the work be done with test data?',
+          'If live data is needed, who has access and how is it removed afterwards?',
+          'Which safeguard or data processing terms will both sides sign?',
+        ],
+      },
+      {
+        heading: 'Ownership and contract',
+        paragraph: 'Enforcing a contract across borders is harder than at home, so prevention matters more.',
+        bullets: [
+          'Assignment of code and designs to you, including from each person who writes them',
+          'Repository, cloud, domain and app store accounts created in your company’s name',
+          'For fixed-price work, payments tied to working software you can run; for time-based work, a notice period, regular demos and access to the code as it is written',
+          'Governing law, dispute process, notice period and handover duties',
+        ],
+      },
+      {
+        heading: 'Red flags',
+        paragraph: 'Any of these is a reason to slow down.',
+        bullets: [
+          'Client names, reviews or results that cannot be checked',
+          'A price before anyone has asked what you need',
+          'No video call with the people who will do the work',
+          'Reluctance to put code in your own repository',
+        ],
+      },
+    ],
+    sources: [
+      { label: 'European Commission adequacy decisions', url: 'https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en' },
+      { label: 'European Commission Standard Contractual Clauses', url: 'https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/standard-contractual-clauses-scc_en' },
+      { label: 'GOV.UK: the UK approach to international data transfers', url: 'https://www.gov.uk/government/publications/uk-approach-to-international-data-transfers/international-data-transfers-building-trust-delivering-growth-and-firing-up-innovation' },
+    ],
+  },
+  {
+    slug: 'gulf-payment-gateways-online-stores',
+    title: 'Payment Gateways for Gulf Online Stores',
+    seoTitle: 'KNET, mada, QPay and Thawani for Online Stores',
+    category: 'E-commerce',
+    date: '2026-11-29',
+    readTime: 4,
+    author: TEAM_AUTHOR,
+    heroGradient: 'linear-gradient(135deg, rgba(128,40,255,0.16), rgba(15,23,42,0.5))',
+    excerpt: 'Local cards matter in the Gulf. What to know about KNET, mada, QPay, Thawani and UAE options before you plan a checkout.',
+    seoDescription: 'Planning a Gulf checkout? Notes on KNET in Kuwait, mada in Saudi Arabia, QPay in Qatar, Thawani in Oman and UAE options, plus what to test before launch.',
+    tags: ['Payments', 'E-commerce', 'Gulf'],
+    relatedService: { slug: 'ecommerce-development', label: 'E-commerce development' },
+    keyPoints: [
+      'Choose the gateway from the markets you sell in, not from habit.',
+      'Open the merchant account in your company’s name early.',
+      'Test refunds and failed payments, not only the happy path.',
+    ],
+    sections: [
+      {
+        heading: 'Kuwait and Saudi Arabia',
+        paragraph: 'KNET is Kuwait’s domestic card network. In Saudi Arabia the domestic network is mada, and gateways such as Moyasar document mada, Visa, Mastercard, Apple Pay and STC Pay with a test sandbox.',
+        bullets: [
+          'The Central Bank of Kuwait bars merchants from adding fees for paying by card electronically.',
+          'The Saudi Central Bank licenses payment providers and tells the public to deal only with authorised ones.',
+        ],
+      },
+      {
+        heading: 'Qatar and Oman',
+        paragraph: 'QPay is the online payment gateway for Qatari debit cards, developed by Qatar Central Bank. In Oman, providers licensed by the central bank include Thawani, which offers an e-commerce checkout, and Paymob, which connects to OmanNet.',
+        bullets: [
+          'Checkout.com’s QPay integration supports automatic capture only, which matters if you want to authorise first and charge later.',
+        ],
+      },
+      {
+        heading: 'United Arab Emirates',
+        paragraph: 'Stripe lists the UAE as a supported country, which it does not for Saudi Arabia, Qatar, Oman or Kuwait. Jaywan is the UAE’s domestic card scheme, so ask your provider how it handles those cards.',
+      },
+      {
+        heading: 'Before you build',
+        paragraph: 'The gateway shapes the checkout, the order records and your accounting.',
+        bullets: [
+          'Merchant account, documents and approval time',
+          'Whether your platform has a maintained plugin or needs an API integration',
+          'Webhooks, so an order is not marked paid on the browser’s word',
+          'Refunds, partial refunds and daily reconciliation',
+          'Arabic checkout text and right-to-left layout if your customers need it',
+        ],
+      },
+    ],
+    sources: [
+      { label: 'Stripe supported countries', url: 'https://stripe.com/global' },
+      { label: 'Moyasar documentation', url: 'https://docs.moyasar.com/' },
+      { label: 'Checkout.com: KNET', url: 'https://www.checkout.com/payment-methods/knet' },
+      { label: 'Checkout.com: what QPay is', url: 'https://www.checkout.com/payment-methods/qpay' },
+      { label: 'Checkout.com: QPay integration', url: 'https://www.checkout.com/docs/payments/add-payment-methods/qpay.md' },
+      { label: 'Saudi Central Bank: mada', url: 'https://www.sama.gov.sa/en-us/payment/Pages/mada.aspx' },
+      { label: 'Thawani: about and licence', url: 'https://thawani.om/about-us' },
+      { label: 'Thawani: payment gateway', url: 'https://thawani.om/payment-gateway' },
+      { label: 'Times of Oman: Paymob licence (January 2024)', url: 'https://timesofoman.com/article/140910-paymob-secures-cbos-psp-license' },
+      { label: 'Checkout.com: Jaywan', url: 'https://www.checkout.com/newsroom/checkout-com-integrates-jaywan-into-its-uae-acquiring-platform' },
+      { label: 'Arab Times: Kuwait card surcharge ban', url: 'https://www.arabtimesonline.com/news/kuwait-prohibits-additional-charges-on-debit-and-credit-card-payments' },
+      { label: 'Arab News: Saudi licensed payment providers', url: 'https://www.arabnews.pk/node/2652003/business-economy' },
+    ],
+  },
+  {
+    slug: 'uae-e-invoicing-custom-software-2027',
+    title: 'UAE E-Invoicing and Your Custom Software',
+    seoTitle: 'UAE E-Invoicing 2027 for Custom Systems',
+    category: 'Delivery',
+    date: '2026-11-29',
+    readTime: 4,
+    author: TEAM_AUTHOR,
+    heroGradient: 'linear-gradient(135deg, rgba(93,224,230,0.2), rgba(15,23,42,0.5))',
+    excerpt: 'If your invoices come from an in-house system, plan the integration before your UAE e-invoicing date arrives.',
+    seoDescription: 'UAE e-invoicing dates for 2027 and a practical plan for businesses that raise invoices from custom software: data, integration, errors and testing.',
+    tags: ['E-invoicing', 'UAE', 'Integration'],
+    relatedService: { slug: 'custom-software-development', label: 'Custom software development' },
+    keyPoints: [
+      'Find your phase from your revenue, then work backwards from the date.',
+      'A PDF is not enough: the rules require structured XML.',
+      'Check your customer, tax and product data before any code is written.',
+    ],
+    sections: [
+      {
+        heading: 'The dates',
+        paragraph: 'As reported by KPMG in July 2026. Confirm your own position with your accountant, because phases can change.',
+        bullets: [
+          'Revenue of AED 50 million or more: the date to appoint an Accredited Service Provider (30 October 2026) has passed; live from 1 January 2027',
+          'Revenue below AED 50 million: provider appointed by 31 March 2027, live from 1 July 2027',
+          'Government entities: provider appointed by 31 March 2027, live from 1 October 2027',
+        ],
+      },
+      {
+        heading: 'What your system has to do',
+        paragraph: 'For business-to-business and business-to-government transactions in scope, invoices are exchanged as structured XML through an Accredited Service Provider. Sales to consumers are currently excluded, and there are other exclusions, so check yours first. For a custom system this usually means an integration with the provider you choose.',
+        bullets: [
+          'Hold complete and consistent customer, tax and product data',
+          'Map your invoice fields to what the provider accepts',
+          'Record whether each invoice was accepted or rejected, and why',
+          'Let a person correct and resend a rejected invoice',
+          'Keep the records for as long as the rules require',
+        ],
+      },
+      {
+        heading: 'A practical order of work',
+        paragraph: 'Choose the provider first, because its interface shapes the build.',
+        bullets: [
+          'List every place an invoice or credit note is created today',
+          'Check the data against the provider’s required fields',
+          'Build against the provider’s test environment',
+          'Run real examples, including discounts, returns and foreign currency',
+          'Agree who watches for rejections after launch',
+        ],
+      },
+    ],
+    sources: [
+      { label: 'KPMG: UAE phased implementation of e-invoicing', url: 'https://kpmg.com/us/en/taxnewsflash/news/2026/07/tnf-uae-phased-implementation-of-e-invoicing-beginning-january-1-2027.html' },
+      { label: 'KPMG UAE: e-invoicing scope and exclusions', url: 'https://kpmg.com/ae/en/insights/tax-insights/implementation-of-the-electronic-invoicing-system-in-the-uae.html' },
+      { label: 'UAE Ministry of Finance: appointment date moved to 30 October 2026', url: 'https://mof.gov.ae/en/news/ministry-of-finance-announces-targeted-amendments-to-einvoicing-system-decisions/' },
+    ],
+  },
   {
     slug: 'dedicated-team-vs-fixed-price',
     title: 'Fixed Price, Dedicated Team or Staff Augmentation?',

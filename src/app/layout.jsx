@@ -125,7 +125,7 @@ export default function RootLayout({ children }) {
                 telephone: '+92-336-5690614',
                 contactType: 'customer service',
                 email: 'support@softdevin.com',
-                areaServed: ['US', 'GB', 'PK', 'CA', 'AU', 'AE', 'EU'],
+                areaServed: ['US', 'GB', 'EU', 'AU', 'AE', 'SA', 'QA', 'OM', 'KW', 'CA', 'PK'],
                 availableLanguage: ['en', 'ur'],
             },
         ],

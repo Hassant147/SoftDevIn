@@ -111,6 +111,10 @@ export default function Page() {
                                 </li>
                             </ul>
                             <p>
+                                We are based in Pakistan, so the details you send us are received and handled there. Neither the
+                                European Commission nor the UK has made an adequacy decision for Pakistan.
+                            </p>
+                            <p>
                                 These providers process data on our behalf under contractual terms. Some may transfer data outside your
                                 country. Where this happens we rely on appropriate safeguards, such as standard contractual clauses.
                             </p>

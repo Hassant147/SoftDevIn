@@ -103,7 +103,7 @@ const ServiceDetail = ({ service }) => (
         </Section>
 
         <Section id="engagement-heading" title="How an engagement runs" white>
-            <EngagementSteps notes={service.engagement} />
+            <EngagementSteps notes={service.engagement} steps={service.engagement.steps} />
             <p className="mt-4 mb-0 text-slate-700 leading-relaxed">{service.engagement.model}</p>
         </Section>
 
