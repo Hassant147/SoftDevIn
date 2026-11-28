@@ -671,3 +671,8 @@ button,
     bottom: auto;
   }
 }
+
+/* The floating scroll-to-top button would cover the controls of a full-screen game. */
+body:has(.mission-stage) .scroll-top-button {
+  display: none;
+}

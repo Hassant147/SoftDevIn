@@ -12,10 +12,10 @@ export const games = [
     immersive: true,
     title: 'Mission: Launch',
     level: 'Story game',
-    summary: 'Build your app into a spaceship, raise its shields and fly it through launch day to reach your first users.',
+    summary: 'No tech knowledge needed: choose what your app does, protect it, and fly it to its first users.',
     metaTitle: 'Mission: Launch, an App Launch Story Game',
     metaDescription:
-      'A space story game: build your app as a ship, choose launch shields and fly through launch day. No sign-up, and nothing personal collected.',
+      'A guided space game: choose what your app does, protect it and fly through launch day. No tech knowledge or sign-up needed.',
     updated: '2026-11-30',
     service: { slug: 'custom-software-development', label: 'Custom software development' },
   },
