@@ -292,12 +292,12 @@ body {
   border-width: 0;
 }
 
-/* Visually hidden span */
+/* Layout for decorative (aria-hidden) elements. No colour here: icons must keep
+   the colour of the text or brand they belong to. */
 [aria-hidden] {
   display: flex;
   gap: 0.02ch;
   align-items: center;
-  color: black;
 }
 
 /* Stretch effect on the 'O' */
