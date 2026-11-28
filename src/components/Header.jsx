@@ -16,6 +16,7 @@ const NAV_ITEMS = [
   { label: 'About', path: '/about' },
   { label: 'Careers', path: '/careers' },
   { label: 'Technologies', path: '/technologies' },
+  { label: 'Play', path: '/games' },
 ];
 
 const CTA_PATH = '/custom-order';

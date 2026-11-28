@@ -71,6 +71,7 @@ const Footer = () => {
                   <Link href="/about" className={`${linkTap} hover:text-primary-700`}>About</Link>
                   <Link href="/careers" className={`${linkTap} hover:text-primary-700`}>Careers</Link>
                   <Link href="/technologies" className={`${linkTap} hover:text-primary-700`}>Technologies</Link>
+                  <Link href="/games" className={`${linkTap} hover:text-primary-700`}>Play a game</Link>
                   <Link href="/custom-order" className={`${linkTap} hover:text-primary-700`}>Get started</Link>
                 </div>
               </nav>

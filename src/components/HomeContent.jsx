@@ -3,6 +3,7 @@
 // Home page content - Client Component
 import React from 'react';
 import Hero from './Hero';
+import PlayBanner from './PlayBanner';
 import About from './About';
 import Services from './Services';
 import TechStack from './TechStack';
@@ -19,6 +20,7 @@ const HomeContent = () => {
     return (
         <>
             <Hero />
+            <PlayBanner />
             <About />
             <Services />
             <TechStack />
