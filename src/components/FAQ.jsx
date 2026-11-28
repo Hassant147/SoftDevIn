@@ -13,19 +13,19 @@ import { toJsonLd } from '../lib/seo';
 const faqData = [
     {
         question: "How long does a typical custom software project take?",
-        answer: "Project timelines vary based on scope. A focused MVP typically takes 8–12 weeks. Larger enterprise solutions with complex integrations can span 4–6 months. We provide detailed timelines after our discovery phase and deliver in 2-week sprints so you see progress continuously."
+        answer: "Project timelines vary based on scope. As a rough guide, a focused MVP takes 8–12 weeks, and larger builds with complex integrations take 4–6 months or more. We provide detailed timelines after our discovery phase and deliver in 2-week sprints so you see progress continuously."
     },
     {
         question: "Do you work with startups or only enterprises?",
-        answer: "We work with both. Startups benefit from our rapid MVP development and scalable architecture expertise. Enterprises choose us for complex integrations, compliance requirements, and dedicated team augmentation. About 40% of our clients are funded startups, 60% are established enterprises."
+        answer: "We work with both. For startups the usual starting point is a focused first release. For established businesses it is often an integration, an internal system or extra engineering capacity. Tell us where you are and we will say whether we are a good fit."
     },
     {
         question: "What technologies do you specialize in?",
-        answer: "Our core stack includes React, Next.js, Node.js, Python, and cloud platforms (AWS, Azure, GCP). For AI/ML projects, we use TensorFlow, PyTorch, and OpenAI APIs. We also have expertise in mobile development (React Native, Flutter) and DevOps (Docker, Kubernetes, Terraform)."
+        answer: "Our core stack includes React, Next.js, Node.js, Python, and cloud platforms (AWS, Azure, GCP). For AI/ML projects, we use TensorFlow, PyTorch, and OpenAI APIs. We also work on mobile development (React Native, Flutter) and DevOps (Docker, Kubernetes, Terraform)."
     },
     {
         question: "How do you handle project communication?",
-        answer: "We integrate into your existing workflow. Most clients use Slack for daily communication. You'll have a dedicated project manager, access to our project dashboard, weekly video standups, and sprint demos every two weeks. We adapt to your timezone with overlapping hours."
+        answer: "We fit into your existing workflow, for example Slack for daily messages. You have a named point of contact, a shared task board, weekly video check-ins and a demo every two weeks. We agree overlapping hours with your time zone."
     },
     {
         question: "What does your engagement process look like?",
@@ -33,7 +33,7 @@ const faqData = [
     },
     {
         question: "Do you provide ongoing support after launch?",
-        answer: "Yes. We offer flexible support packages including bug fixes, security updates, performance monitoring, and feature enhancements. Most clients choose our monthly retainer for continuous improvement. We also provide documentation and knowledge transfer for in-house teams."
+        answer: "Yes. We offer flexible support packages including bug fixes, security updates, performance monitoring, and feature enhancements. A monthly retainer is available for continuous improvement. We also provide documentation and knowledge transfer for in-house teams."
     }
 ];
 

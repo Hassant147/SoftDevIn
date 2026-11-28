@@ -30,7 +30,7 @@ export const engagementSteps = [
 ];
 
 export const communicationSummary =
-  'We integrate into your existing workflow; most clients use Slack for daily communication. You have a dedicated project manager, access to our project dashboard, weekly video standups, sprint demos every two weeks and overlapping working hours.';
+  'We fit into your existing workflow, for example Slack for daily messages. You have a named point of contact, a shared task board, weekly video check-ins, a demo every two weeks and agreed overlapping hours.';
 
 export const services = [
   {
@@ -105,7 +105,7 @@ export const services = [
       {
         question: 'How long does a custom software project take?',
         answer:
-          'A focused MVP typically takes 8–12 weeks. Larger enterprise work with complex integrations can span 4–6 months. The proposal sets out a timeline and the discovery phase refines it.',
+          'As a rough guide, a focused MVP takes 8–12 weeks, and larger builds with complex integrations take 4–6 months or more. The proposal sets out a timeline and the discovery phase refines it.',
       },
       {
         question: 'What should go into the first release?',
@@ -309,7 +309,7 @@ export const services = [
       {
         question: 'How long does a mobile MVP take?',
         answer:
-          'A focused MVP typically takes 8–12 weeks. Larger work with complex integrations can span 4–6 months. Apple and Google control store review times, so leave room for them in your launch plan.',
+          'As a rough guide, a focused MVP takes 8–12 weeks, and larger builds with complex integrations take 4–6 months or more. Apple and Google control store review times, so leave room for them in your launch plan.',
       },
       {
         question: 'What is needed to assess an existing app?',
@@ -428,11 +428,11 @@ export const services = [
     name: 'Dedicated development teams',
     metaTitle: 'Hire Dedicated Developers in Pakistan',
     metaDescription:
-      'Hire dedicated developers or add staff augmentation from a software studio in Islamabad, Pakistan. Compare engagement models and what to prepare.',
+      'Hire dedicated developers or add staff augmentation from a software agency in Islamabad, Pakistan. Compare engagement models and what to prepare.',
     updated: '2026-11-28',
-    summary: 'Senior engineers who join your workflow, as a dedicated team or through staff augmentation.',
+    summary: 'Engineers who join your workflow, as a dedicated team or through staff augmentation.',
     intro:
-      'A dedicated team adds engineering capacity that works within your roadmap, tools and routines. Pre-vetted senior engineers join your workflow for long-term product development, or fill a specific skill gap through staff augmentation. Our office is in Gulberg Greens, Islamabad, and we work across the USA, UK and Pakistan.',
+      'A dedicated team adds engineering capacity that works within your roadmap, tools and routines. Our engineers join your workflow for long-term product development, or fill a specific skill gap through staff augmentation. We are based in Gulberg Greens, Islamabad, and take on remote work for teams in other countries.',
     audience: [
       'Product companies with more roadmap than people.',
       'CTOs who need AI, DevOps or other specific expertise sooner than hiring allows.',
@@ -457,7 +457,7 @@ export const services = [
       'Engineers matched to your stack and integrated into your process',
       'An Agile or Scrum working rhythm with sprint demos every two weeks',
       'Direct communication channels, including Slack and weekly video standups',
-      'Monthly performance reports for a Dedicated Team',
+      'Monthly progress reports for a Dedicated Team',
       'Documentation and knowledge transfer as work moves back in-house',
     ],
     tradeoffs: [
@@ -494,12 +494,12 @@ export const services = [
       {
         question: 'Who manages the engineers day to day?',
         answer:
-          'With a dedicated team, a project manager coordinates delivery while you set priorities. With staff augmentation, specialists commonly take direction from your own leads. Agree which arrangement you want before work starts.',
+          'With a dedicated team, your point of contact coordinates delivery while you set priorities. With staff augmentation, specialists commonly take direction from your own leads. Agree which arrangement you want before work starts.',
       },
       {
         question: 'How do time zones work?',
         answer:
-          'We work across the USA, UK and Pakistan and arrange overlapping hours with you. Say which meetings and response windows matter most so the overlap covers them.',
+          'We are based in Pakistan (UTC+5) and agree overlapping hours with you. Say which meetings and response windows matter most so the overlap covers them.',
       },
       {
         question: 'How long should an engagement be?',
@@ -608,7 +608,7 @@ export const services = [
       {
         question: 'How long does an online store take to build?',
         answer:
-          'It depends on the platform, catalog and integrations. For custom software, a focused MVP typically takes 8–12 weeks and complex enterprise work can span 4–6 months. The proposal gives the timeline for your scope.',
+          'It depends on the platform, catalog and integrations. As a rough guide for custom software, a focused MVP takes 8–12 weeks and complex builds take 4–6 months or more. The proposal gives the timeline for your scope.',
       },
     ],
     related: ['custom-software-development', 'cloud-devops', 'mobile-app-development'],

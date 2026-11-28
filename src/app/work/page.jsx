@@ -1,25 +1,25 @@
 import React from 'react';
 import WorkContent from '../../components/WorkContent';
-import { caseStudies } from '../../export';
+import { exampleProjects } from '../../export';
 import { SITE_URL, toJsonLd, createBreadcrumbs } from '../../lib/seo';
+import { slugify } from '../../lib/slug';
 
 export const metadata = {
-    title: 'Case Studies: Custom Software & AI Work',
-    description: "Explore SoftDevIn's portfolio of enterprise software, mobile apps, and generative AI platforms delivered for international clients.",
+    title: 'Example Software, App & AI Projects',
+    description: "Example project outlines for an AI assistant, booking app, online store and internal dashboard, showing how SoftDevIn would scope and build them.",
     keywords: [
-        'software portfolio',
-        'software case studies',
-        'custom app development portfolio',
-        'react nextjs projects',
-        'AI platform case studies',
-        'enterprise cloud transformations',
+        'example software projects',
+        'AI document assistant project',
+        'booking app development',
+        'online store rebuild',
+        'internal dashboard development',
     ],
     alternates: {
         canonical: '/work',
     },
     openGraph: {
-        title: 'Case Studies: Custom Software & AI Work | SoftDevIn',
-        description: "Explore SoftDevIn's portfolio of enterprise software, mobile apps, and generative AI platforms delivered for international clients.",
+        title: 'Example Software, App & AI Projects | SoftDevIn',
+        description: "Example project outlines for an AI assistant, booking app, online store and internal dashboard, showing how SoftDevIn would scope and build them.",
         url: '/work',
         type: 'website',
         siteName: 'SoftDevIn',
@@ -28,57 +28,47 @@ export const metadata = {
                 url: '/opengraph-image.png',
                 width: 1200,
                 height: 630,
-                alt: 'SoftDevIn Portfolio and Case Studies',
+                alt: 'SoftDevIn example projects',
             },
         ],
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Case Studies: Custom Software & AI Work | SoftDevIn',
-        description: "Explore SoftDevIn's portfolio of enterprise software, mobile apps, and generative AI platforms delivered for international clients.",
+        title: 'Example Software, App & AI Projects | SoftDevIn',
+        description: "Example project outlines for an AI assistant, booking app, online store and internal dashboard, showing how SoftDevIn would scope and build them.",
         images: ['/twitter-image.png'],
     },
 };
 
 export default function Page() {
-    const portfolioSchema = {
+    const examplesSchema = {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
-        name: 'SoftDevIn Case Studies & Portfolio',
+        name: 'SoftDevIn example projects',
         description:
-            "Explore SoftDevIn's client case studies across FinTech, Healthcare AI, and scalable SaaS platforms.",
+            'Illustrative project outlines showing how SoftDevIn would scope and build common software projects. They are not past client work.',
         url: `${SITE_URL}/work`,
         mainEntity: {
             '@type': 'ItemList',
-            itemListElement: caseStudies.map((item, index) => ({
+            itemListElement: exampleProjects.map((item, index) => ({
                 '@type': 'ListItem',
                 position: index + 1,
-                item: {
-                    '@type': 'CreativeWork',
-                    name: item.title,
-                    description: item.fullDescription,
-                    genre: item.category,
-                    provider: {
-                        '@type': 'Organization',
-                        '@id': `${SITE_URL}/#organization`,
-                        name: 'SoftDevIn',
-                        url: SITE_URL,
-                    },
-                },
+                name: item.title,
+                url: `${SITE_URL}/work#${slugify(item.title)}`,
             })),
         },
     };
 
     const breadcrumbSchema = createBreadcrumbs([
         { name: 'Home', path: '/' },
-        { name: 'Our Work', path: '/work' },
+        { name: 'Example projects', path: '/work' },
     ]);
 
     return (
         <>
             <script
                 type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: toJsonLd(portfolioSchema) }}
+                dangerouslySetInnerHTML={{ __html: toJsonLd(examplesSchema) }}
             />
             <script
                 type="application/ld+json"

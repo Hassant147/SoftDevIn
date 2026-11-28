@@ -77,7 +77,7 @@ const Contact = () => {
             Let&rsquo;s engineer your next breakthrough
           </h2>
           <p className="text-slate-700 text-lg">
-            Share your technical requirements or business goals. Our solution architects will review your brief and reply within one business day.
+            Share your technical requirements or business goals. We will read your brief and reply within one business day.
           </p>
           <div className="flex flex-col gap-2 text-slate-700">
             <span>Gulberg Greens, Islamabad</span>

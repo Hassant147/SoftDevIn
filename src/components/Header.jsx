@@ -11,7 +11,7 @@ import styles from './Header.module.css';
 const NAV_ITEMS = [
   { label: 'Home', path: '/' },
   { label: 'Services', path: '/services' },
-  { label: 'Work', path: '/work' },
+  { label: 'Examples', path: '/work' },
   { label: 'Blog', path: '/blog' },
   { label: 'About', path: '/about' },
   { label: 'Careers', path: '/careers' },

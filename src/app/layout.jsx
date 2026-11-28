@@ -26,7 +26,7 @@ export const metadata = {
         default: 'Custom Software & AI Development Company | SoftDevIn',
         template: '%s | SoftDevIn',
     },
-    description: 'Technology-agnostic custom software development agency delivering high-performance web, mobile, cloud architectures, and production-grade AI solutions.',
+    description: 'Software agency building custom web, mobile, cloud and AI software for startups and growing businesses.',
     keywords: [
         'custom software development',
         'AI solutions agency',
@@ -54,7 +54,7 @@ export const metadata = {
     },
     openGraph: {
         title: 'Custom Software & AI Development Company | SoftDevIn',
-        description: 'Technology-agnostic custom software development agency delivering high-performance web, mobile, cloud architectures, and production-grade AI solutions.',
+        description: 'Software agency building custom web, mobile, cloud and AI software for startups and growing businesses.',
         siteName: 'SoftDevIn',
         url: SITE_URL,
         type: 'website',
@@ -71,7 +71,7 @@ export const metadata = {
     twitter: {
         card: 'summary_large_image',
         title: 'Custom Software & AI Development Company | SoftDevIn',
-        description: 'Technology-agnostic custom software development agency delivering high-performance web, mobile, cloud architectures, and production-grade AI solutions.',
+        description: 'Software agency building custom web, mobile, cloud and AI software for startups and growing businesses.',
         images: ['/twitter-image.png'],
     },
     robots: {
@@ -101,11 +101,10 @@ export default function RootLayout({ children }) {
         '@id': `${SITE_URL}/#organization`,
         name: 'SoftDevIn',
         url: SITE_URL,
-        foundingDate: '2023',
         logo: `${SITE_URL}/apple-touch-icon.png`,
         image: `${SITE_URL}/opengraph-image.png`,
         description:
-            'Technology-agnostic custom software development agency delivering web, mobile, cloud, and enterprise AI solutions.',
+            'Software agency building custom web, mobile, cloud and AI software for startups and growing businesses.',
         sameAs: ['https://www.linkedin.com/company/softdevin-limited'],
         address: {
             '@type': 'PostalAddress',

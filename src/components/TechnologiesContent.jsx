@@ -120,7 +120,7 @@ const TechnologiesContent = () => {
                             Have a stack in mind? Let&apos;s talk.
                         </h2>
                         <p className="text-lg text-slate-700 mb-8 max-w-2xl mx-auto">
-                            Our architects are ready to design a solution that fits your legacy constraints and future goals.
+                            Tell us what you already run and where you want to go, and we will suggest a stack that fits.
                         </p>
                         <Link
                             href="/custom-order"

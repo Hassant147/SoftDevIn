@@ -232,7 +232,7 @@ const BlogContent = () => {
                     <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm h-full flex flex-col justify-center">
                         <h3 className="text-xl font-semibold text-slate-900 mb-2">Built for production, not demos</h3>
                         <p className="text-sm text-neutral-600">
-                            We write about the same things we build: secure backends, fast interfaces, AI assistants, and automation that holds up in production.
+                            We write about the work we offer: secure backends, fast interfaces, AI assistants and automation, and what to settle before building them.
                         </p>
                     </div>
                     <div className="rounded-2xl border border-slate-200 bg-gradient-to-r from-primary-500 via-primary-600 to-primary-700 text-white p-6 shadow-lg h-full">

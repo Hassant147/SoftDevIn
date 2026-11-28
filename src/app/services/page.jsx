@@ -82,7 +82,7 @@ export default function Page() {
                         <SectionLabel>Services</SectionLabel>
                         <ServiceTitle normalText="Software development" highlightText="services" Tag="h1" />
                         <p className="page-hero__description">
-                            SoftDevIn is a software studio founded in 2023, based in Gulberg Greens, Islamabad, and working across the USA, UK and Pakistan. Pick the service closest to your need to see what it covers, what to prepare and how the work runs.
+                            SoftDevIn is a software agency based in Gulberg Greens, Islamabad, taking on remote projects from other countries. Pick the service closest to your need to see what it covers, what to prepare and how the work runs.
                         </p>
                     </div>
                 </header>

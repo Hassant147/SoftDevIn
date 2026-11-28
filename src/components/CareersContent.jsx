@@ -5,11 +5,6 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import AOS from 'aos';
 import {
-    FiDollarSign,
-    FiHeart,
-    FiUmbrella,
-    FiTrendingUp,
-    FiHome,
     FiBookOpen,
     FiMapPin,
     FiClock,
@@ -28,15 +23,6 @@ const CareersContent = () => {
         AOS.refresh();
     }, []);
 
-    const benefits = [
-        { icon: <FiDollarSign />, title: 'Competitive Salary', description: 'Market-aligned compensation with clear review cycles.' },
-        { icon: <FiHeart />, title: 'Healthy Culture', description: 'Supportive, low-ego teams and sustainable working hours.' },
-        { icon: <FiUmbrella />, title: 'Flexible PTO', description: 'Time off when you need it, plus local public holidays.' },
-        { icon: <FiTrendingUp />, title: 'Career Growth', description: 'Mentorship, feedback, and opportunities to lead initiatives.' },
-        { icon: <FiHome />, title: 'Remote-Friendly', description: 'Work from where you are, with async-first collaboration.' },
-        { icon: <FiBookOpen />, title: 'Learning Budget', description: 'Dedicated budget for courses, books, and conferences.' },
-    ];
-
     // Current openings are paused; keep structure for future roles.
     const jobs = [];
 
@@ -49,7 +35,7 @@ const CareersContent = () => {
             <section className="page-hero bg-white">
                 <div className="content-container page-hero__content">
                     <SectionLabel>Careers</SectionLabel>
-                    <SectionTitle normalText="Join our global" highlightText="team" Tag="h1" />
+                    <SectionTitle normalText="Careers at" highlightText="SoftDevIn" Tag="h1" />
 
                     <motion.p
                         initial={{ opacity: 1, y: 30 }}
@@ -57,35 +43,8 @@ const CareersContent = () => {
                         transition={{ duration: 0.6, delay: 0.2 }}
                         className="page-hero__description"
                     >
-                        Build the future with teammates who care about quality, thoughtful design, and shipping real outcomes for enterprise clients.
+                        We care about quality, thoughtful design and software that does its job.
                     </motion.p>
-                </div>
-            </section>
-
-            {/* Benefits */}
-            <section className="section-container bg-neutral-50">
-                <div className="content-container">
-                    <div className="text-center space-y-3 mb-6">
-                        <SectionLabel>Benefits</SectionLabel>
-                        <SectionTitle normalText="Why" highlightText="SoftDevIn?" />
-                    </div>
-
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-                        {benefits.map((benefit, index) => (
-                            <motion.div
-                                key={index}
-                                initial={{ scale: 0.9 }}
-                                whileInView={{ scale: 1 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.5, delay: index * 0.1 }}
-                                className="bg-white rounded-2xl p-8 hover-lift border border-neutral-200 shadow-sm"
-                            >
-                                <div className="text-4xl mb-4 text-primary-600">{benefit.icon}</div>
-                                <h3 className="text-xl font-heading font-bold mb-2 text-neutral-800">{benefit.title}</h3>
-                                <p className="text-neutral-600">{benefit.description}</p>
-                            </motion.div>
-                        ))}
-                    </div>
                 </div>
             </section>
 

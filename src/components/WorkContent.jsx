@@ -4,7 +4,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { FaArrowRight } from 'react-icons/fa';
-import { caseStudies } from '../export';
+import { exampleProjects } from '../export';
 import { slugify } from '../lib/slug';
 
 import SectionLabel from './SectionLabel';
@@ -21,23 +21,23 @@ const WorkContent = () => {
                 </div>
 
                 <div className="content-container page-hero__content relative z-10">
-                    <SectionLabel>Case Studies</SectionLabel>
-                    <SectionTitle normalText="Case studies from" highlightText="real engagements" Tag="h1" />
+                    <SectionLabel>Example projects</SectionLabel>
+                    <SectionTitle normalText="Example projects and" highlightText="how we would approach them" Tag="h1" />
                     <motion.p
                         initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         className="page-hero__description"
                     >
-                        Explore our portfolio of enterprise-grade solutions, from AI-powered analytics to global e-commerce platforms.
+                        These are illustrative outlines, not past client work. They show how we would scope a first release and what we would measure.
                     </motion.p>
                 </div>
             </section>
 
-            {/* Case Studies Grid */}
+            {/* Example projects */}
             <section className="section-container">
                 <div className="content-container">
                     <div className="grid grid-cols-1 gap-16">
-                        {caseStudies.map((project, index) => (
+                        {exampleProjects.map((project, index) => (
                             <motion.div
                                 key={project.id}
                                 id={slugify(project.title)}
@@ -47,7 +47,7 @@ const WorkContent = () => {
                                 transition={{ duration: 0.6 }}
                                 className={`scroll-mt-28 flex flex-col ${index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-12 items-center`}
                             >
-                                {/* Visual Side (stylized metrics panel) */}
+                                {/* Summary panel */}
                                 <div className="w-full lg:w-1/2">
                                     <div className="relative rounded-3xl overflow-hidden bg-white border border-slate-200 shadow-xl">
                                         <div className="relative p-6 sm:p-7 flex flex-col gap-5">
@@ -56,33 +56,25 @@ const WorkContent = () => {
                                                     {project.category}
                                                 </span>
                                                 <span className="text-xs uppercase tracking-[0.18em] font-semibold bg-slate-50 text-slate-600 px-3 py-1 rounded-full border border-slate-200 flex items-center gap-2">
-                                                    <span className="w-1.5 h-1.5 rounded-full bg-slate-400" aria-hidden="true" />
-                                                    Live
+                                                    Example, not client work
                                                 </span>
                                             </div>
 
                                             <div className="grid sm:grid-cols-2 gap-3">
                                                 <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4">
-                                                    <p className="text-[11px] uppercase tracking-[0.16em] font-semibold text-slate-500">Impact</p>
+                                                    <p className="text-[11px] uppercase tracking-[0.16em] font-semibold text-slate-500">What we would measure</p>
                                                     <p className="text-sm sm:text-base font-medium leading-snug mt-2 text-slate-900">
-                                                        {project.impact}
+                                                        {project.measure}
                                                     </p>
                                                 </div>
                                                 <div className="bg-white border border-slate-200 rounded-2xl p-4">
-                                                    <p className="text-[11px] uppercase tracking-[0.16em] font-semibold text-slate-500">Stack</p>
+                                                    <p className="text-[11px] uppercase tracking-[0.16em] font-semibold text-slate-500">Suggested stack</p>
                                                     <p className="text-sm sm:text-base font-medium leading-snug mt-2 text-slate-800">
-                                                        {project.technologies.slice(0, 4).join(' • ')}
+                                                        {project.technologies.join(' • ')}
                                                     </p>
                                                 </div>
                                             </div>
 
-                                            <div className="flex flex-wrap gap-2">
-                                                {project.technologies.slice(0, 6).map((tech, i) => (
-                                                    <span key={i} className="text-[11px] font-semibold text-slate-700 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">
-                                                        {tech}
-                                                    </span>
-                                                ))}
-                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -96,32 +88,29 @@ const WorkContent = () => {
                                         {project.title}
                                     </h2>
                                     <p className="text-slate-600 text-lg mb-6 leading-relaxed">
-                                        {project.fullDescription}
+                                        {project.scenario}
                                     </p>
 
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
                                         <div>
-                                            <h3 className="font-semibold text-slate-900 mb-2">The Challenge</h3>
-                                            <p className="text-slate-600 text-sm">{project.challenge}</p>
+                                            <h3 className="font-semibold text-slate-900 mb-2">The problem</h3>
+                                            <p className="text-slate-600 text-sm">{project.problem}</p>
                                         </div>
                                         <div>
-                                            <h3 className="font-semibold text-slate-900 mb-2">The Solution</h3>
-                                            <p className="text-slate-600 text-sm">{project.solution}</p>
+                                            <h3 className="font-semibold text-slate-900 mb-2">Our approach</h3>
+                                            <p className="text-slate-600 text-sm">{project.approach}</p>
                                         </div>
                                     </div>
 
                                     <div className="border-t border-slate-200 pt-6">
-                                        <h3 className="font-semibold text-slate-900 mb-4">Technologies Used</h3>
-                                        <div className="flex flex-wrap gap-2">
-                                            {project.technologies.map((tech, i) => (
-                                                <span
-                                                    key={i}
-                                                    className="px-3 py-1 bg-white border border-slate-200 rounded-full text-sm text-slate-600 font-medium"
-                                                >
-                                                    {tech}
-                                                </span>
-                                            ))}
-                                        </div>
+                                        <h3 className="font-semibold text-slate-900 mb-2">A first release would include</h3>
+                                        <p className="text-slate-600 text-sm mb-4">{project.firstRelease}</p>
+                                        <Link
+                                            href={`/services/${project.service.slug}`}
+                                            className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-primary-700 hover:text-primary-600"
+                                        >
+                                            {project.service.label} <FaArrowRight aria-hidden="true" />
+                                        </Link>
                                     </div>
                                 </div>
                             </motion.div>
@@ -130,7 +119,7 @@ const WorkContent = () => {
 
                     {/* CTA Section */}
                     <div className="mt-16 text-center">
-                        <p className="text-slate-600 mb-4">Ready to build something great together?</p>
+                        <p className="text-slate-600 mb-4">Have something similar in mind?</p>
                         <Link
                             href="/custom-order"
                             className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-primary-500 to-primary-700 text-white px-6 py-3 text-sm font-semibold transition-transform hover:-translate-y-0.5 shadow-md"

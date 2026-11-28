@@ -4,21 +4,21 @@ import { SITE_URL, toJsonLd, createBreadcrumbs } from '../../lib/seo';
 
 export const metadata = {
     title: 'About Us - Software Engineering & AI Agency',
-    description: "Learn about SoftDevIn's mission to deliver enterprise-grade software, AI solutions, and dedicated engineering teams with global delivery standards.",
+    description: "SoftDevIn is a software agency in Islamabad building web, mobile, cloud and AI software for startups and growing businesses. See how we work.",
     keywords: [
         'about softdevin',
         'software development company islamabad',
         'ai engineering team',
-        'software agency leadership',
+        'software agency for startups',
         'custom software builders',
-        'enterprise engineering agency',
+        'startup software partner',
     ],
     alternates: {
         canonical: '/about',
     },
     openGraph: {
         title: 'About Us - Software Engineering & AI Agency | SoftDevIn',
-        description: "Learn about SoftDevIn's mission to deliver enterprise-grade software, AI solutions, and dedicated engineering teams with global delivery standards.",
+        description: "SoftDevIn is a software agency in Islamabad building web, mobile, cloud and AI software for startups and growing businesses. See how we work.",
         url: '/about',
         type: 'website',
         siteName: 'SoftDevIn',
@@ -34,7 +34,7 @@ export const metadata = {
     twitter: {
         card: 'summary_large_image',
         title: 'About Us - Software Engineering & AI Agency | SoftDevIn',
-        description: "Learn about SoftDevIn's mission to deliver enterprise-grade software, AI solutions, and dedicated engineering teams with global delivery standards.",
+        description: "SoftDevIn is a software agency in Islamabad building web, mobile, cloud and AI software for startups and growing businesses. See how we work.",
         images: ['/twitter-image.png'],
     },
 };
@@ -45,14 +45,13 @@ export default function Page() {
         '@type': 'AboutPage',
         name: 'About SoftDevIn',
         description:
-            'SoftDevIn is a software engineering studio delivering full-stack web, mobile, and AI solutions.',
+            'SoftDevIn is a software agency building web, mobile, cloud and AI software.',
         url: `${SITE_URL}/about`,
         mainEntity: {
             '@type': 'Organization',
             '@id': `${SITE_URL}/#organization`,
             name: 'SoftDevIn',
             url: SITE_URL,
-            foundingDate: '2023',
             knowsAbout: [
                 'Custom Software Development',
                 'Generative AI',

@@ -4,7 +4,7 @@ import { SITE_URL, toJsonLd } from '../lib/seo';
 
 const title = 'Custom Software & AI Development Company | SoftDevIn';
 const description =
-    'SoftDevIn is a software studio in Islamabad building web and mobile apps, cloud infrastructure and AI systems for teams in the USA, UK and Pakistan.';
+    'SoftDevIn is a software agency in Islamabad building web and mobile apps, cloud infrastructure and AI systems for startups and businesses worldwide.';
 
 export const metadata = {
     title: { absolute: title },

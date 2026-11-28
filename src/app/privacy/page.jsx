@@ -49,7 +49,7 @@ export default function Page() {
                         <section className="space-y-3">
                             <h2 className="text-xl font-semibold text-slate-900">1. Who we are</h2>
                             <p>
-                                This notice explains how Software Development Innovation Pvt. Ltd., trading as SoftDevIn
+                                This notice explains how SoftDevIn
                                 (&quot;SoftDevIn&quot;, &quot;we&quot;, &quot;us&quot;), handles personal data when you visit this website
                                 ({SITE_URL.replace('https://', '')}) or contact us through it. SoftDevIn is the controller of the
                                 personal data described here. Our office is in Gulberg Greens, Islamabad, Pakistan.
@@ -66,6 +66,10 @@ export default function Page() {
                                 <li>your company name (where you provide it); and</li>
                                 <li>the project details you choose to share, such as requirements, timelines and budget ranges.</li>
                             </ul>
+                            <p>
+                                If you send us a CV or portfolio, we use it only to consider you for roles with us, and you can ask us to
+                                delete it at any time.
+                            </p>
                             <p>When you browse the site we also collect the usage data described in section 7.</p>
                             <p>
                                 We do not ask you for sensitive personal data. Please do not include such data in project details.
@@ -133,10 +137,11 @@ export default function Page() {
                             </ul>
                             <p>
                                 To exercise any of these rights, email <a className="text-primary-700 underline" data-contact-method="none" href="mailto:support@softdevin.com">support@softdevin.com</a>.
-                                We will respond within one month, as the UK GDPR requires.
+                                We aim to respond within one month. Where the law where you live sets a different time limit, we follow it.
                             </p>
                             <p>
-                                You also have the right to complain to the UK Information Commissioner&apos;s Office (ICO) at{' '}
+                                You may also complain to the data protection authority where you live. In the UK this is the Information
+                                Commissioner&apos;s Office (ICO) at{' '}
                                 <a className="text-primary-700 underline" href="https://ico.org.uk" rel="noopener noreferrer" target="_blank">ico.org.uk</a>.
                                 We would welcome the chance to address your concern first.
                             </p>
@@ -170,7 +175,7 @@ export default function Page() {
                         <section className="space-y-3">
                             <h2 className="text-xl font-semibold text-slate-900">9. Contact us</h2>
                             <p>
-                                Software Development Innovation Pvt. Ltd. (SoftDevIn), Gulberg Greens, Islamabad, Pakistan.
+                                SoftDevIn, Gulberg Greens, Islamabad, Pakistan.
                                 Email: <a className="text-primary-700 underline" data-contact-method="none" href="mailto:support@softdevin.com">support@softdevin.com</a>.
                             </p>
                         </section>

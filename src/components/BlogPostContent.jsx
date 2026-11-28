@@ -138,7 +138,7 @@ const BlogPostContent = ({ post }) => {
                 <div className="grid md:grid-cols-2 gap-4 bg-slate-50 border border-slate-200 rounded-2xl p-6">
                     <div className="space-y-2">
                         <p className="text-xs uppercase tracking-[0.16em] font-semibold text-primary-700">WORK WITH US</p>
-                        <p className="text-sm text-neutral-600">Planning something similar? Send us a short brief and we&apos;ll reply with a delivery plan within one business day.</p>
+                        <p className="text-sm text-neutral-600">Planning something similar? Send us a short brief and we&apos;ll reply within one business day.</p>
                     </div>
                     <div className="flex items-center justify-end">
                         <Link

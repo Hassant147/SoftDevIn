@@ -191,7 +191,7 @@ const CustomOrderContent = () => {
                             className="max-sm:!text-3xl max-sm:!mb-0"
                         />
                         <p className="page-hero__description max-sm:!text-base max-sm:!mb-0">
-                            Share your idea and constraints. We will reply with a project outline, timeline, and team fit within one business day.
+                            Share your idea and constraints. We reply within one business day.
                         </p>
                     </div>
                 </div>
@@ -209,7 +209,7 @@ const CustomOrderContent = () => {
                                     </div>
                                     <div className="space-y-2">
                                         <h2 className="text-2xl font-heading font-bold text-slate-900">Thanks — your brief is in.</h2>
-                                        <p className="text-slate-600">We reply within one business day with a project outline, timeline, and team fit.</p>
+                                        <p className="text-slate-600">We reply within one business day to arrange a free 30-minute discovery call.</p>
                                     </div>
                                     <div className="text-left max-w-md mx-auto rounded-2xl border border-slate-200 bg-slate-50 p-5 space-y-2 text-sm text-slate-700">
                                         <p><span className="font-semibold">Project:</span> {selectedProject?.title || 'Not set'}</p>
@@ -524,14 +524,14 @@ const CustomOrderContent = () => {
                         <div className="space-y-4">
                             <div className="bg-white text-slate-900 border border-slate-200 rounded-3xl p-6 shadow-xl shadow-slate-200/80">
                                 <div className="flex items-center justify-between mb-4">
-                                    <h3 className="text-xl font-semibold">What you get</h3>
+                                    <h3 className="text-xl font-semibold">What happens next</h3>
                                     <span className="px-3 py-1 rounded-full bg-primary-50 text-primary-700 border border-primary-100 text-xs font-semibold">1 business day reply</span>
                                 </div>
                                 <ul className="space-y-3 text-sm text-slate-700">
-                                    <li className="flex gap-2"><FiCheckCircle className="mt-1 text-primary-600" /> A short proposal with a delivery plan</li>
-                                    <li className="flex gap-2"><FiCheckCircle className="mt-1 text-primary-600" /> Squad makeup, timeline, and engagement model</li>
-                                    <li className="flex gap-2"><FiCheckCircle className="mt-1 text-primary-600" /> Risks we see and how we mitigate them</li>
-                                    <li className="flex gap-2"><FiCheckCircle className="mt-1 text-primary-600" /> A 30-minute follow-up to refine scope</li>
+                                    <li className="flex gap-2"><FiCheckCircle className="mt-1 text-primary-600" /> A reply within one business day</li>
+                                    <li className="flex gap-2"><FiCheckCircle className="mt-1 text-primary-600" /> A free 30-minute discovery call</li>
+                                    <li className="flex gap-2"><FiCheckCircle className="mt-1 text-primary-600" /> A proposal covering scope, timeline and investment</li>
+                                    <li className="flex gap-2"><FiCheckCircle className="mt-1 text-primary-600" /> Work starts only once you approve it</li>
                                 </ul>
                             </div>
 

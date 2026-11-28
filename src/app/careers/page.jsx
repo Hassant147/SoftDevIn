@@ -3,8 +3,8 @@ import CareersContent from '../../components/CareersContent';
 import { SITE_URL, toJsonLd, createBreadcrumbs } from '../../lib/seo';
 
 export const metadata = {
-    title: 'Careers - Join Our Engineering & AI Studio',
-    description: 'Explore engineering and design career opportunities at SoftDevIn. Work on high-impact cloud architectures, AI models, and enterprise software.',
+    title: 'Careers',
+    description: 'Careers at SoftDevIn, a software agency in Islamabad. There are no open roles right now, and you can still send us your portfolio or résumé.',
     keywords: [
         'software engineering jobs',
         'remote developer jobs',
@@ -17,8 +17,8 @@ export const metadata = {
         canonical: '/careers',
     },
     openGraph: {
-        title: 'Careers - Join Our Engineering & AI Studio | SoftDevIn',
-        description: 'Explore engineering and design career opportunities at SoftDevIn. Work on high-impact cloud architectures, AI models, and enterprise software.',
+        title: 'Careers | SoftDevIn',
+        description: 'Careers at SoftDevIn, a software agency in Islamabad. There are no open roles right now, and you can still send us your portfolio or résumé.',
         url: '/careers',
         type: 'website',
         siteName: 'SoftDevIn',
@@ -33,8 +33,8 @@ export const metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Careers - Join Our Engineering & AI Studio | SoftDevIn',
-        description: 'Explore engineering and design career opportunities at SoftDevIn. Work on high-impact cloud architectures, AI models, and enterprise software.',
+        title: 'Careers | SoftDevIn',
+        description: 'Careers at SoftDevIn, a software agency in Islamabad. There are no open roles right now, and you can still send us your portfolio or résumé.',
         images: ['/twitter-image.png'],
     },
 };
@@ -45,7 +45,7 @@ export default function Page() {
         '@type': 'WebPage',
         name: 'SoftDevIn Careers',
         description:
-            'Careers and engineering opportunities at SoftDevIn, specializing in AI, full-stack software, and distributed systems.',
+            'Careers at SoftDevIn, a software agency in Islamabad. There are no open roles right now.',
         url: `${SITE_URL}/careers`,
     };
 

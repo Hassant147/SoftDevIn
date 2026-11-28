@@ -5,7 +5,7 @@ import Link from "next/link";
 import { FaArrowUp, FaLinkedin } from "react-icons/fa";
 import BrandLogo from "./BrandLogo";
 
-const linkTap = "inline-flex items-center min-h-[44px] md:min-h-0";
+const linkTap = "inline-flex items-center min-h-[44px] md:min-h-[24px]";
 const columnTitle = "font-heading text-sm font-semibold text-slate-900 uppercase tracking-[0.14em]";
 
 const SERVICE_LINKS = [
@@ -40,9 +40,9 @@ const Footer = () => {
             {/* Column titles are not headings, so the footer stays out of the page's heading outline */}
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-8 md:gap-x-8">
               <div className="col-span-2 md:col-span-3 lg:col-span-2 space-y-3">
-                <div className="font-heading text-lg font-semibold text-slate-900">Enterprise-ready delivery</div>
+                <div className="font-heading text-lg font-semibold text-slate-900">Clear scope, steady delivery</div>
                 <p className="max-w-xl text-slate-600 leading-relaxed">
-                  We design, build, and ship software with predictable timelines, secure defaults, and a clear line of sight to impact.
+                  We design, build and ship software with an agreed scope, regular demos and secure defaults.
                 </p>
               </div>
 

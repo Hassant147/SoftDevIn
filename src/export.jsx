@@ -5,23 +5,23 @@ import { FiCode, FiCpu, FiTarget, FiCloud, FiUsers } from 'react-icons/fi';
 export const servicesinfo = [
   {
     icon: <FiCode />,
-    title: "Enterprise Engineering",
+    title: "Custom Software",
     about:
-      "Scalable, fault-tolerant software architectures designed for high-availability environments. We build systems that grow with your business, with robust security practices built in.",
+      "Web applications, SaaS products and internal systems shaped around how you work, built to be maintained and extended, with security considered from the start.",
     label: "Learn More",
   },
   {
     icon: <FiCpu />,
     title: "AI & Machine Learning",
     about:
-      "Production-grade AI solutions that drive automation and insight. From predictive analytics to custom LLM integration, we turn data into your most valuable asset.",
+      "AI features that do a defined job: assistants over your own documents, LLM integrations, automation and predictive analytics.",
     label: "Learn More",
   },
   {
     icon: <FiTarget />,
     title: "Digital Transformation",
     about:
-      "Strategic modernization of legacy systems. We help established enterprises migrate to the cloud, adopt microservices, and implement DevOps best practices.",
+      "Step-by-step modernization of older systems: cloud migration, better release pipelines and splitting up code only where it pays off.",
     label: "Learn More",
   },
   {
@@ -35,42 +35,22 @@ export const servicesinfo = [
     icon: <FiUsers />,
     title: "Dedicated Teams",
     about:
-      "Augment your engineering capacity with pre-vetted senior talent. Our engineers integrate seamlessly into your workflows, adopting your culture and tooling.",
+      "Add engineering capacity to your team. Our engineers work inside your workflow, with your tools and your priorities.",
     label: "Learn More",
   },
 ];
 
 
 
-// Figures match the About page (/about).
-export const counts = [
-  {
-    value: "20+",
-    title: "Clients served",
-  },
-  {
-    value: "40+",
-    title: "Projects delivered",
-  },
-  {
-    value: "25+",
-    title: "Team members",
-  },
-  {
-    value: "3+",
-    title: "Regions",
-  },
-];
-
 export const engagementModels = [
   {
     type: "Fixed Price Project",
     about: "Ideal for well-defined scopes with clear deliverables and timelines.",
-    specs: "Comprehensive delivery includes:",
+    specs: "What is included:",
     features: [
       "Detailed technical specification",
       "Fixed budget and timeline",
-      "Dedicated Project Manager",
+      "A named point of contact",
       "QA and UAT support",
     ],
   },
@@ -79,20 +59,20 @@ export const engagementModels = [
     about: "For long-term product development requiring flexibility and scale.",
     specs: "Your extended engineering arm:",
     features: [
-      "Full-time senior engineers",
+      "Engineers assigned to your product",
       "Direct communication channels",
       "Agile/Scrum methodology",
-      "Monthly performance reports",
+      "Monthly progress reports",
     ],
   },
   {
     type: "Staff Augmentation",
-    about: "Bridge skill gaps quickly with specialized experts.",
+    about: "Fill a specific skill gap in your existing team.",
     specs: "On-demand expertise:",
     features: [
-      "Immediate resource availability",
+      "Added when your roadmap needs it",
       "Short or long-term contracts",
-      "Seamless team integration",
+      "Works inside your team's process",
       "Specific domain expertise (AI, DevOps)",
     ],
   },
@@ -100,65 +80,71 @@ export const engagementModels = [
 
 
 
-export const caseStudies = [
+// Illustrative project outlines, NOT client work. Do not add client names, results or
+// figures here: publish a case study only for real work the client has agreed to share.
+export const exampleProjects = [
   {
     id: 1,
-    title: 'FinTech Digital Transformation',
-    category: 'FinTech',
+    title: 'AI assistant for company documents',
+    category: 'AI',
     description:
-      'A comprehensive digital overhaul for a leading financial institution, integrating legacy systems with modern cloud architecture.',
-    fullDescription: 'We partnered with a major financial services provider to modernize their core banking infrastructure. The project involved migrating on-premise legacy systems to a secure, scalable cloud environment, implementing real-time transaction processing, and developing a customer-facing mobile application with biometric authentication.',
-    image: 'https://images.unsplash.com/photo-1556742049-0cfed4f7a07d?ixlib=rb-4.0.3&q=80&w=1080',
-    technologies: ['React', 'Node.js', 'AWS', 'PostgreSQL', 'Docker'],
-    challenge: 'The client faced slow transaction times, frequent downtime, and a disjointed user experience across platforms.',
-    solution: 'We engineered a microservices architecture using Node.js and Docker, deployed on AWS for high availability. The frontend was rebuilt with React for a seamless, responsive user interface.',
-    impact: 'Reduced transaction processing time by 60%, achieved 99.99% uptime, and increased mobile app user engagement by 45%.',
-    demoLink: '#',
-    repoLink: '#',
+      'A private assistant that answers staff questions from your own policies, manuals and project files, and shows its sources.',
+    scenario:
+      'A growing company keeps answers spread across shared drives, wikis and inboxes, so the same questions reach the same few people every week.',
+    problem: 'Finding the current version of an answer takes longer than the task that needed it.',
+    approach:
+      'Start with one team and a small, trusted set of documents. Add retrieval over those files, respect existing access permissions and show the source behind every answer.',
+    firstRelease: 'Document import, permission-aware search, answers with source links and a way to report a wrong answer.',
+    measure: 'Answer accuracy on an agreed test set, how often staff return and which questions still go to people.',
+    technologies: ['Python', 'OpenAI APIs', 'React', 'PostgreSQL', 'Docker'],
+    service: { slug: 'ai-development', label: 'AI development' },
   },
   {
     id: 2,
-    title: 'AI-Powered Healthcare Analytics',
-    category: 'Healthcare',
+    title: 'Booking app for a service business',
+    category: 'Mobile',
     description:
-      'An advanced analytics platform utilizing machine learning to predict patient outcomes and optimize hospital resource allocation.',
-    fullDescription: 'Collaborating with a network of hospitals, we developed an AI-driven analytics dashboard. The system aggregates data from electronic health records (EHR) to provide actionable insights, helping medical staff predict patient admission rates and optimize staff scheduling.',
-    image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-4.0.3&q=80&w=1080',
-    technologies: ['Python', 'TensorFlow', 'React', 'FastAPI', 'Azure'],
-    challenge: 'Hospital administrators struggled with inefficient resource allocation due to unpredictable patient influx.',
-    solution: 'We implemented predictive models using TensorFlow to forecast admission trends. The results are visualized in a real-time React dashboard backed by a high-performance FastAPI backend.',
-    impact: 'Improved resource utilization efficiency by 30% and reduced patient wait times by an average of 20 minutes.',
-    demoLink: '#',
-    repoLink: '#',
+      'A mobile app where customers book, reschedule and get reminders, with a simple web dashboard for staff.',
+    scenario:
+      'A clinic, salon or repair service takes bookings by phone and chat, and keeps the calendar by hand.',
+    problem: 'Staff spend the day confirming times, and missed or double bookings are easy to make.',
+    approach:
+      'Build one cross-platform app for the booking journey first, with a web dashboard for availability. Add payments only once the booking flow works well.',
+    firstRelease: 'Sign-in, available time slots, booking and rescheduling, reminders and a staff calendar.',
+    measure: 'Share of bookings made in the app, missed appointments and time staff spend on the phone.',
+    technologies: ['React Native', 'Node.js', 'PostgreSQL', 'AWS'],
+    service: { slug: 'mobile-app-development', label: 'Mobile app development' },
   },
   {
     id: 3,
-    title: 'Global E-Commerce Scalability',
-    category: 'E-Commerce',
+    title: 'Online store rebuild',
+    category: 'E-commerce',
     description:
-      'Scaling a high-traffic e-commerce platform to handle millions of concurrent users during peak sales events.',
-    fullDescription: 'A global retail brand approached us to solve performance bottlenecks during Black Friday sales. We optimized their existing e-commerce platform, implementing advanced caching strategies, database sharding, and a CDN for static asset delivery.',
-    image: 'https://images.unsplash.com/photo-1556742031-c6961e8560b0?ixlib=rb-4.0.3&q=80&w=1080',
-    technologies: ['Next.js', 'GraphQL', 'Redis', 'Kubernetes', 'GCP'],
-    challenge: 'The platform experienced severe latency and crashes during high-traffic spikes, leading to lost revenue.',
-    solution: 'We migrated the frontend to Next.js for better server-side rendering performance, introduced Redis for caching frequently accessed data, and orchestrated the deployment with Kubernetes for auto-scaling.',
-    impact: 'Successfully handled 5M+ concurrent users with zero downtime and improved page load speeds by 40%.',
-    demoLink: '#',
-    repoLink: '#',
+      'Moving a slow or hard-to-change store to a cleaner build without losing products, orders or search visibility.',
+    scenario:
+      'A retailer has outgrown a theme full of add-ons, and every small change risks breaking checkout.',
+    problem: 'Pages are slow on phones, and stock and orders are copied between systems by hand.',
+    approach:
+      'Audit what the current store really uses, choose Shopify or a custom storefront accordingly, then plan redirects and data migration before any design work.',
+    firstRelease: 'Product catalog, cart and checkout, one back-office integration and a redirect map for old URLs.',
+    measure: 'Mobile page speed, checkout completion, manual order handling and organic traffic after the move.',
+    technologies: ['Shopify', 'Next.js', 'Node.js'],
+    service: { slug: 'ecommerce-development', label: 'E-commerce development' },
   },
   {
     id: 4,
-    title: 'Smart Supply Chain Management',
-    category: 'Logistics',
+    title: 'Operations dashboard that replaces spreadsheets',
+    category: 'Web application',
     description:
-      'IoT-enabled supply chain solution providing real-time tracking and automated inventory management.',
-    fullDescription: 'We built a smart logistics platform for a manufacturing giant. By integrating IoT sensors with a centralized cloud dashboard, we enabled real-time tracking of goods, automated inventory reordering, and predictive maintenance for fleet vehicles.',
-    image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?ixlib=rb-4.0.3&q=80&w=1080',
-    technologies: ['Vue.js', 'Go', 'MongoDB', 'MQTT', 'AWS IoT'],
-    challenge: 'Lack of visibility into the supply chain resulted in inventory stockouts and delayed shipments.',
-    solution: 'We developed a real-time tracking system using MQTT for low-latency communication between IoT devices and the cloud. The data is processed by a Go backend and stored in MongoDB.',
-    impact: 'Reduced inventory holding costs by 25% and improved on-time delivery rates to 98%.',
-    demoLink: '#',
-    repoLink: '#',
+      'One internal web system for records that currently live in several spreadsheets and email threads.',
+    scenario:
+      'An operations team tracks jobs, stock or approvals in spreadsheets that only a few people fully understand.',
+    problem: 'Totals disagree, history is lost and nobody is sure which file is current.',
+    approach:
+      'Map the process as it runs today, replace the most painful workflow first, and import existing data with checks before retiring each spreadsheet.',
+    firstRelease: 'Roles and permissions, the core record workflow, search, an activity history and exports.',
+    measure: 'Time to complete the workflow, correction rate and how many spreadsheets are still in use.',
+    technologies: ['React', 'Node.js', 'PostgreSQL', 'Docker'],
+    service: { slug: 'custom-software-development', label: 'Custom software development' },
   },
 ];

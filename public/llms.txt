@@ -1,6 +1,6 @@
 # SoftDevIn
 
-> SoftDevIn (Software Development Innovation) is a software studio founded in 2023, based in Gulberg Greens, Islamabad, and working across the USA, UK and Pakistan. Its services cover custom software, AI and machine learning, mobile apps, cloud and DevOps, e-commerce and dedicated development teams.
+> SoftDevIn is a software agency based in Gulberg Greens, Islamabad, Pakistan, taking on remote projects from other countries. Its services cover custom software, AI and machine learning, mobile apps, cloud and DevOps, e-commerce and dedicated development teams.
 
 ## Services
 
@@ -16,7 +16,7 @@
 
 - [Home](https://www.softdevin.com/): company overview
 - [About](https://www.softdevin.com/about): company background and values
-- [Work](https://www.softdevin.com/work): case studies
+- [Work](https://www.softdevin.com/work): illustrative example projects (not client work)
 - [Technologies](https://www.softdevin.com/technologies): the technology stack
 - [Blog](https://www.softdevin.com/blog): articles
 - [Careers](https://www.softdevin.com/careers): careers information
@@ -29,7 +29,7 @@
 3. Paid discovery phase of 1-2 weeks
 4. Design and development in 2-week sprints
 
-A focused MVP typically takes 8-12 weeks. Larger enterprise work with complex integrations can span 4-6 months. Engagement models are Fixed Price Project, Dedicated Team and Staff Augmentation. After launch, support packages cover bug fixes, security updates, performance monitoring and feature enhancements.
+As a rough guide, a focused MVP takes 8-12 weeks, and larger builds with complex integrations take 4-6 months or more. Engagement models are Fixed Price Project, Dedicated Team and Staff Augmentation. After launch, support packages cover bug fixes, security updates, performance monitoring and feature enhancements.
 
 ## Contact
 

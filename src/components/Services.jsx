@@ -9,7 +9,7 @@ import SectionTitle from './SectionTitle';
 
 // Service page for each homepage card, keyed by the card title in export.jsx.
 const servicePages = {
-    'Enterprise Engineering': '/services/custom-software-development',
+    'Custom Software': '/services/custom-software-development',
     'AI & Machine Learning': '/services/ai-development',
     'Digital Transformation': '/services/cloud-devops',
     'Cloud Infrastructure': '/services/cloud-devops',
@@ -84,11 +84,11 @@ const ServiceCard = ({ item, index }) => {
                         className="absolute top-6 right-6 w-8 h-8 flex items-center justify-center rounded-full text-xs font-medium"
                         initial={{
                             backgroundColor: 'hsl(220, 18%, 95%)',
-                            color: 'hsl(220, 12%, 60%)',
+                            color: 'hsl(220, 12%, 40%)',
                         }}
                         animate={{
                             backgroundColor: isHovered ? 'hsl(245, 75%, 58%)' : 'hsl(220, 18%, 95%)',
-                            color: isHovered ? 'hsl(0, 0%, 100%)' : 'hsl(220, 12%, 60%)',
+                            color: isHovered ? 'hsl(0, 0%, 100%)' : 'hsl(220, 12%, 40%)',
                         }}
                         transition={{ duration: 0.3 }}
                     >
@@ -213,7 +213,7 @@ const Services = () => {
                         href="/work"
                         className="group inline-flex items-center gap-3 px-6 py-4 rounded-2xl border-2 border-slate-200 bg-white text-slate-900 font-semibold hover:border-primary-300 hover:shadow-lg hover:shadow-primary-100/50 hover:-translate-y-0.5 transition-all duration-300"
                     >
-                        <span>See our case studies</span>
+                        <span>See example projects</span>
                         <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-primary-100 transition-colors">
                             <FiArrowRight className="w-4 h-4 text-slate-600 group-hover:text-primary-600 transition-colors" />
                         </span>

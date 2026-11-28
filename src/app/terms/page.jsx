@@ -50,8 +50,9 @@ export default function Page() {
                         <section className="space-y-3">
                             <h2 className="text-xl font-semibold text-slate-900">1. About these terms</h2>
                             <p>
-                                These terms govern your use of the SoftDevIn website. The website is operated by Software Development
-                                Innovation Pvt. Ltd., trading as SoftDevIn (&quot;SoftDevIn&quot;, &quot;we&quot;, &quot;us&quot;). By using the
+                                These terms govern your use of the SoftDevIn website. The website is operated by SoftDevIn
+                                (&quot;SoftDevIn&quot;, &quot;we&quot;, &quot;us&quot;), a software agency based in Gulberg Greens, Islamabad,
+                                Pakistan. By using the
                                 website you agree to these terms. If you do not agree, please do not use the website.
                             </p>
                         </section>
@@ -125,10 +126,20 @@ export default function Page() {
                         </section>
 
                         <section className="space-y-3">
-                            <h2 className="text-xl font-semibold text-slate-900">9. Governing law</h2>
+                            <h2 className="text-xl font-semibold text-slate-900">9. Governing law and disputes</h2>
                             <p>
-                                These terms are governed by the laws of [GOVERNING LAW - TO BE CONFIRMED], and the courts of
-                                [JURISDICTION - TO BE CONFIRMED] have jurisdiction over any dispute arising from them.
+                                We work with people and businesses in different countries. If you sign a written agreement with us for a
+                                project, the governing law and dispute process in that agreement apply to that project.
+                            </p>
+                            <p>
+                                These terms, which cover your use of this website, are governed by the laws of the country in which
+                                SoftDevIn is based (see section 1), without regard to conflict-of-law rules. If a dispute arises, please contact us
+                                first so that we can try to resolve it in good faith. If it cannot be resolved, the courts of that country
+                                have non-exclusive jurisdiction.
+                            </p>
+                            <p>
+                                Nothing in these terms removes any right or protection that the law of your own country gives you and
+                                that cannot be waived by agreement.
                             </p>
                         </section>
 
