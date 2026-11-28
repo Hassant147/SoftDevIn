@@ -23,10 +23,8 @@
 
 ## Games (browser games; nothing personal collected)
 
-- [Games](https://www.softdevin.com/games): short planning, fixing and launch games
-- [Blueprint Builder](https://www.softdevin.com/games/blueprint-builder): choose app features and get a rough blueprint
-- [Spreadsheet Escape](https://www.softdevin.com/games/spreadsheet-escape): fix a messy sales sheet
-- [Launch Day](https://www.softdevin.com/games/launch-day): prepare a release and run the launch
+- [Games](https://www.softdevin.com/games): our browser story game
+- [Mission: Launch](https://www.softdevin.com/games/mission-launch): story game about building and launching an app
 
 ## Sample demos (made-up data, not client projects)
 

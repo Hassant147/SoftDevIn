@@ -19,6 +19,12 @@ const nextConfig = {
     trailingSlash: false,
     async redirects() {
         return [
+            // Games removed in favour of Mission: Launch. Keep old links working.
+            ...['blueprint-builder', 'spreadsheet-escape', 'launch-day'].map((slug) => ({
+                source: `/games/${slug}`,
+                destination: '/games/mission-launch',
+                permanent: true,
+            })),
             {
                 source: '/:path+/',
                 destination: '/:path*',

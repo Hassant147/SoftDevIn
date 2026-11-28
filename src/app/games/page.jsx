@@ -7,9 +7,9 @@ import ServiceCta from '../../components/services/ServiceCta';
 import { games } from '../../data/games';
 import { toJsonLd, createBreadcrumbs } from '../../lib/seo';
 
-const title = 'Software Games: Plan, Fix and Launch';
+const title = 'Mission: Launch and Other Games';
 const description =
-    'Short browser games from SoftDevIn: plan an app, fix a messy spreadsheet and prepare a launch. No sign-up, and nothing personal collected.';
+    'Play Mission: Launch, our browser story game: build your app as a spaceship and fly it through launch day. No sign-up needed.';
 
 export const metadata = {
     title,
@@ -39,33 +39,31 @@ export default function Page() {
                 <header className="page-hero bg-white border-b border-slate-200">
                     <div className="content-container page-hero__content">
                         <SectionLabel>Play</SectionLabel>
-                        <ServiceTitle normalText="Games for people" highlightText="who ship software" Tag="h1" />
+                        <ServiceTitle normalText="Can your idea" highlightText="survive launch day?" Tag="h1" />
                         <p className="page-hero__description">
-                            Three short games about the work we do. Each one ends with something you can send us if it helps.
+                            A short story game about building and launching an app. It ends with something you can send us if it helps.
                         </p>
                     </div>
                 </header>
 
                 <section className="py-12 md:py-16" aria-labelledby="games-list-heading">
                     <div className="content-container max-w-5xl">
-                        <h2 id="games-list-heading" className="sr-only">Choose a game</h2>
-                        <div className="grid gap-6 md:grid-cols-3">
-                            {games.map((game) => (
-                                <Link
-                                    key={game.slug}
-                                    href={`/games/${game.slug}`}
-                                    className="group flex flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:border-primary-300 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
-                                >
-                                    <span className="mb-3 self-start rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">{game.level}</span>
-                                    <h3 className="mb-2 text-xl font-semibold text-slate-900">{game.title}</h3>
-                                    <p className="flex-1 text-slate-600 leading-relaxed">{game.summary}</p>
-                                    <span className="mt-4 inline-flex items-center gap-2 font-semibold text-primary-700">
-                                        Play now
-                                        <FiArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                                    </span>
-                                </Link>
-                            ))}
-                        </div>
+                        <h2 id="games-list-heading" className="sr-only">Play</h2>
+                        {games.map((game) => (
+                            <Link
+                                key={game.slug}
+                                href={`/games/${game.slug}`}
+                                className="group block overflow-hidden rounded-3xl bg-[radial-gradient(circle_at_80%_20%,#6d28d9_0%,#1e1b4b_40%,#020617_75%)] p-8 text-white shadow-2xl shadow-violet-300/50 transition-transform hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary-500 sm:p-12"
+                            >
+                                <span className="text-xs font-bold uppercase tracking-[0.35em] text-cyan-300">{game.level}</span>
+                                <h3 className="mb-3 mt-3 font-heading text-4xl font-black text-white sm:text-6xl">{game.title}</h3>
+                                <p className="mb-6 max-w-xl text-lg text-slate-200">{game.summary}</p>
+                                <span className="inline-flex items-center gap-2 rounded-2xl bg-white px-6 py-3 font-bold text-slate-900">
+                                    Start the mission
+                                    <FiArrowRight className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                                </span>
+                            </Link>
+                        ))}
                     </div>
                 </section>
 
