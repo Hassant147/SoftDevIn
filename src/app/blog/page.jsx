@@ -1,7 +1,7 @@
 import React from 'react';
 import BlogContent from '../../components/BlogContent';
 import { blogPosts } from '../../data/blogPosts';
-import { SITE_URL, toJsonLd } from '../../lib/seo';
+import { SITE_URL, toJsonLd, createBreadcrumbs } from '../../lib/seo';
 
 export const metadata = {
     title: 'Blog - Engineering, AI & Product Insights',
@@ -39,7 +39,7 @@ export default function Page() {
         '@type': 'Blog',
         name: 'SoftDevIn Insights',
         description:
-            'SEO, growth, and engineering insights from SoftDevIn with playbooks, checklists, and practical experiments.',
+            'Engineering, AI, and product delivery insights from the SoftDevIn team.',
         url: `${SITE_URL}/blog`,
         blogPost: blogPosts.map((post) => ({
             '@type': 'BlogPosting',
@@ -54,13 +54,23 @@ export default function Page() {
         })),
     };
 
+    const breadcrumbSchema = createBreadcrumbs([
+        { name: 'Home', path: '/' },
+        { name: 'Blog', path: '/blog' },
+    ]);
+
     return (
         <>
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: toJsonLd(listSchema) }}
             />
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: toJsonLd(breadcrumbSchema) }}
+            />
             <BlogContent />
         </>
     );
 }
+

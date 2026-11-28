@@ -5,7 +5,7 @@ import Link from 'next/link';
 const heroStats = [
     { label: 'Clients shipped for', value: '20+' },
     { label: 'AI & automation builds', value: '10+' },
-    { label: 'Regions served', value: '3' },
+    { label: 'Regions served', value: '3+' },
 ];
 
 const Hero = () => {
@@ -62,6 +62,7 @@ const Hero = () => {
                         <div className="absolute -left-10 top-6 w-24 h-24 rounded-full bg-primary-100 blur-2xl" />
                         <div className="absolute -right-6 bottom-10 w-28 h-28 rounded-full bg-cyan-200 blur-2xl" />
 
+                        <p className="relative text-xs text-slate-500 mb-2">Illustrative example</p>
                         <div className="relative min-h-[360px]">
                             <div className="tilt-card tilt-card-1">
                                 <div className="flex items-center justify-between mb-3">
@@ -71,7 +72,7 @@ const Hero = () => {
                                 <ul className="space-y-2 text-sm text-slate-800">
                                     <li className="flex items-center justify-between">
                                         <span>API Availability</span>
-                                        <span className="text-emerald-600 font-semibold">99.99%</span>
+                                        <span className="text-emerald-700 font-semibold">99.99%</span>
                                     </li>
                                     <li className="flex items-center justify-between">
                                         <span>Avg. Latency</span>
@@ -79,7 +80,7 @@ const Hero = () => {
                                     </li>
                                     <li className="flex items-center justify-between">
                                         <span>Security Audit</span>
-                                        <span className="text-emerald-600 font-semibold">Passed</span>
+                                        <span className="text-emerald-700 font-semibold">Passed</span>
                                     </li>
                                 </ul>
                             </div>

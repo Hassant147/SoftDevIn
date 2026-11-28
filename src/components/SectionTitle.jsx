@@ -6,9 +6,9 @@ import { motion } from 'framer-motion';
  * Features:
  * - Professional gradient text effect
  * - Flexible content with normal and highlighted text
- * - Animation on scroll
+ * - Subtle small y-offset on scroll; opacity stays 1 so headings are visible on first paint
  * - Based on the "What we deliver" design
- * 
+ *
  * @param {string} normalText - The normal (black) part of the heading
  * @param {string} highlightText - The highlighted (gradient) part of the heading
  * @param {string} className - Optional additional classes
@@ -31,8 +31,8 @@ const SectionTitle = ({
     return (
         <motion.div
             className={alignmentClasses[align]}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ y: 12 }}
+            whileInView={{ y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
         >

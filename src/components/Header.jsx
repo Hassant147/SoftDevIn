@@ -1,7 +1,7 @@
 'use client';
 
 // src/components/Header.jsx - Updated for Next.js
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 // import logo from '../assets/web-logo.svg'; // Removed for Next.js best practices
@@ -13,6 +13,33 @@ const Header = () => {
 
   const toggleMenu = () => setIsMenuOpen((prev) => !prev);
   const closeMenu = () => setIsMenuOpen(false);
+
+  // Close the mobile menu when the route changes (adjust state during render, no effect needed)
+  const [menuPathname, setMenuPathname] = useState(pathname);
+  if (menuPathname !== pathname) {
+    setMenuPathname(pathname);
+    setIsMenuOpen(false);
+  }
+
+  // While the mobile menu is open: close on Escape and lock body scroll
+  useEffect(() => {
+    if (!isMenuOpen) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setIsMenuOpen(false);
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isMenuOpen]);
 
   const navItems = [
     { link: 'Home', path: '/' },
@@ -39,16 +66,17 @@ const Header = () => {
             {navItems.map(({ link, path }) => {
               const isActive = pathname === path;
               return (
-                <Link
-                  key={path}
-                  href={path}
-                  className={`px-3 py-2 text-sm font-semibold transition-colors border-b-2 ${isActive
-                    ? 'text-slate-900 border-primary-500'
-                    : 'text-slate-600 border-transparent hover:text-slate-900 hover:border-primary-200'
-                    }`}
-                >
-                  {link}
-                </Link>
+                <li key={path}>
+                  <Link
+                    href={path}
+                    className={`px-3 py-2 text-sm font-semibold transition-colors border-b-2 inline-flex ${isActive
+                      ? 'text-slate-900 border-primary-500'
+                      : 'text-slate-600 border-transparent hover:text-slate-900 hover:border-primary-200'
+                      }`}
+                  >
+                    {link}
+                  </Link>
+                </li>
               );
             })}
           </ul>
@@ -63,8 +91,10 @@ const Header = () => {
 
             <button
               onClick={toggleMenu}
-              className="lg:hidden inline-flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-lg border border-slate-200 text-slate-900 hover:bg-slate-100"
+              className="lg:hidden inline-flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-lg border border-slate-200 text-slate-900 hover:bg-slate-100"
               aria-label="Toggle navigation menu"
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-navigation"
               type="button"
             >
               <span
@@ -80,26 +110,39 @@ const Header = () => {
           </div>
         </nav>
 
-        {isMenuOpen && (
-          <div className="lg:hidden mt-2 rounded-2xl border border-slate-200 bg-white shadow-lg backdrop-blur-xl overflow-hidden">
-            <ul className="flex flex-col divide-y divide-slate-200">
-              {navItems.map(({ link, path }) => {
-                const isActive = pathname === path;
-                return (
+        {/* Always rendered so aria-controls always points at an existing element; hidden when closed */}
+        <div
+          id="mobile-navigation"
+          hidden={!isMenuOpen}
+          className="lg:hidden mt-2 rounded-2xl border border-slate-200 bg-white shadow-lg backdrop-blur-xl overflow-hidden"
+        >
+          <ul className="flex flex-col divide-y divide-slate-200">
+            {navItems.map(({ link, path }) => {
+              const isActive = pathname === path;
+              return (
+                <li key={path}>
                   <Link
-                    key={path}
                     href={path}
                     onClick={closeMenu}
-                    className={`px-4 py-3 text-sm font-semibold transition-colors ${isActive ? 'bg-primary-50 text-primary-700' : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
+                    className={`block px-4 py-3 text-sm font-semibold transition-colors ${isActive ? 'bg-primary-50 text-primary-700' : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
                       }`}
                   >
                     {link}
                   </Link>
-                );
-              })}
-            </ul>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="p-4 border-t border-slate-200">
+            <Link
+              href="/custom-order"
+              onClick={closeMenu}
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-primary-500 to-primary-700 text-white px-4 py-3 text-sm font-semibold shadow-md"
+            >
+              Start project
+            </Link>
           </div>
-        )}
+        </div>
       </div>
     </header>
   );

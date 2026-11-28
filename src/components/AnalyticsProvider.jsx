@@ -72,7 +72,7 @@ export const AnalyticsProvider = ({ children }) => {
 export const useAnalytics = () => {
     const context = useContext(AnalyticsContext);
     if (!context) {
-        throw new Error('useAnalytics must be used within AnalyticsProvider');
+        return { trackPageView, trackEvent };
     }
     return context;
 };

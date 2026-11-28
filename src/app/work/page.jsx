@@ -1,16 +1,25 @@
 import React from 'react';
 import WorkContent from '../../components/WorkContent';
+import { caseStudies } from '../../export';
+import { SITE_URL, toJsonLd, createBreadcrumbs } from '../../lib/seo';
 
 export const metadata = {
-    title: 'Our Work - Case Studies & Portfolio',
-    description: "Explore SoftDevIn's portfolio of enterprise-grade software, mobile apps, and AI solutions delivered for global clients.",
-    keywords: 'software portfolio, case studies, app development projects, react projects',
+    title: 'Case Studies & Portfolio - Custom Software & AI Work',
+    description: "Explore SoftDevIn's portfolio of enterprise software, mobile apps, and generative AI platforms delivered for international clients.",
+    keywords: [
+        'software portfolio',
+        'software case studies',
+        'custom app development portfolio',
+        'react nextjs projects',
+        'AI platform case studies',
+        'enterprise cloud transformations',
+    ],
     alternates: {
         canonical: '/work',
     },
     openGraph: {
-        title: 'Our Work - Case Studies & Portfolio',
-        description: "Explore SoftDevIn's portfolio of enterprise-grade software, mobile apps, and AI solutions delivered for global clients.",
+        title: 'Case Studies & Portfolio - Custom Software & AI Work | SoftDevIn',
+        description: "Explore SoftDevIn's portfolio of enterprise software, mobile apps, and generative AI platforms delivered for international clients.",
         url: '/work',
         type: 'website',
         siteName: 'SoftDevIn',
@@ -19,18 +28,63 @@ export const metadata = {
                 url: '/opengraph-image.png',
                 width: 1200,
                 height: 630,
-                alt: 'SoftDevIn',
+                alt: 'SoftDevIn Portfolio and Case Studies',
             },
         ],
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Our Work - Case Studies & Portfolio',
-        description: "Explore SoftDevIn's portfolio of enterprise-grade software, mobile apps, and AI solutions delivered for global clients.",
+        title: 'Case Studies & Portfolio - Custom Software & AI Work | SoftDevIn',
+        description: "Explore SoftDevIn's portfolio of enterprise software, mobile apps, and generative AI platforms delivered for international clients.",
         images: ['/twitter-image.png'],
     },
 };
 
 export default function Page() {
-    return <WorkContent />;
+    const portfolioSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: 'SoftDevIn Case Studies & Portfolio',
+        description:
+            "Explore SoftDevIn's client case studies across FinTech, Healthcare AI, and scalable SaaS platforms.",
+        url: `${SITE_URL}/work`,
+        mainEntity: {
+            '@type': 'ItemList',
+            itemListElement: caseStudies.map((item, index) => ({
+                '@type': 'ListItem',
+                position: index + 1,
+                item: {
+                    '@type': 'CreativeWork',
+                    name: item.title,
+                    description: item.description,
+                    genre: item.category,
+                    provider: {
+                        '@type': 'Organization',
+                        name: 'SoftDevIn',
+                        url: SITE_URL,
+                    },
+                },
+            })),
+        },
+    };
+
+    const breadcrumbSchema = createBreadcrumbs([
+        { name: 'Home', path: '/' },
+        { name: 'Our Work', path: '/work' },
+    ]);
+
+    return (
+        <>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: toJsonLd(portfolioSchema) }}
+            />
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: toJsonLd(breadcrumbSchema) }}
+            />
+            <WorkContent />
+        </>
+    );
 }
+

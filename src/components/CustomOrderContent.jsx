@@ -18,6 +18,7 @@ import {
 import FAQ from './FAQ';
 import SectionLabel from './SectionLabel';
 import SectionTitle from './SectionTitle';
+import { nameSchema, emailSchema, submitLead, SUPPORT_EMAIL } from '../lib/contact';
 
 const projectTypes = [
     { icon: <FiGlobe />, title: 'Web Application', value: 'web-app', description: 'Custom web platforms and SaaS experiences', color: '#7c3aed' },
@@ -49,24 +50,69 @@ const steps = [
     { id: 3, label: 'Scope' },
 ];
 
+const MAX_DESCRIPTION_LENGTH = 5000;
+
+const initialFormData = {
+    projectType: '',
+    name: '',
+    email: '',
+    company: '',
+    phone: '',
+    budget: '',
+    timeline: '',
+    description: '',
+    website: '',
+};
+
+const firstErrorMessage = (schema, value) => {
+    const result = schema.safeParse(value);
+    return result.success ? '' : result.error.issues[0]?.message || 'Invalid value';
+};
+
+const inputClass = (hasError) =>
+    `rounded-xl border px-4 py-3 focus:outline-none focus:ring-2 ${hasError
+        ? 'border-red-400 focus:border-red-500 focus:ring-red-100'
+        : 'border-slate-200 focus:border-primary-600 focus:ring-primary-100'
+    }`;
+
+const fieldLabelClass = 'text-sm font-semibold text-slate-700';
+const fieldErrorClass = 'text-sm text-red-600';
 
 const CustomOrderContent = () => {
     const [step, setStep] = useState(1);
-    const [formData, setFormData] = useState({
-        projectType: '',
-        name: '',
-        email: '',
-        company: '',
-        phone: '',
-        budget: '',
-        timeline: '',
-        description: '',
-    });
+    const [formData, setFormData] = useState(initialFormData);
+    const [touched, setTouched] = useState({});
+    const [submitting, setSubmitting] = useState(false);
+    const [submitted, setSubmitted] = useState(false);
+    const [submitFailed, setSubmitFailed] = useState(false);
 
     const totalSteps = steps.length;
 
+    const selectedProject = projectTypes.find((type) => type.value === formData.projectType);
+    const selectedBudget = budgetRanges.find((range) => range.value === formData.budget);
+    const selectedTimeline = timelines.find((time) => time.value === formData.timeline);
+
+    const nameError = firstErrorMessage(nameSchema, formData.name);
+    const emailError = firstErrorMessage(emailSchema, formData.email);
+    const companyError = formData.company.trim() ? '' : 'Company is required';
+
+    const shownError = (field, message) => (touched[field] && message ? message : '');
+    const nameShown = shownError('name', nameError);
+    const emailShown = shownError('email', emailError);
+    const companyShown = shownError('company', companyError);
+
     const handleInputChange = (e) => {
-        setFormData({ ...formData, [e.target.name]: e.target.value });
+        const { name, value } = e.target;
+        setFormData((prev) => ({ ...prev, [name]: value }));
+    };
+
+    const handleBlur = (e) => {
+        const { name } = e.target;
+        setTouched((prev) => ({ ...prev, [name]: true }));
+    };
+
+    const selectOption = (field, value) => {
+        setFormData((prev) => ({ ...prev, [field]: value }));
     };
 
     const handleNext = () => {
@@ -77,41 +123,65 @@ const CustomOrderContent = () => {
         if (step > 1) setStep(step - 1);
     };
 
-    const handleSubmit = () => {
-        console.log('Form submitted:', formData);
-        alert("Thanks! We'll reach out within one business day.");
-    };
-
     const isStepValid = () => {
         if (step === 1) return formData.projectType !== '';
-        if (step === 2) return formData.name && formData.email && formData.company;
-        if (step === 3) return formData.budget && formData.timeline && formData.description;
+        if (step === 2) return !nameError && !emailError && !companyError;
+        if (step === 3) {
+            return Boolean(
+                formData.budget &&
+                formData.timeline &&
+                formData.description.trim() &&
+                formData.description.length <= MAX_DESCRIPTION_LENGTH
+            );
+        }
         return false;
+    };
+
+    const handleSubmit = async () => {
+        if (submitting || !isStepValid()) return;
+        setSubmitting(true);
+        setSubmitFailed(false);
+
+        const result = await submitLead({
+            source: 'custom-order',
+            name: formData.name.trim(),
+            email: formData.email.trim(),
+            company: formData.company.trim(),
+            phone: formData.phone.trim(),
+            projectType: selectedProject?.title || '',
+            budget: selectedBudget?.label || '',
+            timeline: selectedTimeline?.label || '',
+            message: formData.description.trim(),
+            website: formData.website,
+        });
+
+        setSubmitting(false);
+        if (result.ok) {
+            setSubmitted(true);
+        } else {
+            setSubmitFailed(true);
+        }
     };
 
     return (
         <div className="page-wrapper">
             <section className="page-hero bg-slate-50 border-b border-slate-200">
                 <div className="content-container">
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="page-hero__content"
-                    >
+                    <div className="page-hero__content">
                         <div className="mb-4">
                             <SectionLabel>
                                 <FiSend className="inline" /> Start a project
                             </SectionLabel>
                         </div>
                         <SectionTitle
-                            normalText="Build with a modern, minimal"
-                            highlightText="brief"
+                            normalText="Tell us what you're"
+                            highlightText="building"
                             Tag="h1"
                         />
                         <p className="page-hero__description">
                             Share your idea and constraints. We will reply with a project outline, timeline, and team fit within one day.
                         </p>
-                    </motion.div>
+                    </div>
                 </div>
             </section>
 
@@ -120,6 +190,25 @@ const CustomOrderContent = () => {
                     <div className="grid lg:grid-cols-[1.2fr_0.8fr] gap-8">
                         {/* Form Card */}
                         <div className="bg-white border border-slate-200 rounded-3xl shadow-lg p-6 md:p-8">
+                            {submitted ? (
+                                <div role="status" className="py-6 text-center space-y-6">
+                                    <div className="mx-auto w-14 h-14 rounded-full bg-primary-600 text-white flex items-center justify-center text-2xl">
+                                        <FiCheckCircle aria-hidden="true" />
+                                    </div>
+                                    <div className="space-y-2">
+                                        <h2 className="text-2xl font-heading font-bold text-slate-900">Thanks — your brief is in.</h2>
+                                        <p className="text-slate-600">We reply within one business day with a project outline, timeline, and team fit.</p>
+                                    </div>
+                                    <div className="text-left max-w-md mx-auto rounded-2xl border border-slate-200 bg-slate-50 p-5 space-y-2 text-sm text-slate-700">
+                                        <p><span className="font-semibold">Project:</span> {selectedProject?.title || 'Not set'}</p>
+                                        <p><span className="font-semibold">Budget:</span> {selectedBudget?.label || 'Not set'}</p>
+                                        <p><span className="font-semibold">Timeline:</span> {selectedTimeline?.label || 'Not set'}</p>
+                                        <p><span className="font-semibold">Company:</span> {formData.company.trim() || 'Not set'}</p>
+                                        <p><span className="font-semibold">Contact:</span> {formData.name.trim()} ({formData.email.trim()})</p>
+                                    </div>
+                                </div>
+                            ) : (
+                                <>
                             {/* Stepper */}
                             <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-8">
                                 {steps.map((item, idx) => {
@@ -169,7 +258,9 @@ const CustomOrderContent = () => {
                                                     return (
                                                         <button
                                                             key={type.value}
-                                                            onClick={() => setFormData({ ...formData, projectType: type.value })}
+                                                            type="button"
+                                                            aria-pressed={selected}
+                                                            onClick={() => selectOption('projectType', type.value)}
                                                             className={`text-left rounded-2xl border transition-all p-4 flex flex-col gap-2 hover:-translate-y-0.5 ${selected
                                                                 ? 'border-primary-600 shadow-lg bg-gradient-to-br from-primary-500 to-primary-700 text-white'
                                                                 : 'border-slate-200 bg-white hover:border-slate-300 shadow-sm'
@@ -196,50 +287,78 @@ const CustomOrderContent = () => {
                                             <h2 className="text-2xl font-heading font-bold text-slate-900 mb-2">Your details</h2>
                                             <p className="text-slate-600">So we can reach you with the plan.</p>
                                             <div className="grid md:grid-cols-2 gap-4">
-                                                <label className="flex flex-col gap-2">
-                                                    <span className="text-sm font-semibold text-slate-700">Name *</span>
+                                                <div className="flex flex-col gap-2">
+                                                    <label htmlFor="co-name" className={fieldLabelClass}>Name *</label>
                                                     <input
+                                                        id="co-name"
                                                         type="text"
                                                         name="name"
+                                                        autoComplete="name"
+                                                        required
+                                                        aria-required="true"
+                                                        aria-invalid={nameShown ? 'true' : 'false'}
+                                                        aria-describedby={nameShown ? 'co-name-error' : undefined}
                                                         value={formData.name}
                                                         onChange={handleInputChange}
-                                                        className="rounded-xl border border-slate-200 px-4 py-3 focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-100"
+                                                        onBlur={handleBlur}
+                                                        className={inputClass(Boolean(nameShown))}
                                                         placeholder="Jane Doe"
                                                     />
-                                                </label>
-                                                <label className="flex flex-col gap-2">
-                                                    <span className="text-sm font-semibold text-slate-700">Email *</span>
+                                                    {nameShown && <p id="co-name-error" className={fieldErrorClass}>{nameShown}</p>}
+                                                </div>
+                                                <div className="flex flex-col gap-2">
+                                                    <label htmlFor="co-email" className={fieldLabelClass}>Email *</label>
                                                     <input
+                                                        id="co-email"
                                                         type="email"
                                                         name="email"
+                                                        autoComplete="email"
+                                                        required
+                                                        aria-required="true"
+                                                        aria-invalid={emailShown ? 'true' : 'false'}
+                                                        aria-describedby={emailShown ? 'co-email-error' : undefined}
                                                         value={formData.email}
                                                         onChange={handleInputChange}
-                                                        className="rounded-xl border border-slate-200 px-4 py-3 focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-100"
+                                                        onBlur={handleBlur}
+                                                        className={inputClass(Boolean(emailShown))}
                                                         placeholder="jane@company.com"
                                                     />
-                                                </label>
-                                                <label className="flex flex-col gap-2">
-                                                    <span className="text-sm font-semibold text-slate-700">Company *</span>
+                                                    {emailShown && <p id="co-email-error" className={fieldErrorClass}>{emailShown}</p>}
+                                                </div>
+                                                <div className="flex flex-col gap-2">
+                                                    <label htmlFor="co-company" className={fieldLabelClass}>Company *</label>
                                                     <input
+                                                        id="co-company"
                                                         type="text"
                                                         name="company"
+                                                        autoComplete="organization"
+                                                        maxLength={100}
+                                                        required
+                                                        aria-required="true"
+                                                        aria-invalid={companyShown ? 'true' : 'false'}
+                                                        aria-describedby={companyShown ? 'co-company-error' : undefined}
                                                         value={formData.company}
                                                         onChange={handleInputChange}
-                                                        className="rounded-xl border border-slate-200 px-4 py-3 focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-100"
+                                                        onBlur={handleBlur}
+                                                        className={inputClass(Boolean(companyShown))}
                                                         placeholder="Company name"
                                                     />
-                                                </label>
-                                                <label className="flex flex-col gap-2">
-                                                    <span className="text-sm font-semibold text-slate-700">Phone</span>
+                                                    {companyShown && <p id="co-company-error" className={fieldErrorClass}>{companyShown}</p>}
+                                                </div>
+                                                <div className="flex flex-col gap-2">
+                                                    <label htmlFor="co-phone" className={fieldLabelClass}>Phone</label>
                                                     <input
+                                                        id="co-phone"
                                                         type="tel"
                                                         name="phone"
+                                                        autoComplete="tel"
+                                                        maxLength={40}
                                                         value={formData.phone}
                                                         onChange={handleInputChange}
-                                                        className="rounded-xl border border-slate-200 px-4 py-3 focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-100"
+                                                        className={inputClass(false)}
                                                         placeholder="+1 (555) 000-0000"
                                                     />
-                                                </label>
+                                                </div>
                                             </div>
                                         </div>
                                     )}
@@ -250,14 +369,16 @@ const CustomOrderContent = () => {
                                             <p className="text-slate-600">Help us understand budget guardrails and timelines.</p>
                                             <div className="space-y-4">
                                                 <div className="space-y-2">
-                                                    <span className="text-sm font-semibold text-slate-700">Budget *</span>
-                                                    <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3">
+                                                    <span id="co-budget-label" className={fieldLabelClass}>Budget *</span>
+                                                    <div role="group" aria-labelledby="co-budget-label" className="grid sm:grid-cols-2 md:grid-cols-3 gap-3">
                                                         {budgetRanges.map((range) => {
                                                             const selected = formData.budget === range.value;
                                                             return (
                                                                 <button
                                                                     key={range.value}
-                                                                    onClick={() => setFormData({ ...formData, budget: range.value })}
+                                                                    type="button"
+                                                                    aria-pressed={selected}
+                                                                    onClick={() => selectOption('budget', range.value)}
                                                                     className={`rounded-xl border px-4 py-3 text-sm font-semibold transition-all ${selected
                                                                         ? 'bg-gradient-to-r from-primary-500 to-primary-700 text-white border-primary-600 shadow-lg shadow-primary-500/30'
                                                                         : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300'
@@ -271,14 +392,16 @@ const CustomOrderContent = () => {
                                                 </div>
 
                                                 <div className="space-y-2">
-                                                    <span className="text-sm font-semibold text-slate-700">Timeline *</span>
-                                                    <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-3">
+                                                    <span id="co-timeline-label" className={fieldLabelClass}>Timeline *</span>
+                                                    <div role="group" aria-labelledby="co-timeline-label" className="grid sm:grid-cols-2 md:grid-cols-4 gap-3">
                                                         {timelines.map((time) => {
                                                             const selected = formData.timeline === time.value;
                                                             return (
                                                                 <button
                                                                     key={time.value}
-                                                                    onClick={() => setFormData({ ...formData, timeline: time.value })}
+                                                                    type="button"
+                                                                    aria-pressed={selected}
+                                                                    onClick={() => selectOption('timeline', time.value)}
                                                                     className={`rounded-xl border px-4 py-3 text-sm font-semibold transition-all ${selected
                                                                         ? 'bg-gradient-to-r from-primary-500 to-primary-700 text-white border-primary-600 shadow-lg shadow-primary-500/30'
                                                                         : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300'
@@ -291,28 +414,47 @@ const CustomOrderContent = () => {
                                                     </div>
                                                 </div>
 
-                                                <label className="flex flex-col gap-2">
-                                                    <span className="text-sm font-semibold text-slate-700">What should we know? *</span>
+                                                <div className="flex flex-col gap-2">
+                                                    <label htmlFor="co-description" className={fieldLabelClass}>What should we know? *</label>
                                                     <textarea
+                                                        id="co-description"
                                                         name="description"
+                                                        required
+                                                        aria-required="true"
+                                                        maxLength={MAX_DESCRIPTION_LENGTH}
                                                         value={formData.description}
                                                         onChange={handleInputChange}
                                                         rows={5}
-                                                        className="rounded-xl border border-slate-200 px-4 py-3 focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-100 resize-none"
+                                                        className={`${inputClass(false)} resize-none`}
                                                         placeholder="Key goals, required platforms, success metrics, and any constraints."
                                                     />
-                                                </label>
+                                                </div>
                                             </div>
                                         </div>
                                     )}
                                 </motion.div>
                             </AnimatePresence>
 
+                            {/* Honeypot: hidden from people and assistive tech; bots tend to fill it. */}
+                            <div aria-hidden="true" className="sr-only">
+                                <label htmlFor="co-website">Website</label>
+                                <input
+                                    id="co-website"
+                                    type="text"
+                                    name="website"
+                                    tabIndex={-1}
+                                    autoComplete="off"
+                                    value={formData.website}
+                                    onChange={handleInputChange}
+                                />
+                            </div>
+
                             {/* Navigation */}
                             <div className="mt-10 flex flex-col sm:flex-row sm:justify-between gap-3">
                                 <button
+                                    type="button"
                                     onClick={handleBack}
-                                    disabled={step === 1}
+                                    disabled={step === 1 || submitting}
                                     className={`inline-flex w-full sm:w-auto items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold border transition-all ${step === 1
                                         ? 'border-slate-200 text-slate-400 cursor-not-allowed bg-slate-50'
                                         : 'border-slate-300 text-slate-800 hover:border-primary-600 hover:text-primary-700 hover:-translate-y-0.5'
@@ -323,6 +465,7 @@ const CustomOrderContent = () => {
 
                                 {step < totalSteps ? (
                                     <button
+                                        type="button"
                                         onClick={handleNext}
                                         disabled={!isStepValid()}
                                         className={`inline-flex w-full sm:w-auto items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all ${!isStepValid()
@@ -334,17 +477,38 @@ const CustomOrderContent = () => {
                                     </button>
                                 ) : (
                                     <button
+                                        type="button"
                                         onClick={handleSubmit}
-                                        disabled={!isStepValid()}
-                                        className={`inline-flex w-full sm:w-auto items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all ${!isStepValid()
+                                        disabled={!isStepValid() || submitting}
+                                        aria-busy={submitting ? 'true' : 'false'}
+                                        className={`inline-flex w-full sm:w-auto items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all ${!isStepValid() || submitting
                                             ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
                                             : 'bg-gradient-to-r from-primary-500 to-primary-700 text-white hover:-translate-y-0.5 shadow-lg shadow-primary-500/40'
                                             }`}
                                     >
-                                        Submit request <FiSend />
+                                        {submitting ? 'Sending…' : 'Submit request'} <FiSend />
                                     </button>
                                 )}
                             </div>
+
+                            {step === totalSteps && submitFailed && (
+                                <div
+                                    role="alert"
+                                    className="mt-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+                                >
+                                    We could not send your request just now. Please try again, or email{' '}
+                                    <a href={`mailto:${SUPPORT_EMAIL}`} className="font-semibold underline">{SUPPORT_EMAIL}</a>.
+                                </div>
+                            )}
+
+                            {step === totalSteps && (
+                                <p className="mt-4 text-xs text-slate-500">
+                                    By submitting you agree to our{' '}
+                                    <a href="/privacy" className="underline hover:text-primary-700">Privacy Policy</a>.
+                                </p>
+                            )}
+                                </>
+                            )}
                         </div>
 
                         {/* Sidebar */}
@@ -365,10 +529,10 @@ const CustomOrderContent = () => {
                             <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm">
                                 <h4 className="text-lg font-semibold text-slate-900 mb-3">Your selections</h4>
                                 <div className="space-y-2 text-sm text-slate-700">
-                                    <p><span className="font-semibold">Project:</span> {formData.projectType || 'Not set'}</p>
-                                    <p><span className="font-semibold">Budget:</span> {formData.budget || 'Not set'}</p>
-                                    <p><span className="font-semibold">Timeline:</span> {formData.timeline || 'Not set'}</p>
-                                    <p><span className="font-semibold">Contact:</span> {formData.email || 'Not set'}</p>
+                                    <p><span className="font-semibold">Project:</span> {selectedProject?.title || 'Not set'}</p>
+                                    <p><span className="font-semibold">Budget:</span> {selectedBudget?.label || 'Not set'}</p>
+                                    <p><span className="font-semibold">Timeline:</span> {selectedTimeline?.label || 'Not set'}</p>
+                                    <p><span className="font-semibold">Contact:</span> {formData.email.trim() || 'Not set'}</p>
                                 </div>
                             </div>
 

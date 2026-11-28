@@ -1,4 +1,4 @@
-export const SITE_URL = 'https://softdevin.com';
+export const SITE_URL = 'https://www.softdevin.com';
 
 export const toJsonLd = (data) => JSON.stringify(data).replace(/</g, '\\u003c');
 
@@ -11,3 +11,14 @@ export const absoluteUrl = (path = '') => {
     }
     return `${SITE_URL}${path.startsWith('/') ? '' : '/'}${path}`;
 };
+
+export const createBreadcrumbs = (items) => ({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: item.name,
+        item: absoluteUrl(item.path),
+    })),
+});

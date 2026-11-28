@@ -95,17 +95,23 @@ const ServiceCard = ({ item, index }) => {
                         {item.about}
                     </p>
 
-                    {/* Learn more link */}
-                    <motion.div
-                        className="flex items-center gap-2 text-sm font-semibold text-primary-600"
-                        animate={{ x: isHovered ? 4 : 0 }}
-                        transition={{ duration: 0.3 }}
+                    {/* CTA link to the custom order form */}
+                    <Link
+                        href="/custom-order"
+                        aria-label={`Discuss this service: ${item.title}`}
+                        className="inline-flex items-center gap-2 text-sm font-semibold text-primary-600 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                     >
-                        <span>Explore service</span>
-                        <FiArrowRight
-                            className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
-                        />
-                    </motion.div>
+                        <motion.span
+                            className="inline-flex items-center gap-2"
+                            animate={{ x: isHovered ? 4 : 0 }}
+                            transition={{ duration: 0.3 }}
+                        >
+                            <span>Discuss this service</span>
+                            <FiArrowRight
+                                className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
+                            />
+                        </motion.span>
+                    </Link>
                 </div>
             </div>
         </motion.div>

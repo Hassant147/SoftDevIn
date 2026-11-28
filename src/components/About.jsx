@@ -1,6 +1,5 @@
-import React, { useEffect, useRef } from 'react';
-import { motion, useAnimation } from 'framer-motion';
-import { FiLayers, FiCode, FiTrendingUp, FiUsers } from 'react-icons/fi';
+import React from 'react';
+import { motion } from 'framer-motion';
 import SectionLabel from './SectionLabel';
 
 const pillars = [
@@ -11,32 +10,17 @@ const pillars = [
 ];
 
 const About = () => {
-    const controls = useAnimation();
-    const sectionRef = useRef(null);
-
-    useEffect(() => {
-        const handleScroll = () => {
-            if (!sectionRef.current) return;
-            const top = sectionRef.current.getBoundingClientRect().top;
-            if (top < window.innerHeight * 0.8) {
-                controls.start({ opacity: 1, y: 0, transition: { duration: 0.7 } });
-            }
-        };
-        window.addEventListener('scroll', handleScroll);
-        handleScroll();
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, [controls]);
-
     return (
         <section
             id="about"
-            ref={sectionRef}
             className="section-container bg-gradient-to-b from-white via-slate-50 to-white text-slate-900 border-t border-slate-200"
         >
             <div className="content-container grid lg:grid-cols-[1.2fr_0.8fr] gap-10 items-center">
                 <motion.div
                     initial={{ opacity: 0, y: 24 }}
-                    animate={controls}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.7 }}
+                    viewport={{ once: true, amount: 0.15 }}
                     className="space-y-5"
                 >
                     <SectionLabel>About SoftDevIn</SectionLabel>
@@ -72,6 +56,7 @@ const About = () => {
                             </div>
                             <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-semibold">Active</span>
                         </div>
+                        <p className="text-xs text-slate-500 mb-3">Illustrative project status</p>
                         <div className="space-y-3 text-sm">
                             <div className="flex items-center justify-between">
                                 <span className="text-slate-700">AI assistants & RAG tools</span>
@@ -97,16 +82,16 @@ const About = () => {
                         </div>
                         <div className="mt-6 grid grid-cols-3 gap-3 text-center">
                             <div className="rounded-2xl bg-slate-50 border border-slate-200 p-3">
-                                <p className="text-lg font-bold text-slate-900">120+</p>
-                                <p className="text-xs text-slate-500 uppercase tracking-[0.12em]">Engineers</p>
+                                <p className="text-lg font-bold text-slate-900">25+</p>
+                                <p className="text-xs text-slate-500 uppercase tracking-[0.12em]">Team members</p>
                             </div>
                             <div className="rounded-2xl bg-slate-50 border border-slate-200 p-3">
-                                <p className="text-lg font-bold text-slate-900">24/7</p>
-                                <p className="text-xs text-slate-500 uppercase tracking-[0.12em]">Support</p>
+                                <p className="text-lg font-bold text-slate-900">40+</p>
+                                <p className="text-xs text-slate-500 uppercase tracking-[0.12em]">Projects delivered</p>
                             </div>
                             <div className="rounded-2xl bg-slate-50 border border-slate-200 p-3">
-                                <p className="text-lg font-bold text-slate-900">100%</p>
-                                <p className="text-xs text-slate-500 uppercase tracking-[0.12em]">Delivery</p>
+                                <p className="text-lg font-bold text-slate-900">3+</p>
+                                <p className="text-xs text-slate-500 uppercase tracking-[0.12em]">Regions</p>
                             </div>
                         </div>
                     </div>

@@ -3,9 +3,10 @@
 import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { FaArrowRight, FaExternalLinkAlt } from 'react-icons/fa';
+import { FaArrowRight } from 'react-icons/fa';
 import { caseStudies } from '../export';
 import { toJsonLd } from '../lib/seo';
+import { slugify } from '../lib/slug';
 
 import SectionLabel from './SectionLabel';
 import SectionTitle from './SectionTitle';
@@ -23,13 +24,13 @@ const WorkContent = () => {
                 "@type": "ListItem",
                 "position": 1,
                 "name": "Home",
-                "item": "https://softdevin.com"
+                "item": "https://www.softdevin.com"
             },
             {
                 "@type": "ListItem",
                 "position": 2,
                 "name": "Our Work",
-                "item": "https://softdevin.com/work"
+                "item": "https://www.softdevin.com/work"
             }
         ]
     };
@@ -50,11 +51,10 @@ const WorkContent = () => {
 
                 <div className="content-container page-hero__content relative z-10">
                     <SectionLabel>Case Studies</SectionLabel>
-                    <SectionTitle normalText="Delivering Digital" highlightText="Excellence" Tag="h1" />
+                    <SectionTitle normalText="Case studies from" highlightText="real engagements" Tag="h1" />
                     <motion.p
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6, delay: 0.2 }}
                         className="page-hero__description"
                     >
                         Explore our portfolio of enterprise-grade solutions, from AI-powered analytics to global e-commerce platforms.
@@ -69,11 +69,12 @@ const WorkContent = () => {
                         {caseStudies.map((project, index) => (
                             <motion.div
                                 key={project.id}
+                                id={slugify(project.title)}
                                 initial={{ opacity: 0, y: 40 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true, margin: "-100px" }}
                                 transition={{ duration: 0.6 }}
-                                className={`flex flex-col ${index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-12 items-center`}
+                                className={`scroll-mt-28 flex flex-col ${index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-12 items-center`}
                             >
                                 {/* Visual Side (stylized metrics panel) */}
                                 <div className="w-full lg:w-1/2">
@@ -84,7 +85,7 @@ const WorkContent = () => {
                                                     {project.category}
                                                 </span>
                                                 <span className="text-xs uppercase tracking-[0.18em] font-semibold bg-slate-50 text-slate-600 px-3 py-1 rounded-full border border-slate-200 flex items-center gap-2">
-                                                    <FaExternalLinkAlt className="w-3 h-3" />
+                                                    <span className="w-1.5 h-1.5 rounded-full bg-slate-400" aria-hidden="true" />
                                                     Live
                                                 </span>
                                             </div>

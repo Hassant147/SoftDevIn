@@ -636,11 +636,6 @@ button,
   transform: rotateY(-6deg) rotateX(5deg) translateZ(10px);
 }
 
-/* Subtle dot indicators spacing */
-.slick-dots li button:before {
-  font-size: 10px;
-}
-
 @media (max-width: 768px) {
   .tilt-card {
     position: relative;

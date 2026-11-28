@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { FiClock, FiFilter, FiSearch, FiArrowUpRight, FiTag } from 'react-icons/fi';
+import { FiClock, FiSearch, FiArrowUpRight, FiTag } from 'react-icons/fi';
 import { blogPosts } from '../data/blogPosts';
 
 const formatDate = (date) =>
@@ -107,14 +107,6 @@ const BlogContent = () => {
                                         className="h-12 w-full rounded-[14px] border border-slate-200/80 bg-white/75 pl-10 pr-4 text-sm shadow-sm transition focus:border-primary-100 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-200/70 md:text-base"
                                     />
                                 </div>
-                                <button
-                                    type="button"
-                                    className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl border border-slate-200/80 bg-white/80 px-4 text-xs font-semibold uppercase tracking-[0.16em] text-slate-600 shadow-sm transition hover:-translate-y-0.5 hover:border-primary-200 hover:text-primary-700"
-                                    aria-label="Filter curated posts"
-                                >
-                                    <FiFilter className="text-slate-500" />
-                                    Curated weekly
-                                </button>
                             </div>
                         </div>
                     </div>
@@ -186,10 +178,14 @@ const BlogContent = () => {
                             className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white/95 shadow-sm transition-shadow hover:-translate-y-1 hover:shadow-xl"
                         >
                             <div
-                                className="h-36 w-full rounded-t-2xl"
+                                className="relative h-36 w-full overflow-hidden rounded-t-2xl"
                                 style={{ backgroundImage: post.heroGradient, backgroundSize: 'cover', backgroundPosition: 'center' }}
                                 aria-hidden="true"
-                            />
+                            >
+                                <span className="absolute inset-0 flex items-end p-5 text-4xl font-bold uppercase tracking-[0.08em] text-primary-700/15 select-none">
+                                    {post.category}
+                                </span>
+                            </div>
                             <div className="flex flex-1 flex-col gap-3 p-6">
                                 <div className="flex items-center gap-2 text-xs font-semibold text-primary-700 uppercase tracking-[0.14em]">
                                     <span className="px-3 py-1 rounded-full bg-primary-50 border border-primary-100">{post.category}</span>

@@ -52,7 +52,7 @@ const CareersContent = () => {
                     <SectionTitle normalText="Join our global" highlightText="team" Tag="h1" />
 
                     <motion.p
-                        initial={{ opacity: 0, y: 30 }}
+                        initial={{ opacity: 1, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.2 }}
                         className="page-hero__description"
@@ -177,6 +177,9 @@ const CareersContent = () => {
                     onClick={() => setSelectedJob(null)}
                 >
                     <motion.div
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label={selectedJob.title}
                         initial={{ opacity: 0, scale: 0.9 }}
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.9 }}
@@ -199,6 +202,8 @@ const CareersContent = () => {
                                 </div>
                             </div>
                             <button
+                                type="button"
+                                aria-label="Close job details"
                                 onClick={() => setSelectedJob(null)}
                                 className="text-neutral-400 hover:text-neutral-900 text-2xl p-2 transition-colors"
                             >

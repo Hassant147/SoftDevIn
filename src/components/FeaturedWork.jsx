@@ -1,8 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { FaArrowRight, FaExternalLinkAlt } from 'react-icons/fa';
+import { FaArrowRight } from 'react-icons/fa';
 import { caseStudies } from '../export';
+import { slugify } from '../lib/slug';
 import SectionLabel from './SectionLabel';
 
 const FeaturedWork = () => {
@@ -49,7 +50,7 @@ const FeaturedWork = () => {
                                         {project.category}
                                     </span>
                                     <span className="text-[11px] font-semibold text-slate-600 px-3 py-1 rounded-full bg-slate-50 border border-slate-200 flex items-center gap-2">
-                                        <FaExternalLinkAlt className="w-3 h-3" />
+                                        <span className="w-1.5 h-1.5 rounded-full bg-slate-400" aria-hidden="true" />
                                         Live
                                     </span>
                                 </div>
@@ -65,7 +66,7 @@ const FeaturedWork = () => {
                                 <div className="grid grid-cols-2 gap-3">
                                     <div className="rounded-2xl border border-slate-200 bg-slate-50/70 px-3 py-3">
                                         <p className="text-[11px] uppercase tracking-[0.16em] text-slate-500 font-semibold">Impact</p>
-                                        <p className="text-[13px] text-slate-800 mt-1 leading-snug line-clamp-3">{project.impact}</p>
+                                        <p className="text-[13px] text-slate-800 mt-1 leading-snug">{project.impact}</p>
                                     </div>
                                     <div className="rounded-2xl border border-slate-200 bg-white px-3 py-3">
                                         <p className="text-[11px] uppercase tracking-[0.16em] text-slate-500 font-semibold">Stack</p>
@@ -82,7 +83,7 @@ const FeaturedWork = () => {
                                 </div>
 
                                 <Link
-                                    href="/work"
+                                    href={`/work#${slugify(project.title)}`}
                                     className="inline-flex items-center gap-2 text-primary-700 font-semibold hover:text-primary-600 transition-colors mt-auto"
                                 >
                                     Read the case study

@@ -13,7 +13,7 @@ const BlogPostContent = ({ post }) => {
     const slug = post.slug;
 
     const shareUrl =
-        typeof window !== 'undefined' ? `${window.location.origin}/blog/${slug}` : `https://softdevin.com/blog/${slug}`;
+        typeof window !== 'undefined' ? `${window.location.origin}/blog/${slug}` : `https://www.softdevin.com/blog/${slug}`;
 
     const handleCopy = async () => {
         try {
@@ -119,8 +119,8 @@ const BlogPostContent = ({ post }) => {
 
                 <div className="grid md:grid-cols-2 gap-4 bg-slate-50 border border-slate-200 rounded-2xl p-6">
                     <div className="space-y-2">
-                        <p className="text-xs uppercase tracking-[0.16em] font-semibold text-primary-700">SEO details</p>
-                        <p className="text-sm text-neutral-600">Semantic headings, schema, fast-loading assets, and intent-mapped internal links—built to rank and convert.</p>
+                        <p className="text-xs uppercase tracking-[0.16em] font-semibold text-primary-700">WORK WITH US</p>
+                        <p className="text-sm text-neutral-600">Planning something similar? Send us a short brief and we&apos;ll reply with a delivery plan within one business day.</p>
                     </div>
                     <div className="flex items-center justify-end">
                         <Link
@@ -152,10 +152,14 @@ const BlogPostContent = ({ post }) => {
                             className="group flex flex-col rounded-2xl border border-slate-200 bg-white shadow-sm hover:shadow-lg transition-shadow"
                         >
                             <div
-                                className="h-28 w-full rounded-t-2xl"
+                                className="relative h-28 w-full overflow-hidden rounded-t-2xl"
                                 style={{ backgroundImage: item.heroGradient, backgroundSize: 'cover', backgroundPosition: 'center' }}
                                 aria-hidden="true"
-                            />
+                            >
+                                <span className="absolute inset-0 flex items-end p-4 text-3xl font-bold uppercase tracking-[0.08em] text-primary-700/15 select-none">
+                                    {item.category}
+                                </span>
+                            </div>
                             <div className="p-5 flex-1 flex flex-col gap-3">
                                 <div className="flex items-center gap-2 text-xs font-semibold text-primary-700 uppercase tracking-[0.14em]">
                                     <span className="px-3 py-1 rounded-full bg-primary-50 border border-primary-100">{item.category}</span>

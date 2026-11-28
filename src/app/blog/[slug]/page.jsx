@@ -2,7 +2,7 @@ import React from 'react';
 import { notFound } from 'next/navigation';
 import BlogPostContent from '../../../components/BlogPostContent';
 import { blogPosts } from '../../../data/blogPosts';
-import { SITE_URL, toJsonLd } from '../../../lib/seo';
+import { SITE_URL, toJsonLd, createBreadcrumbs, absoluteUrl } from '../../../lib/seo';
 
 export const dynamicParams = false;
 export const dynamic = 'force-static';
@@ -87,6 +87,9 @@ export default async function Page({ params }) {
         '@type': 'BlogPosting',
         headline: post.title,
         datePublished: post.date,
+        dateModified: post.date,
+        inLanguage: 'en-US',
+        image: absoluteUrl(post.ogImage || '/opengraph-image.png'),
         author: {
             '@type': 'Person',
             name: post.author,
@@ -107,13 +110,24 @@ export default async function Page({ params }) {
         },
     };
 
+    const breadcrumbSchema = createBreadcrumbs([
+        { name: 'Home', path: '/' },
+        { name: 'Blog', path: '/blog' },
+        { name: post.title, path: `/blog/${post.slug}` },
+    ]);
+
     return (
         <>
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: toJsonLd(articleSchema) }}
             />
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: toJsonLd(breadcrumbSchema) }}
+            />
             <BlogPostContent post={post} />
         </>
     );
 }
+

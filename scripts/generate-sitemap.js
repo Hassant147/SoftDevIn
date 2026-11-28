@@ -12,7 +12,7 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-const SITE_URL = 'https://softdevin.com';
+const SITE_URL = 'https://www.softdevin.com';
 const OUTPUT_DIR = join(__dirname, '../dist');
 
 // Define all static routes

@@ -7,7 +7,7 @@ export const servicesinfo = [
     icon: <FiCode />,
     title: "Enterprise Engineering",
     about:
-      "Scalable, fault-tolerant software architectures designed for high-availability environments. We build systems that grow with your business, ensuring 99.99% uptime and robust security compliance.",
+      "Scalable, fault-tolerant software architectures designed for high-availability environments. We build systems that grow with your business, with robust security practices built in.",
     label: "Learn More",
   },
   {
@@ -42,22 +42,23 @@ export const servicesinfo = [
 
 
 
+// Figures match the About page (/about).
 export const counts = [
   {
-    value: "50+",
-    title: "Enterprise Clients",
+    value: "20+",
+    title: "Clients served",
   },
   {
-    value: "100%",
-    title: "Delivery Success",
+    value: "40+",
+    title: "Projects delivered",
   },
   {
-    value: "5M+",
-    title: "Users Supported",
+    value: "25+",
+    title: "Team members",
   },
   {
-    value: "24/7",
-    title: "Global Support",
+    value: "3+",
+    title: "Regions",
   },
 ];
 
@@ -98,36 +99,6 @@ export const engagementModels = [
 ];
 
 
-
-// Realistic Testimonials
-export const testidata = [
-  {
-    image: "https://randomuser.me/api/portraits/men/32.jpg",
-    review:
-      "SoftDevIn didn't just build our platform; they re-engineered our entire workflow. Their technical depth in microservices architecture allowed us to scale from 10k to 1M users without a hitch.",
-    name: "Robert Fox",
-    post: "VP of Engineering, FinCore Systems",
-  },
-  {
-    image: "https://randomuser.me/api/portraits/women/44.jpg",
-    review:
-      "We needed a partner who understood complex regulatory requirements for our healthcare data. SoftDevIn delivered a HIPAA-compliant AI solution that exceeded our accuracy benchmarks.",
-    name: "Sarah Jenkins",
-    post: "CTO, HealthGuard AI",
-  },
-  {
-    image: "https://randomuser.me/api/portraits/men/67.jpg",
-    review:
-      "The dedicated team we hired from SoftDevIn integrated perfectly with our in-house developers. They brought senior-level expertise in React and Node.js that accelerated our roadmap by months.",
-    name: "Michael Chen",
-    post: "Director of Product, E-Comm Global",
-  },
-];
-
-
-
-
-import { FaReact, FaNodeJs, FaDatabase, FaDocker } from 'react-icons/fa';
 
 export const caseStudies = [
   {

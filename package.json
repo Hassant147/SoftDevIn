@@ -7,13 +7,14 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "seo:check": "node ./scripts/seo-check.mjs"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.0",
     "@hookform/resolvers": "^5.2.2",
     "@studio-freight/lenis": "^1.0.42",
+    "@vercel/analytics": "^2.0.1",
     "aos": "^2.3.4",
     "eslint-config-next": "^16.1.0",
     "framer-motion": "^11.18.0",
@@ -30,9 +31,7 @@
     "react-parallax-tilt": "^1.7.272",
     "react-scroll": "^1.9.0",
     "react-scroll-parallax": "^3.4.5",
-    "react-slick": "^0.30.3",
     "react-tsparticles": "^2.12.2",
-    "slick-carousel": "^1.8.1",
     "tsparticles": "^3.7.1",
     "zod": "^4.1.13"
   },
@@ -43,7 +42,6 @@
     "eslint": "^9.39.2",
     "eslint-plugin-react": "^7.34.1",
     "eslint-plugin-react-hooks": "^7.0.1",
-    "eslint-plugin-react-refresh": "^0.4.6",
     "postcss": "^8.4.38",
     "tailwindcss": "^3.4.3"
   }

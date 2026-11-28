@@ -44,7 +44,7 @@ const PricingCard = ({ item }) => {
             {/* Card Content */}
             <div className="relative z-10 w-full">
                 {/* Service Type */}
-                <h1 className="text-slate-900 font-semibold text-xl">{item.type}</h1>
+                <h3 className="text-slate-900 font-semibold text-xl">{item.type}</h3>
 
                 {/* Service Description */}
                 <p className="text-slate-700 mt-4 min-h-[48px]">{item.about}</p>
@@ -86,9 +86,9 @@ const Pricing = () => {
             <div className="content-container flex flex-col items-center">
                 <div className="text-center space-y-3 mb-10">
                     <SectionLabel>Engagement Models</SectionLabel>
-                    <h1 className="section-title">
+                    <h2 className="section-title">
                         Flexible ways to partner
-                    </h1>
+                    </h2>
                     <p className="text-slate-700 max-w-2xl mx-auto">
                         Whether you need a full product team or specialized experts, we adapt to your workflow.
                     </p>

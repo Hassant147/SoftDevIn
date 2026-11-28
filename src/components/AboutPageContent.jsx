@@ -33,7 +33,7 @@ const timeline = [
     {
         year: '2026',
         title: 'SoftDevIn Platform',
-        description: 'Targeting launch of our own SaaS product, combining AI orchestration with enterprise controls.',
+        description: 'Building our own SaaS product, combining AI orchestration with enterprise controls.',
     },
 ];
 
@@ -52,6 +52,19 @@ const stats = [
 ];
 
 
+
+// Single milestone card. Rendered exactly once per timeline item so each
+// heading appears once in the DOM; responsive placement is handled by the
+// parent grid (desktop: alternating left/right slot, mobile: full width).
+const TimelineCard = ({ item }) => (
+    <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-md shadow-slate-200/60">
+        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-50 border border-primary-100 text-primary-700 text-xs font-semibold uppercase tracking-[0.12em]">
+            {item.year}
+        </span>
+        <h3 className="text-xl font-semibold text-slate-900 mt-3 mb-2">{item.title}</h3>
+        <p className="text-neutral-600 leading-relaxed text-sm">{item.description}</p>
+    </div>
+);
 
 const AboutContent = () => {
     const [statsVisible, setStatsVisible] = useState(false);
@@ -81,7 +94,7 @@ const AboutContent = () => {
             <section className="page-hero">
                 <div className="content-container">
                     <motion.div
-                        initial={{ opacity: 0, y: 30 }}
+                        initial={{ opacity: 1, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6 }}
                         className="page-hero__content space-y-6"
@@ -214,56 +227,16 @@ const AboutContent = () => {
                                         transition={{ duration: 0.5, delay: index * 0.05 }}
                                         className="grid lg:grid-cols-[1fr_auto_1fr] items-start gap-6"
                                     >
-                                        {/* Left column */}
-                                        {left ? (
-                                            <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-md shadow-slate-200/60">
-                                                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-50 border border-primary-100 text-primary-700 text-xs font-semibold uppercase tracking-[0.12em]">
-                                                    {item.year}
-                                                </span>
-                                                <h3 className="text-xl font-semibold text-slate-900 mt-3 mb-2">{item.title}</h3>
-                                                <p className="text-neutral-600 leading-relaxed text-sm">{item.description}</p>
-                                            </div>
-                                        ) : (
-                                            <div className="hidden lg:block" />
-                                        )}
+                                        {/* Left slot: card on desktop left side. Placeholder keeps the grid aligned; hidden on mobile. */}
+                                        {left ? <TimelineCard item={item} /> : <div className="hidden lg:block" />}
 
-                                        {/* Center dot */}
-                                        <div className="flex items-center justify-center">
+                                        {/* Center dot (desktop only) */}
+                                        <div className="hidden lg:flex items-center justify-center">
                                             <div className="w-4 h-4 rounded-full bg-gradient-to-r from-primary-500 to-primary-700 shadow-[0_0_0_6px_rgba(124,58,237,0.12)]" />
                                         </div>
 
-                                        {/* Right column */}
-                                        {!left ? (
-                                            <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-md shadow-slate-200/60">
-                                                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-50 border border-primary-100 text-primary-700 text-xs font-semibold uppercase tracking-[0.12em]">
-                                                    {item.year}
-                                                </span>
-                                                <h3 className="text-xl font-semibold text-slate-900 mt-3 mb-2">{item.title}</h3>
-                                                <p className="text-neutral-600 leading-relaxed text-sm">{item.description}</p>
-                                            </div>
-                                        ) : (
-                                            <div className="hidden lg:block" />
-                                        )}
-
-                                        {/* Mobile single column view */}
-                                        {left && (
-                                            <div className="lg:hidden bg-white border border-slate-200 rounded-2xl p-6 shadow-md shadow-slate-200/60 mt-2">
-                                                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-50 border border-primary-100 text-primary-700 text-xs font-semibold uppercase tracking-[0.12em]">
-                                                    {item.year}
-                                                </span>
-                                                <h3 className="text-xl font-semibold text-slate-900 mt-3 mb-2">{item.title}</h3>
-                                                <p className="text-neutral-600 leading-relaxed text-sm">{item.description}</p>
-                                            </div>
-                                        )}
-                                        {!left && (
-                                            <div className="lg:hidden bg-white border border-slate-200 rounded-2xl p-6 shadow-md shadow-slate-200/60 mt-2">
-                                                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-50 border border-primary-100 text-primary-700 text-xs font-semibold uppercase tracking-[0.12em]">
-                                                    {item.year}
-                                                </span>
-                                                <h3 className="text-xl font-semibold text-slate-900 mt-3 mb-2">{item.title}</h3>
-                                                <p className="text-neutral-600 leading-relaxed text-sm">{item.description}</p>
-                                            </div>
-                                        )}
+                                        {/* Right slot: card on desktop right side. On mobile the card stays visible and the placeholder is hidden. */}
+                                        {left ? <div className="hidden lg:block" /> : <TimelineCard item={item} />}
                                     </motion.div>
                                 );
                             })}

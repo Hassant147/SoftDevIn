@@ -1,16 +1,24 @@
 import React from 'react';
 import CustomOrderContent from '../../components/CustomOrderContent';
+import { SITE_URL, toJsonLd, createBreadcrumbs } from '../../lib/seo';
 
 export const metadata = {
-    title: 'Start a Project - Custom Software Development',
-    description: 'Tell us about your project. We build custom web apps, mobile apps, and AI solutions tailored to your business needs.',
-    keywords: 'hire developers, custom software quote, app development cost, software project brief',
+    title: 'Start a Project - Request a Quote & Scope Your Software',
+    description: 'Tell us about your project requirements. Get an architectural assessment, timeline estimate, and quote for custom web, mobile, or AI product development.',
+    keywords: [
+        'hire developers',
+        'custom software quote',
+        'software development cost estimate',
+        'hire dedicated engineering team',
+        'ai product development quote',
+        'software project brief',
+    ],
     alternates: {
         canonical: '/custom-order',
     },
     openGraph: {
-        title: 'Start a Project - Custom Software Development',
-        description: 'Tell us about your project. We build custom web apps, mobile apps, and AI solutions tailored to your business needs.',
+        title: 'Start a Project - Request a Quote & Scope Your Software | SoftDevIn',
+        description: 'Tell us about your project requirements. Get an architectural assessment, timeline estimate, and quote for custom web, mobile, or AI product development.',
         url: '/custom-order',
         type: 'website',
         siteName: 'SoftDevIn',
@@ -19,18 +27,52 @@ export const metadata = {
                 url: '/opengraph-image.png',
                 width: 1200,
                 height: 630,
-                alt: 'SoftDevIn',
+                alt: 'Start a Project with SoftDevIn',
             },
         ],
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Start a Project - Custom Software Development',
-        description: 'Tell us about your project. We build custom web apps, mobile apps, and AI solutions tailored to your business needs.',
+        title: 'Start a Project - Request a Quote & Scope Your Software | SoftDevIn',
+        description: 'Tell us about your project requirements. Get an architectural assessment, timeline estimate, and quote for custom web, mobile, or AI product development.',
         images: ['/twitter-image.png'],
     },
 };
 
 export default function Page() {
-    return <CustomOrderContent />;
+    const contactPageSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'ContactPage',
+        name: 'Start a Project with SoftDevIn',
+        description:
+            'Submit your custom software or AI project brief to receive scope and cost estimates.',
+        url: `${SITE_URL}/custom-order`,
+        mainEntity: {
+            '@type': 'Organization',
+            name: 'SoftDevIn',
+            url: SITE_URL,
+            email: 'support@softdevin.com',
+            telephone: '+92-336-5690614',
+        },
+    };
+
+    const breadcrumbSchema = createBreadcrumbs([
+        { name: 'Home', path: '/' },
+        { name: 'Start a Project', path: '/custom-order' },
+    ]);
+
+    return (
+        <>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: toJsonLd(contactPageSchema) }}
+            />
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: toJsonLd(breadcrumbSchema) }}
+            />
+            <CustomOrderContent />
+        </>
+    );
 }
+
