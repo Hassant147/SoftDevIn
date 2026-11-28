@@ -21,6 +21,13 @@
 - [Australia](https://www.softdevin.com/regions/australia)
 - [UAE, Saudi Arabia, Qatar, Oman and Kuwait](https://www.softdevin.com/regions/gulf)
 
+## Games (browser games; nothing personal collected)
+
+- [Games](https://www.softdevin.com/games): short planning, fixing and launch games
+- [Blueprint Builder](https://www.softdevin.com/games/blueprint-builder): choose app features and get a rough blueprint
+- [Spreadsheet Escape](https://www.softdevin.com/games/spreadsheet-escape): fix a messy sales sheet
+- [Launch Day](https://www.softdevin.com/games/launch-day): prepare a release and run the launch
+
 ## Sample demos (made-up data, not client projects)
 
 - [Booking app demo](https://www.softdevin.com/demos/booking-app)

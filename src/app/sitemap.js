@@ -2,6 +2,7 @@ import { blogPosts } from '../data/blogPosts';
 import { services } from '../data/services';
 import { regions } from '../data/regions';
 import { demos } from '../data/demos';
+import { games } from '../data/games';
 import { SITE_URL } from '../lib/seo';
 
 export default function sitemap() {
@@ -60,6 +61,21 @@ export default function sitemap() {
         priority: 0.6,
     }));
 
+    const gameRoutes = [
+        {
+            url: `${SITE_URL}/games`,
+            lastModified: new Date('2026-11-30'),
+            changeFrequency: 'monthly',
+            priority: 0.6,
+        },
+        ...games.map((game) => ({
+            url: `${SITE_URL}/games/${game.slug}`,
+            lastModified: new Date(game.updated),
+            changeFrequency: 'monthly',
+            priority: 0.6,
+        })),
+    ];
+
     const blogRoutes = blogPosts.map((post) => ({
         url: `${SITE_URL}/blog/${post.slug}`,
         lastModified: new Date(post.date),
@@ -67,5 +83,5 @@ export default function sitemap() {
         priority: 0.7,
     }));
 
-    return [...staticRoutes, ...serviceRoutes, ...regionRoutes, ...demoRoutes, ...blogRoutes];
+    return [...staticRoutes, ...serviceRoutes, ...regionRoutes, ...demoRoutes, ...gameRoutes, ...blogRoutes];
 }

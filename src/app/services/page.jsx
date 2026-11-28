@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import SectionLabel from '../../components/SectionLabel';
 import ServiceTitle from '../../components/services/ServiceTitle';
 import ServiceLinkCard from '../../components/services/ServiceLinkCard';
@@ -96,7 +97,8 @@ export default function Page() {
                             ))}
                         </div>
                         <p className="mt-8 mb-0 max-w-3xl mx-auto text-center text-slate-600">
-                            Not sure which applies? Many projects touch more than one. Describe the problem in your own words and we can work out the scope from there.
+                            Not sure which applies? Many projects touch more than one. Describe the problem in your own words and we can work out the scope from there.{' '}
+                            <Link href="/games" className="font-semibold text-primary-700 underline underline-offset-4">Or try a short game</Link>.
                         </p>
                     </div>
                 </section>

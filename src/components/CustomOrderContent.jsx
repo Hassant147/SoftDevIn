@@ -83,9 +83,9 @@ const inputClass = (hasError) =>
 const fieldLabelClass = 'text-sm font-semibold text-slate-700';
 const fieldErrorClass = 'text-sm text-red-600';
 
-const CustomOrderContent = () => {
+const CustomOrderContent = ({ initialBrief = '' }) => {
     const [step, setStep] = useState(1);
-    const [formData, setFormData] = useState(initialFormData);
+    const [formData, setFormData] = useState(() => ({ ...initialFormData, description: initialBrief }));
     const [touched, setTouched] = useState({});
     const [submitting, setSubmitting] = useState(false);
     const [submitted, setSubmitted] = useState(false);
@@ -108,6 +108,7 @@ const CustomOrderContent = () => {
         const { name, value } = e.target;
         setFormData((prev) => ({ ...prev, [name]: value }));
     };
+
 
     const handleBlur = (e) => {
         const { name } = e.target;

@@ -1,5 +1,6 @@
 import React from 'react';
 import CustomOrderContent from '../../components/CustomOrderContent';
+import { toBrief } from '../../data/games';
 import { SITE_URL, toJsonLd, createBreadcrumbs } from '../../lib/seo';
 
 export const metadata = {
@@ -39,7 +40,11 @@ export const metadata = {
     },
 };
 
-export default function Page() {
+// A game result arrives as ?brief=... (only the visitor's choices, never personal details).
+export default async function Page({ searchParams }) {
+    const { brief } = await searchParams;
+    const initialBrief = typeof brief === 'string' ? toBrief(brief) : '';
+
     const contactPageSchema = {
         '@context': 'https://schema.org',
         '@type': 'ContactPage',
@@ -72,7 +77,7 @@ export default function Page() {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: toJsonLd(breadcrumbSchema) }}
             />
-            <CustomOrderContent />
+            <CustomOrderContent initialBrief={initialBrief} />
         </>
     );
 }
