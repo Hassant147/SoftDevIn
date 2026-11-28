@@ -49,6 +49,7 @@ export default function Page() {
         url: `${SITE_URL}/about`,
         mainEntity: {
             '@type': 'Organization',
+            '@id': `${SITE_URL}/#organization`,
             name: 'SoftDevIn',
             url: SITE_URL,
             foundingDate: '2023',

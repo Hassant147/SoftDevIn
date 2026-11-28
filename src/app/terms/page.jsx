@@ -14,6 +14,13 @@ export const metadata = {
         url: '/terms',
         type: 'website',
         siteName: 'SoftDevIn',
+        images: [{ url: '/opengraph-image.png', width: 1200, height: 630, alt: 'SoftDevIn' }],
+    },
+    twitter: {
+        card: 'summary_large_image',
+        title: 'Terms of Use | SoftDevIn',
+        description: 'Terms of use for the SoftDevIn website.',
+        images: ['/twitter-image.png'],
     },
 };
 
@@ -129,7 +136,7 @@ export default function Page() {
                             <h2 className="text-xl font-semibold text-slate-900">10. Contact us</h2>
                             <p>
                                 Questions about these terms can be sent to{' '}
-                                <a className="text-primary-700 underline" href="mailto:support@softdevin.com">support@softdevin.com</a>.
+                                <a className="text-primary-700 underline" data-contact-method="none" href="mailto:support@softdevin.com">support@softdevin.com</a>.
                             </p>
                         </section>
                     </div>

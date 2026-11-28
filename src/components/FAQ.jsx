@@ -5,7 +5,7 @@
  * Displays a list of frequently asked questions with accordion-style answers.
  * Includes JSON-LD FAQPage schema for rich snippets in search results.
  */
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
 import { FiChevronDown, FiHelpCircle } from 'react-icons/fi';
 import { toJsonLd } from '../lib/seo';
 // import SchemaJsonLd from './SchemaJsonLd';
@@ -37,27 +37,41 @@ const faqData = [
     }
 ];
 
-const FAQItem = ({ question, answer, isOpen, onClick }) => (
-    <div className="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm">
-        <button
-            type="button"
-            onClick={onClick}
-            className="w-full flex items-center justify-between gap-4 p-5 text-left hover:bg-slate-50 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-200 focus:ring-inset"
-            aria-expanded={isOpen}
-        >
-            <span className="font-semibold text-slate-900">{question}</span>
-            <FiChevronDown
-                className={`w-5 h-5 text-primary-600 transition-transform duration-200 flex-shrink-0 ${isOpen ? 'rotate-180' : ''}`}
-                aria-hidden="true"
-            />
-        </button>
-        {isOpen && (
-            <div className="px-5 pb-5 pt-0 text-slate-600 leading-relaxed">
+// Answers are always rendered so they are in the server HTML. The `hidden`
+// attribute keeps collapsed ones out of view, the tab order and screen readers.
+const FAQItem = ({ question, answer, isOpen, onClick }) => {
+    const id = useId();
+    const buttonId = `${id}-question`;
+    const answerId = `${id}-answer`;
+
+    return (
+        <div role="listitem" className="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm">
+            <button
+                type="button"
+                id={buttonId}
+                onClick={onClick}
+                className="w-full flex items-center justify-between gap-4 p-5 text-left hover:bg-slate-50 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-200 focus:ring-inset"
+                aria-expanded={isOpen}
+                aria-controls={answerId}
+            >
+                <span className="font-semibold text-slate-900">{question}</span>
+                <FiChevronDown
+                    className={`w-5 h-5 text-primary-600 transition-transform duration-200 flex-shrink-0 ${isOpen ? 'rotate-180' : ''}`}
+                    aria-hidden="true"
+                />
+            </button>
+            <div
+                id={answerId}
+                role="region"
+                aria-labelledby={buttonId}
+                hidden={!isOpen}
+                className="px-5 pb-5 pt-0 text-slate-600 leading-relaxed"
+            >
                 {answer}
             </div>
-        )}
-    </div>
-);
+        </div>
+    );
+};
 
 
 const FAQ = ({

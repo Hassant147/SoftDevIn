@@ -1,6 +1,6 @@
 import React from 'react';
 import BlogContent from '../../components/BlogContent';
-import { blogPosts } from '../../data/blogPosts';
+import { blogPosts, getAuthorSchema } from '../../data/blogPosts';
 import { SITE_URL, toJsonLd, createBreadcrumbs } from '../../lib/seo';
 
 export const metadata = {
@@ -45,10 +45,7 @@ export default function Page() {
             '@type': 'BlogPosting',
             headline: post.title,
             datePublished: post.date,
-            author: {
-                '@type': 'Person',
-                name: post.author,
-            },
+            author: getAuthorSchema(post.author),
             description: post.seoDescription || post.excerpt,
             url: `${SITE_URL}/blog/${post.slug}`,
         })),

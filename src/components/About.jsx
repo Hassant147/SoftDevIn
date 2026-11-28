@@ -17,8 +17,8 @@ const About = () => {
         >
             <div className="content-container grid lg:grid-cols-[1.2fr_0.8fr] gap-10 items-center">
                 <motion.div
-                    initial={{ opacity: 0, y: 24 }}
-                    whileInView={{ opacity: 1, y: 0 }}
+                    initial={{ y: 24 }}
+                    whileInView={{ y: 0 }}
                     transition={{ duration: 0.7 }}
                     viewport={{ once: true, amount: 0.15 }}
                     className="space-y-5"

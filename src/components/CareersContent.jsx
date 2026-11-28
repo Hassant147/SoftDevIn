@@ -74,13 +74,11 @@ const CareersContent = () => {
                         {benefits.map((benefit, index) => (
                             <motion.div
                                 key={index}
-                                initial={{ opacity: 0, scale: 0.9 }}
-                                whileInView={{ opacity: 1, scale: 1 }}
+                                initial={{ scale: 0.9 }}
+                                whileInView={{ scale: 1 }}
                                 viewport={{ once: true }}
                                 transition={{ duration: 0.5, delay: index * 0.1 }}
                                 className="bg-white rounded-2xl p-8 hover-lift border border-neutral-200 shadow-sm"
-                                data-aos="zoom-in"
-                                data-aos-delay={index * 100}
                             >
                                 <div className="text-4xl mb-4 text-primary-600">{benefit.icon}</div>
                                 <h3 className="text-xl font-heading font-bold mb-2 text-neutral-800">{benefit.title}</h3>
@@ -125,7 +123,7 @@ const CareersContent = () => {
                             <p className="text-neutral-600">
                                 We’ll post new opportunities as soon as they’re available. In the meantime, feel free to share your portfolio or resume at
                                 {' '}
-                                <a className="text-primary-600 font-semibold hover:underline" href="mailto:careers@softdevin.com">careers@softdevin.com</a>.
+                                <a className="text-primary-600 font-semibold hover:underline" href="mailto:careers@softdevin.com" data-contact-method="none">careers@softdevin.com</a>.
                             </p>
                         </div>
                     ) : (
@@ -133,13 +131,11 @@ const CareersContent = () => {
                             {filteredJobs.map((job, index) => (
                                 <motion.div
                                     key={job.id}
-                                    initial={{ opacity: 0, y: 30 }}
-                                    animate={{ opacity: 1, y: 0 }}
+                                    initial={{ y: 30 }}
+                                    animate={{ y: 0 }}
                                     transition={{ duration: 0.5, delay: index * 0.1 }}
                                     className="bg-white rounded-2xl p-8 border border-neutral-200 shadow-sm hover:shadow-xl transition-all cursor-pointer group"
                                     onClick={() => setSelectedJob(job)}
-                                    data-aos="fade-up"
-                                    data-aos-delay={index * 100}
                                 >
                                     <div className="flex flex-col items-start mb-4">
                                         <h3 className="text-2xl font-heading font-bold text-neutral-800 mb-3 group-hover:text-primary-600 transition-colors">{job.title}</h3>

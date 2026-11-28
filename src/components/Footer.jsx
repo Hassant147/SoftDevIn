@@ -2,9 +2,21 @@
 
 import React from "react";
 import Link from "next/link";
-import { FaArrowUp } from "react-icons/fa";
+import { FaArrowUp, FaLinkedin } from "react-icons/fa";
+import BrandLogo from "./BrandLogo";
 
 const linkTap = "inline-flex items-center min-h-[44px] md:min-h-0";
+const columnTitle = "font-heading text-sm font-semibold text-slate-900 uppercase tracking-[0.14em]";
+
+const SERVICE_LINKS = [
+  { label: "All services", href: "/services" },
+  { label: "Custom software", href: "/services/custom-software-development" },
+  { label: "AI development", href: "/services/ai-development" },
+  { label: "Mobile apps", href: "/services/mobile-app-development" },
+  { label: "Cloud & DevOps", href: "/services/cloud-devops" },
+  { label: "Dedicated teams", href: "/services/dedicated-development-teams" },
+  { label: "E-commerce", href: "/services/ecommerce-development" },
+];
 
 const Footer = () => {
   return (
@@ -15,7 +27,7 @@ const Footer = () => {
           <div className="flex flex-col gap-10">
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
               <div className="flex items-center gap-3">
-                <img src="/web-logo.svg" alt="SoftDevIn logo" className="h-10 w-auto" width="150" height="40" />
+                <BrandLogo className="h-10 w-auto" />
               </div>
               <Link
                 href="/custom-order"
@@ -25,16 +37,26 @@ const Footer = () => {
               </Link>
             </div>
 
-            <div className="grid md:grid-cols-4 gap-8">
-              <div className="md:col-span-2 space-y-3">
-                <h3 className="text-lg font-semibold text-slate-900">Enterprise-ready delivery</h3>
-                <p className="text-slate-600 leading-relaxed">
+            {/* Column titles are not headings, so the footer stays out of the page's heading outline */}
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-8 md:gap-x-8">
+              <div className="col-span-2 md:col-span-3 lg:col-span-2 space-y-3">
+                <div className="font-heading text-lg font-semibold text-slate-900">Enterprise-ready delivery</div>
+                <p className="max-w-xl text-slate-600 leading-relaxed">
                   We design, build, and ship software with predictable timelines, secure defaults, and a clear line of sight to impact.
                 </p>
               </div>
 
-              <div className="space-y-3">
-                <h4 className="text-sm font-semibold text-slate-900 uppercase tracking-[0.14em]">Company</h4>
+              <nav aria-label="Services" className="space-y-3">
+                <div className={columnTitle}>Services</div>
+                <div className="flex flex-col text-sm text-slate-600">
+                  {SERVICE_LINKS.map(({ label, href }) => (
+                    <Link key={href} href={href} className={`${linkTap} hover:text-primary-700`}>{label}</Link>
+                  ))}
+                </div>
+              </nav>
+
+              <nav aria-label="Company" className="space-y-3">
+                <div className={columnTitle}>Company</div>
                 <div className="flex flex-col text-sm text-slate-600">
                   <Link href="/blog" className={`${linkTap} hover:text-primary-700`}>Blog</Link>
                   <Link href="/about" className={`${linkTap} hover:text-primary-700`}>About</Link>
@@ -42,14 +64,24 @@ const Footer = () => {
                   <Link href="/technologies" className={`${linkTap} hover:text-primary-700`}>Technologies</Link>
                   <Link href="/custom-order" className={`${linkTap} hover:text-primary-700`}>Get started</Link>
                 </div>
-              </div>
+              </nav>
 
-              <div className="space-y-3">
-                <h4 className="text-sm font-semibold text-slate-900 uppercase tracking-[0.14em]">Contact</h4>
+              <div className="col-span-2 md:col-span-1 space-y-3">
+                <div className={columnTitle}>Contact</div>
                 <div className="flex flex-col text-sm text-slate-600">
                   <span className={linkTap}>Gulberg Greens, Islamabad</span>
                   <a href="tel:+923365690614" className={`${linkTap} hover:text-primary-700`}>+92 336 5690614</a>
                   <a href="mailto:support@softdevin.com" className={`${linkTap} hover:text-primary-700`}>support@softdevin.com</a>
+                  <a
+                    href="https://www.linkedin.com/company/softdevin-limited"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="SoftDevIn on LinkedIn (opens in a new tab)"
+                    className={`${linkTap} gap-2 hover:text-primary-700`}
+                  >
+                    <FaLinkedin className="h-4 w-4 shrink-0" />
+                    LinkedIn
+                  </a>
                 </div>
               </div>
             </div>

@@ -18,6 +18,8 @@ import {
 import FAQ from './FAQ';
 import SectionLabel from './SectionLabel';
 import SectionTitle from './SectionTitle';
+import ContactOptions from './ContactOptions';
+import { trackEvent } from './AnalyticsProvider';
 import { nameSchema, emailSchema, submitLead, SUPPORT_EMAIL } from '../lib/contact';
 
 const projectTypes = [
@@ -35,6 +37,7 @@ const budgetRanges = [
     { label: '$50K - $100K', value: '50-100' },
     { label: '$100K - $250K', value: '100-250' },
     { label: '$250K+', value: '250+' },
+    { label: 'Not sure yet', value: 'unsure' },
 ];
 
 const timelines = [
@@ -94,12 +97,10 @@ const CustomOrderContent = () => {
 
     const nameError = firstErrorMessage(nameSchema, formData.name);
     const emailError = firstErrorMessage(emailSchema, formData.email);
-    const companyError = formData.company.trim() ? '' : 'Company is required';
 
     const shownError = (field, message) => (touched[field] && message ? message : '');
     const nameShown = shownError('name', nameError);
     const emailShown = shownError('email', emailError);
-    const companyShown = shownError('company', companyError);
 
     const handleInputChange = (e) => {
         const { name, value } = e.target;
@@ -125,7 +126,7 @@ const CustomOrderContent = () => {
 
     const isStepValid = () => {
         if (step === 1) return formData.projectType !== '';
-        if (step === 2) return !nameError && !emailError && !companyError;
+        if (step === 2) return !nameError && !emailError;
         if (step === 3) {
             return Boolean(
                 formData.budget &&
@@ -158,6 +159,15 @@ const CustomOrderContent = () => {
         setSubmitting(false);
         if (result.ok) {
             setSubmitted(true);
+            // The server also answers ok when the honeypot is filled; that is not a lead.
+            // Non-personal values only.
+            if (!formData.website.trim()) {
+                trackEvent('generate_lead', {
+                    lead_source: 'custom-order',
+                    project_type: selectedProject?.title || 'not_selected',
+                    budget: selectedBudget?.label || 'not_selected',
+                });
+            }
         } else {
             setSubmitFailed(true);
         }
@@ -165,10 +175,11 @@ const CustomOrderContent = () => {
 
     return (
         <div className="page-wrapper">
-            <section className="page-hero bg-slate-50 border-b border-slate-200">
+            {/* Tighter spacing below 640px so the first form choices show sooner. The ! overrides unlayered CSS. */}
+            <section className="page-hero bg-slate-50 border-b border-slate-200 max-sm:!pt-[calc(var(--header-h)+1.25rem)] max-sm:!pb-6">
                 <div className="content-container">
                     <div className="page-hero__content">
-                        <div className="mb-4">
+                        <div className="mb-4 max-sm:mb-3">
                             <SectionLabel>
                                 <FiSend className="inline" /> Start a project
                             </SectionLabel>
@@ -177,19 +188,20 @@ const CustomOrderContent = () => {
                             normalText="Tell us what you're"
                             highlightText="building"
                             Tag="h1"
+                            className="max-sm:!text-3xl max-sm:!mb-0"
                         />
-                        <p className="page-hero__description">
-                            Share your idea and constraints. We will reply with a project outline, timeline, and team fit within one day.
+                        <p className="page-hero__description max-sm:!text-base max-sm:!mb-0">
+                            Share your idea and constraints. We will reply with a project outline, timeline, and team fit within one business day.
                         </p>
                     </div>
                 </div>
             </section>
 
-            <section className="section-container">
+            <section className="section-container max-sm:!pt-5">
                 <div className="content-container max-w-6xl">
                     <div className="grid lg:grid-cols-[1.2fr_0.8fr] gap-8">
                         {/* Form Card */}
-                        <div className="bg-white border border-slate-200 rounded-3xl shadow-lg p-6 md:p-8">
+                        <div className="bg-white border border-slate-200 rounded-3xl shadow-lg p-5 sm:p-6 md:p-8">
                             {submitted ? (
                                 <div role="status" className="py-6 text-center space-y-6">
                                     <div className="mx-auto w-14 h-14 rounded-full bg-primary-600 text-white flex items-center justify-center text-2xl">
@@ -210,15 +222,18 @@ const CustomOrderContent = () => {
                             ) : (
                                 <>
                             {/* Stepper */}
-                            <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-8">
+                            <div className="flex items-start sm:items-center gap-2 sm:gap-4 mb-5 sm:mb-8">
                                 {steps.map((item, idx) => {
                                     const active = step === item.id;
                                     const done = step > item.id;
                                     return (
                                         <React.Fragment key={item.id}>
-                                            <div className="flex items-center gap-3 w-full sm:w-auto">
+                                            <div
+                                                className="flex flex-col sm:flex-row items-center gap-1 sm:gap-3"
+                                                aria-current={active ? 'step' : undefined}
+                                            >
                                                 <div
-                                                    className={`w-11 h-11 rounded-full flex items-center justify-center text-sm font-bold ${done ? 'bg-primary-600 text-white' : active ? 'border-2 border-primary-600 text-primary-700' : 'border border-slate-200 text-slate-500'
+                                                    className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-sm font-bold ${done ? 'bg-primary-600 text-white' : active ? 'border-2 border-primary-600 text-primary-700' : 'border border-slate-200 text-slate-500'
                                                         }`}
                                                 >
                                                     {done ? <FiCheckCircle /> : item.id}
@@ -226,7 +241,7 @@ const CustomOrderContent = () => {
                                                 <span className={`text-sm font-semibold ${active ? 'text-primary-700' : 'text-slate-500'}`}>{item.label}</span>
                                             </div>
                                             {idx < totalSteps - 1 && (
-                                                <div className="hidden sm:block flex-1 h-px bg-slate-200">
+                                                <div className="flex-1 h-px mt-5 sm:mt-0 bg-slate-200">
                                                     <div
                                                         className="h-px bg-primary-600 transition-all duration-500"
                                                         style={{ width: step > item.id ? '100%' : '0%' }}
@@ -239,7 +254,7 @@ const CustomOrderContent = () => {
                             </div>
 
                             {/* Steps */}
-                            <AnimatePresence mode="wait">
+                            <AnimatePresence mode="wait" initial={false}>
                                 <motion.div
                                     key={step}
                                     initial={{ opacity: 0, x: 30 }}
@@ -326,24 +341,18 @@ const CustomOrderContent = () => {
                                                     {emailShown && <p id="co-email-error" className={fieldErrorClass}>{emailShown}</p>}
                                                 </div>
                                                 <div className="flex flex-col gap-2">
-                                                    <label htmlFor="co-company" className={fieldLabelClass}>Company *</label>
+                                                    <label htmlFor="co-company" className={fieldLabelClass}>Company (optional)</label>
                                                     <input
                                                         id="co-company"
                                                         type="text"
                                                         name="company"
                                                         autoComplete="organization"
                                                         maxLength={100}
-                                                        required
-                                                        aria-required="true"
-                                                        aria-invalid={companyShown ? 'true' : 'false'}
-                                                        aria-describedby={companyShown ? 'co-company-error' : undefined}
                                                         value={formData.company}
                                                         onChange={handleInputChange}
-                                                        onBlur={handleBlur}
-                                                        className={inputClass(Boolean(companyShown))}
+                                                        className={inputClass(false)}
                                                         placeholder="Company name"
                                                     />
-                                                    {companyShown && <p id="co-company-error" className={fieldErrorClass}>{companyShown}</p>}
                                                 </div>
                                                 <div className="flex flex-col gap-2">
                                                     <label htmlFor="co-phone" className={fieldLabelClass}>Phone</label>
@@ -516,7 +525,7 @@ const CustomOrderContent = () => {
                             <div className="bg-white text-slate-900 border border-slate-200 rounded-3xl p-6 shadow-xl shadow-slate-200/80">
                                 <div className="flex items-center justify-between mb-4">
                                     <h3 className="text-xl font-semibold">What you get</h3>
-                                    <span className="px-3 py-1 rounded-full bg-primary-50 text-primary-700 border border-primary-100 text-xs font-semibold">1-day response</span>
+                                    <span className="px-3 py-1 rounded-full bg-primary-50 text-primary-700 border border-primary-100 text-xs font-semibold">1 business day reply</span>
                                 </div>
                                 <ul className="space-y-3 text-sm text-slate-700">
                                     <li className="flex gap-2"><FiCheckCircle className="mt-1 text-primary-600" /> A short proposal with a delivery plan</li>
@@ -545,6 +554,7 @@ const CustomOrderContent = () => {
                                 >
                                     Email the team <FiArrowRight />
                                 </a>
+                                <ContactOptions className="mt-3" />
                             </div>
                         </div>
                     </div>

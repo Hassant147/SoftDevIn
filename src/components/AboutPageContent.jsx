@@ -94,8 +94,8 @@ const AboutContent = () => {
             <section className="page-hero">
                 <div className="content-container">
                     <motion.div
-                        initial={{ opacity: 1, y: 30 }}
-                        animate={{ opacity: 1, y: 0 }}
+                        initial={{ y: 30 }}
+                        animate={{ y: 0 }}
                         transition={{ duration: 0.6 }}
                         className="page-hero__content space-y-6"
                     >
@@ -122,8 +122,8 @@ const AboutContent = () => {
                         {stats.map((stat, index) => (
                             <motion.div
                                 key={stat.label}
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={statsVisible ? { opacity: 1, y: 0 } : {}}
+                                initial={{ y: 20 }}
+                                animate={statsVisible ? { y: 0 } : {}}
                                 transition={{ duration: 0.4, delay: index * 0.08 }}
                                 className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-lg transition-shadow"
                             >
@@ -131,7 +131,7 @@ const AboutContent = () => {
                                     {statsVisible ? (
                                         <CountUp start={0} end={stat.number} duration={2} suffix={stat.suffix} />
                                     ) : (
-                                        `0${stat.suffix}`
+                                        `${stat.number}${stat.suffix}`
                                     )}
                                 </div>
                                 <p className="text-sm uppercase tracking-wide text-slate-500 font-semibold">{stat.label}</p>
@@ -145,8 +145,8 @@ const AboutContent = () => {
             <section className="section-container bg-white">
                 <div className="content-container max-w-6xl grid md:grid-cols-2 gap-8">
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
+                        initial={{ y: 20 }}
+                        whileInView={{ y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.5 }}
                         className="bg-white border border-slate-200 text-slate-900 rounded-3xl p-8 shadow-lg shadow-slate-200/80"
@@ -158,8 +158,8 @@ const AboutContent = () => {
                     </motion.div>
 
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
+                        initial={{ y: 20 }}
+                        whileInView={{ y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.6, delay: 0.1 }}
                         className="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm"
@@ -185,8 +185,8 @@ const AboutContent = () => {
                         {values.map((value, idx) => (
                             <motion.div
                                 key={value.title}
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
+                                initial={{ y: 20 }}
+                                whileInView={{ y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ duration: 0.5, delay: idx * 0.05 }}
                                 className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:-translate-y-1 hover:shadow-lg transition-all"
@@ -221,8 +221,8 @@ const AboutContent = () => {
                                 return (
                                     <motion.div
                                         key={`${item.year}-${item.title}`}
-                                        initial={{ opacity: 0, y: 20 }}
-                                        whileInView={{ opacity: 1, y: 0 }}
+                                        initial={{ y: 20 }}
+                                        whileInView={{ y: 0 }}
                                         viewport={{ once: true }}
                                         transition={{ duration: 0.5, delay: index * 0.05 }}
                                         className="grid lg:grid-cols-[1fr_auto_1fr] items-start gap-6"

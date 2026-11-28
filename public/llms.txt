@@ -1,0 +1,39 @@
+# SoftDevIn
+
+> SoftDevIn (Software Development Innovation) is a software studio founded in 2023, based in Gulberg Greens, Islamabad, and working across the USA, UK and Pakistan. Its services cover custom software, AI and machine learning, mobile apps, cloud and DevOps, e-commerce and dedicated development teams.
+
+## Services
+
+- [All services](https://www.softdevin.com/services): overview, engagement models and process
+- [Custom software development](https://www.softdevin.com/services/custom-software-development): web applications, SaaS platforms and internal business systems
+- [AI and machine learning development](https://www.softdevin.com/services/ai-development): LLM integrations, retrieval-augmented assistants, predictive analytics and AI pipelines
+- [Mobile app development](https://www.softdevin.com/services/mobile-app-development): iOS and Android apps with React Native, Flutter, Swift or Kotlin
+- [Cloud, DevOps and legacy modernization](https://www.softdevin.com/services/cloud-devops): AWS, Azure and GCP, infrastructure as code, containers and CI/CD
+- [Dedicated development teams](https://www.softdevin.com/services/dedicated-development-teams): dedicated teams and staff augmentation
+- [E-commerce development](https://www.softdevin.com/services/ecommerce-development): Shopify, WordPress and custom commerce platforms
+
+## Main pages
+
+- [Home](https://www.softdevin.com/): company overview
+- [About](https://www.softdevin.com/about): company background and values
+- [Work](https://www.softdevin.com/work): case studies
+- [Technologies](https://www.softdevin.com/technologies): the technology stack
+- [Blog](https://www.softdevin.com/blog): articles
+- [Careers](https://www.softdevin.com/careers): careers information
+- [Start a project](https://www.softdevin.com/custom-order): send a project brief
+
+## How an engagement runs
+
+1. Free 30-minute discovery call
+2. Proposal with scope, timeline and investment
+3. Paid discovery phase of 1-2 weeks
+4. Design and development in 2-week sprints
+
+A focused MVP typically takes 8-12 weeks. Larger enterprise work with complex integrations can span 4-6 months. Engagement models are Fixed Price Project, Dedicated Team and Staff Augmentation. After launch, support packages cover bug fixes, security updates, performance monitoring and feature enhancements.
+
+## Contact
+
+- Email: support@softdevin.com
+- Phone: +92 336 5690614
+- LinkedIn: https://www.linkedin.com/company/softdevin-limited
+- Enquiries receive a reply within one business day.

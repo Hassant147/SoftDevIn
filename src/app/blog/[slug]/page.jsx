@@ -1,7 +1,7 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
 import BlogPostContent from '../../../components/BlogPostContent';
-import { blogPosts } from '../../../data/blogPosts';
+import { blogPosts, getAuthorSchema, ORGANIZATION_ID } from '../../../data/blogPosts';
 import { SITE_URL, toJsonLd, createBreadcrumbs, absoluteUrl } from '../../../lib/seo';
 
 export const dynamicParams = false;
@@ -42,7 +42,7 @@ export async function generateMetadata({ params }) {
     const imageUrl = post.ogImage || '/opengraph-image.png';
 
     return {
-        title: post.title,
+        title: post.seoTitle || post.title,
         description: post.seoDescription || post.excerpt,
         keywords: post.tags.join(', '),
         alternates: {
@@ -90,10 +90,7 @@ export default async function Page({ params }) {
         dateModified: post.date,
         inLanguage: 'en-US',
         image: absoluteUrl(post.ogImage || '/opengraph-image.png'),
-        author: {
-            '@type': 'Person',
-            name: post.author,
-        },
+        author: getAuthorSchema(post.author),
         description: post.seoDescription || post.excerpt,
         url: `${SITE_URL}/blog/${post.slug}`,
         mainEntityOfPage: {
@@ -102,10 +99,11 @@ export default async function Page({ params }) {
         },
         publisher: {
             '@type': 'Organization',
+            '@id': ORGANIZATION_ID,
             name: 'SoftDevIn',
             logo: {
                 '@type': 'ImageObject',
-                url: `${SITE_URL}/web-logo1.svg`,
+                url: `${SITE_URL}/apple-touch-icon.png`,
             },
         },
     };

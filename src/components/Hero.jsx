@@ -23,8 +23,8 @@ const Hero = () => {
                         <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-50 text-primary-700 border border-primary-100 text-sm font-semibold">
                             Software Development Innovation Pvt. Ltd. Est. 2023
                         </span>
-                        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-heading font-bold leading-tight">
-                            Engineering intelligent software for complex teams
+                        <h1 className="text-3xl/tight sm:text-4xl/tight md:text-5xl/tight lg:text-[2.75rem]/tight xl:text-5xl/tight font-heading font-bold text-balance">
+                            Custom software, AI and mobile app development for growing businesses
                         </h1>
                         <p className="text-lg text-slate-700 max-w-2xl">
                             We help modern teams ship secure, scalable software—combining AI, automation, and cross‑platform engineering to turn complicated requirements into reliable digital products.

@@ -3,10 +3,10 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { FiClock, FiArrowLeft, FiShare2, FiLink, FiTag, FiArrowUpRight } from 'react-icons/fi';
-import { blogPosts } from '../data/blogPosts';
+import { blogPosts, TEAM_AUTHOR } from '../data/blogPosts';
 
 const formatDate = (date) =>
-    new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
 const BlogPostContent = ({ post }) => {
     const [copied, setCopied] = useState(false);
@@ -41,7 +41,7 @@ const BlogPostContent = ({ post }) => {
                             <FiArrowLeft /> Back to blog
                         </Link>
                         <span className="w-1 h-1 rounded-full bg-slate-300" />
-                        <span>{post.author}</span>
+                        <span>{post.author === TEAM_AUTHOR ? `By the ${post.author}` : post.author}</span>
                     </div>
 
                     <div className="space-y-4">
@@ -105,17 +105,35 @@ const BlogPostContent = ({ post }) => {
                         <section key={section.heading} className="space-y-3">
                             <h2 className="text-2xl font-semibold text-slate-900">{section.heading}</h2>
                             <p className="text-neutral-700 leading-relaxed">{section.paragraph}</p>
-                            <ul className="grid gap-2">
-                                {section.bullets.map((item) => (
-                                    <li key={item} className="flex items-start gap-2 text-sm text-slate-700">
-                                        <span className="mt-1 h-2 w-2 rounded-full bg-primary-500" />
-                                        <span>{item}</span>
-                                    </li>
-                                ))}
-                            </ul>
+                            {section.paragraphs?.map((text) => (
+                                <p key={text} className="text-neutral-700 leading-relaxed">{text}</p>
+                            ))}
+                            {section.bullets?.length > 0 && (
+                                <ul className="grid gap-2">
+                                    {section.bullets.map((item) => (
+                                        <li key={item} className="flex items-start gap-2 text-sm text-slate-700">
+                                            <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-primary-500" aria-hidden="true" />
+                                            <span>{item}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
                         </section>
                     ))}
                 </div>
+
+                {post.relatedService && (
+                    <p className="border-t border-slate-200 pt-6 text-sm text-slate-700">
+                        Related service:{' '}
+                        <Link
+                            href={`/services/${post.relatedService.slug}`}
+                            className="inline-flex items-center gap-1 font-semibold text-primary-700 underline underline-offset-4"
+                        >
+                            {post.relatedService.label}
+                            <FiArrowUpRight aria-hidden="true" />
+                        </Link>
+                    </p>
+                )}
 
                 <div className="grid md:grid-cols-2 gap-4 bg-slate-50 border border-slate-200 rounded-2xl p-6">
                     <div className="space-y-2">
@@ -175,7 +193,7 @@ const BlogPostContent = ({ post }) => {
                                 <div className="flex items-center justify-between text-sm text-slate-600 mt-auto pt-2">
                                     <span>{formatDate(item.date)}</span>
                                     <Link href={`/blog/${item.slug}`} className="inline-flex items-center gap-1 text-primary-700 font-semibold">
-                                        Read <FiArrowUpRight className="transition-transform group-hover:translate-x-0.5" />
+                                        Read<span className="sr-only">: {item.title}</span> <FiArrowUpRight className="transition-transform group-hover:translate-x-0.5" />
                                     </Link>
                                 </div>
                             </div>

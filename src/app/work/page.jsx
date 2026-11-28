@@ -4,7 +4,7 @@ import { caseStudies } from '../../export';
 import { SITE_URL, toJsonLd, createBreadcrumbs } from '../../lib/seo';
 
 export const metadata = {
-    title: 'Case Studies & Portfolio - Custom Software & AI Work',
+    title: 'Case Studies: Custom Software & AI Work',
     description: "Explore SoftDevIn's portfolio of enterprise software, mobile apps, and generative AI platforms delivered for international clients.",
     keywords: [
         'software portfolio',
@@ -18,7 +18,7 @@ export const metadata = {
         canonical: '/work',
     },
     openGraph: {
-        title: 'Case Studies & Portfolio - Custom Software & AI Work | SoftDevIn',
+        title: 'Case Studies: Custom Software & AI Work | SoftDevIn',
         description: "Explore SoftDevIn's portfolio of enterprise software, mobile apps, and generative AI platforms delivered for international clients.",
         url: '/work',
         type: 'website',
@@ -34,7 +34,7 @@ export const metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Case Studies & Portfolio - Custom Software & AI Work | SoftDevIn',
+        title: 'Case Studies: Custom Software & AI Work | SoftDevIn',
         description: "Explore SoftDevIn's portfolio of enterprise software, mobile apps, and generative AI platforms delivered for international clients.",
         images: ['/twitter-image.png'],
     },
@@ -56,10 +56,11 @@ export default function Page() {
                 item: {
                     '@type': 'CreativeWork',
                     name: item.title,
-                    description: item.description,
+                    description: item.fullDescription,
                     genre: item.category,
                     provider: {
                         '@type': 'Organization',
+                        '@id': `${SITE_URL}/#organization`,
                         name: 'SoftDevIn',
                         url: SITE_URL,
                     },

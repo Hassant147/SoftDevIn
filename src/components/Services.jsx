@@ -7,11 +7,21 @@ import { FiArrowRight, FiArrowUpRight } from 'react-icons/fi';
 import SectionLabel from './SectionLabel';
 import SectionTitle from './SectionTitle';
 
+// Service page for each homepage card, keyed by the card title in export.jsx.
+const servicePages = {
+    'Enterprise Engineering': '/services/custom-software-development',
+    'AI & Machine Learning': '/services/ai-development',
+    'Digital Transformation': '/services/cloud-devops',
+    'Cloud Infrastructure': '/services/cloud-devops',
+    'Dedicated Teams': '/services/dedicated-development-teams',
+};
+
 // Modern animated icon component with hover effects
 const AnimatedIcon = ({ children, isHovered }) => (
     <div className="relative">
         <motion.div
             className="absolute inset-0 rounded-2xl blur-xl bg-gradient-to-br from-primary-200/60 via-primary-100/40 to-primary-400/60"
+            initial={false}
             animate={{
                 opacity: isHovered ? 0.5 : 0.25,
                 scale: isHovered ? 1.1 : 1,
@@ -42,8 +52,8 @@ const ServiceCard = ({ item, index }) => {
     return (
         <motion.div
             className="group relative"
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ y: 40 }}
+            whileInView={{ y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.6, delay: index * 0.1 }}
             onMouseEnter={() => setIsHovered(true)}
@@ -95,10 +105,10 @@ const ServiceCard = ({ item, index }) => {
                         {item.about}
                     </p>
 
-                    {/* CTA link to the custom order form */}
+                    {/* Link to the service page */}
                     <Link
-                        href="/custom-order"
-                        aria-label={`Discuss this service: ${item.title}`}
+                        href={servicePages[item.title] || '/services'}
+                        aria-label={`Learn about this service: ${item.title}`}
                         className="inline-flex items-center gap-2 text-sm font-semibold text-primary-600 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                     >
                         <motion.span
@@ -106,7 +116,7 @@ const ServiceCard = ({ item, index }) => {
                             animate={{ x: isHovered ? 4 : 0 }}
                             transition={{ duration: 0.3 }}
                         >
-                            <span>Discuss this service</span>
+                            <span>Learn about this service</span>
                             <FiArrowRight
                                 className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
                             />
@@ -151,8 +161,8 @@ const Services = () => {
 
                     <motion.p
                         className="max-w-2xl mx-auto text-lg text-slate-600 leading-relaxed"
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
+                        initial={{ y: 20 }}
+                        whileInView={{ y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.6, delay: 0.2 }}
                     >
@@ -168,17 +178,34 @@ const Services = () => {
                 </div>
 
                 {/* Second row with 2 cards centered */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-4xl mx-auto mb-16">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-4xl mx-auto mb-10">
                     {servicesinfo.slice(3, 5).map((item, index) => (
                         <ServiceCard key={index + 3} item={item} index={index + 3} />
+                    ))}
+                </div>
+
+                <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mb-10">
+                    {[
+                        ['/services/mobile-app-development', 'Mobile app development'],
+                        ['/services/ecommerce-development', 'E-commerce development'],
+                        ['/services', 'See all services'],
+                    ].map(([href, label]) => (
+                        <Link
+                            key={href}
+                            href={href}
+                            className="inline-flex min-h-[44px] items-center gap-2 text-base font-semibold text-primary-700 hover:text-primary-600 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                        >
+                            <span>{label}</span>
+                            <FiArrowRight className="w-4 h-4" aria-hidden="true" />
+                        </Link>
                     ))}
                 </div>
 
                 {/* CTA Section */}
                 <motion.div
                     className="flex flex-col sm:flex-row items-center justify-center gap-4"
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
+                    initial={{ y: 20 }}
+                    whileInView={{ y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6, delay: 0.4 }}
                 >

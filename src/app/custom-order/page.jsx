@@ -3,7 +3,7 @@ import CustomOrderContent from '../../components/CustomOrderContent';
 import { SITE_URL, toJsonLd, createBreadcrumbs } from '../../lib/seo';
 
 export const metadata = {
-    title: 'Start a Project - Request a Quote & Scope Your Software',
+    title: 'Start a Project & Request a Software Quote',
     description: 'Tell us about your project requirements. Get an architectural assessment, timeline estimate, and quote for custom web, mobile, or AI product development.',
     keywords: [
         'hire developers',
@@ -17,7 +17,7 @@ export const metadata = {
         canonical: '/custom-order',
     },
     openGraph: {
-        title: 'Start a Project - Request a Quote & Scope Your Software | SoftDevIn',
+        title: 'Start a Project & Request a Software Quote | SoftDevIn',
         description: 'Tell us about your project requirements. Get an architectural assessment, timeline estimate, and quote for custom web, mobile, or AI product development.',
         url: '/custom-order',
         type: 'website',
@@ -33,7 +33,7 @@ export const metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Start a Project - Request a Quote & Scope Your Software | SoftDevIn',
+        title: 'Start a Project & Request a Software Quote | SoftDevIn',
         description: 'Tell us about your project requirements. Get an architectural assessment, timeline estimate, and quote for custom web, mobile, or AI product development.',
         images: ['/twitter-image.png'],
     },
@@ -49,6 +49,7 @@ export default function Page() {
         url: `${SITE_URL}/custom-order`,
         mainEntity: {
             '@type': 'Organization',
+            '@id': `${SITE_URL}/#organization`,
             name: 'SoftDevIn',
             url: SITE_URL,
             email: 'support@softdevin.com',

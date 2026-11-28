@@ -1,47 +1,18 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { FaArrowRight } from 'react-icons/fa';
 import { caseStudies } from '../export';
-import { toJsonLd } from '../lib/seo';
 import { slugify } from '../lib/slug';
 
 import SectionLabel from './SectionLabel';
 import SectionTitle from './SectionTitle';
 
 const WorkContent = () => {
-    useEffect(() => {
-        // window.scrollTo(0, 0); // Not needed in Next.js usually as it handles scroll on nav
-    }, []);
-
-    const breadcrumbSchema = {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-            {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Home",
-                "item": "https://www.softdevin.com"
-            },
-            {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "Our Work",
-                "item": "https://www.softdevin.com/work"
-            }
-        ]
-    };
-
     return (
         <article className="bg-white min-h-screen">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: toJsonLd(breadcrumbSchema) }}
-            />
-
             {/* Hero Section */}
             <section className="page-hero relative bg-gradient-to-b from-white via-slate-50 to-white text-slate-900 overflow-hidden border-b border-slate-200">
                 <div className="absolute inset-0 overflow-hidden">
@@ -70,8 +41,8 @@ const WorkContent = () => {
                             <motion.div
                                 key={project.id}
                                 id={slugify(project.title)}
-                                initial={{ opacity: 0, y: 40 }}
-                                whileInView={{ opacity: 1, y: 0 }}
+                                initial={{ y: 40 }}
+                                whileInView={{ y: 0 }}
                                 viewport={{ once: true, margin: "-100px" }}
                                 transition={{ duration: 0.6 }}
                                 className={`scroll-mt-28 flex flex-col ${index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-12 items-center`}

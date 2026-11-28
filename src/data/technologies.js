@@ -5,10 +5,11 @@ import {
   FaServer, FaBrain, FaVuejs, FaBootstrap, FaSwift, FaGithub, FaWordpress,
   FaShopify, FaFigma
 } from 'react-icons/fa';
+import { VscAzure } from 'react-icons/vsc';
 import {
   SiNextdotjs, SiTypescript, SiTailwindcss, SiNestjs, SiExpress, SiDjango, SiLaravel,
   SiGraphql, SiFlutter, SiKotlin, SiMongodb, SiMysql, SiPostgresql, SiRedis, SiFirebase,
-  SiTensorflow, SiPytorch, SiKubernetes, SiAdobexd
+  SiTensorflow, SiPytorch, SiKubernetes, SiAdobexd, SiOpenai, SiGooglecloud, SiTerraform
 } from 'react-icons/si';
 
 // Category ids are used for filtering on the /technologies page.
@@ -58,9 +59,13 @@ export const technologies = [
   // AI/ML
   { name: 'TensorFlow', Icon: SiTensorflow, category: 'ai-ml', color: '#FF6F00', description: 'ML Framework' },
   { name: 'PyTorch', Icon: SiPytorch, category: 'ai-ml', color: '#EE4C2C', description: 'Deep Learning' },
+  { name: 'OpenAI APIs', Icon: SiOpenai, category: 'ai-ml', color: '#412991', description: 'LLM Integration' },
 
   // DevOps & Cloud
   { name: 'AWS', Icon: FaAws, category: 'devops', color: '#FF9900', description: 'Cloud Infrastructure' },
+  { name: 'Azure', Icon: VscAzure, category: 'devops', color: '#0078D4', description: 'Cloud Platform' },
+  { name: 'GCP', Icon: SiGooglecloud, category: 'devops', color: '#4285F4', description: 'Cloud Platform' },
+  { name: 'Terraform', Icon: SiTerraform, category: 'devops', color: '#7B42BC', description: 'Infrastructure as Code' },
   { name: 'Docker', Icon: FaDocker, category: 'devops', color: '#2496ED', description: 'Containerization' },
   { name: 'Kubernetes', Icon: SiKubernetes, category: 'devops', color: '#326CE5', description: 'Orchestration' },
   { name: 'GitHub Actions', Icon: FaGithub, category: 'devops', color: '#2088FF', description: 'CI/CD Pipelines' },

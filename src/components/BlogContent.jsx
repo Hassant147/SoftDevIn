@@ -6,7 +6,7 @@ import { FiClock, FiSearch, FiArrowUpRight, FiTag } from 'react-icons/fi';
 import { blogPosts } from '../data/blogPosts';
 
 const formatDate = (date) =>
-    new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
 const categories = ['All', ...new Set(blogPosts.map((post) => post.category))];
 
@@ -51,7 +51,7 @@ const BlogContent = () => {
                             Engineering, AI & product notes
                         </h1>
                         <p className="text-lg text-neutral-600 leading-relaxed max-w-2xl">
-                            Deep dives, postmortems, and patterns from real client work—covering system design, AI assistants, workflow automation, and the realities of shipping enterprise software.
+                            Practical guidance on system design, AI assistants, workflow automation and the realities of shipping software.
                         </p>
                     </div>
 
@@ -66,7 +66,7 @@ const BlogContent = () => {
                         </div>
                         <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
                             <p className="text-sm font-semibold text-primary-700">Partner mindset</p>
-                            <p className="text-sm text-neutral-600">Lessons from long‑term product partnerships, not theory.</p>
+                            <p className="text-sm text-neutral-600">Practical advice on planning and running long-term product work.</p>
                         </div>
                     </div>
 
@@ -163,7 +163,7 @@ const BlogContent = () => {
                                     href={`/blog/${featuredPost.slug}`}
                                     className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary-500 to-primary-700 text-white px-5 py-3 text-sm font-semibold transition-transform hover:-translate-y-0.5 shadow-md"
                                 >
-                                    Read article
+                                    Read article<span className="sr-only">: {featuredPost.title}</span>
                                     <FiArrowUpRight />
                                 </Link>
                             </div>
@@ -212,7 +212,7 @@ const BlogContent = () => {
                                         href={`/blog/${post.slug}`}
                                         className="inline-flex items-center gap-1 font-semibold text-primary-700"
                                     >
-                                        Read
+                                        Read<span className="sr-only">: {post.title}</span>
                                         <FiArrowUpRight className="transition-transform group-hover:translate-x-0.5" />
                                     </Link>
                                 </div>

@@ -71,13 +71,14 @@ const TechnologiesContent = () => {
             {/* Technologies Grid */}
             <section className="section-container">
                 <div className="content-container">
+                    <h2 className="sr-only">Technologies we use</h2>
                     {filteredTech.length > 0 ? (
                         <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-8">
                             {filteredTech.map((tech, index) => (
                                 <motion.div
                                     key={tech.name}
-                                    initial={{ opacity: 0, scale: 0.9 }}
-                                    animate={{ opacity: 1, scale: 1 }}
+                                    initial={{ scale: 0.9 }}
+                                    animate={{ scale: 1 }}
                                     transition={{ duration: 0.4, delay: index * 0.05 }}
                                     className="bg-white rounded-2xl p-8 hover-lift border border-neutral-200 shadow-sm hover:shadow-xl transition-all group"
                                 >
@@ -85,7 +86,7 @@ const TechnologiesContent = () => {
                                         className="text-6xl mb-6 flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
                                         style={{ color: tech.color }}
                                     >
-                                        <tech.Icon />
+                                        <tech.Icon aria-hidden="true" />
                                     </div>
                                     <h3 className="text-xl font-heading font-bold text-center text-neutral-800 mb-2">
                                         {tech.name}
@@ -110,8 +111,8 @@ const TechnologiesContent = () => {
             <section className="section-container bg-gradient-to-b from-white via-slate-50 to-white border-t border-slate-200">
                 <div className="content-container">
                     <motion.div
-                        initial={{ opacity: 0, y: 50 }}
-                        whileInView={{ opacity: 1, y: 0 }}
+                        initial={{ y: 50 }}
+                        whileInView={{ y: 0 }}
                         viewport={{ once: true }}
                         className="text-center bg-white border border-slate-200 rounded-3xl p-10 shadow-2xl shadow-slate-200"
                     >

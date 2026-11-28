@@ -8,8 +8,8 @@ export default {
     extend: {
       // Font Families
       fontFamily: {
-        'primary': ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-        'heading': ['Space Grotesk', 'Inter', 'sans-serif'],
+        'primary': ['var(--font-inter, system-ui)', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        'heading': ['var(--font-space-grotesk, system-ui)', 'var(--font-inter, system-ui)', 'sans-serif'],
         'mono': ['SF Mono', 'Monaco', 'Cascadia Code', 'Courier New', 'monospace'],
         // Legacy fonts
         'ubuntu': ['Ubuntu', 'sans-serif'],

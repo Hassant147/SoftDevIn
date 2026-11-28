@@ -1,9 +1,11 @@
 import { execSync, spawn } from 'node:child_process';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { blogPosts } from '../src/data/blogPosts.js';
+import { services } from '../src/data/services.js';
 
 const PORT = process.env.SEO_CHECK_PORT || 3010;
 const BASE_URL = `http://localhost:${PORT}`;
+const SITE_URL = 'https://www.softdevin.com';
 
 const routes = [
     '/',
@@ -13,7 +15,14 @@ const routes = [
     '/careers',
     '/custom-order',
     '/blog',
+    '/services',
 ];
+
+const servicePaths = services.map((service) => `/services/${service.slug}`);
+const sampleServicePath = servicePaths[0];
+if (sampleServicePath) {
+    routes.push(sampleServicePath);
+}
 
 const blogSlug = blogPosts[0]?.slug;
 if (blogSlug) {
@@ -29,7 +38,9 @@ const checks = [
     { label: 'twitter:card', regex: /<meta[^>]+name=\"twitter:card\"/i },
 ];
 
-const jsonLdRoutes = new Set(['/', blogSlug ? `/blog/${blogSlug}` : null].filter(Boolean));
+const jsonLdRoutes = new Set(
+    ['/', blogSlug ? `/blog/${blogSlug}` : null, '/services', sampleServicePath].filter(Boolean),
+);
 
 const curl = (route) =>
     execSync(`curl -sL ${BASE_URL}${route}`, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
@@ -61,6 +72,28 @@ const runChecks = () => {
         if (jsonLdRoutes.has(route) && !/application\/ld\+json/i.test(html)) {
             throw new Error(`Missing JSON-LD on ${route}`);
         }
+        // A self-referencing canonical also shows the route rendered rather than the 404 page.
+        if (route.startsWith('/services') && !html.includes(`href="${SITE_URL}${route}"`)) {
+            throw new Error(`Wrong canonical on ${route}`);
+        }
+        if (html.includes('aggregateRating')) {
+            throw new Error(`Found aggregateRating on ${route}`);
+        }
+        if (route === '/' && !html.includes('Send a quick brief')) {
+            throw new Error('Homepage HTML is missing "Send a quick brief"');
+        }
+        if (route === '/about' && html.includes('>0+<')) {
+            throw new Error('/about HTML contains a "0+" counter');
+        }
+    }
+};
+
+const checkSitemap = () => {
+    const xml = curl('/sitemap.xml');
+    for (const path of ['/services', ...servicePaths]) {
+        if (!xml.includes(`<loc>${SITE_URL}${path}</loc>`)) {
+            throw new Error(`Sitemap is missing ${path}`);
+        }
     }
 };
 
@@ -74,6 +107,7 @@ const run = async () => {
     try {
         await waitForServer();
         runChecks();
+        checkSitemap();
         console.log('seo:check passed.');
     } finally {
         server.kill('SIGTERM');

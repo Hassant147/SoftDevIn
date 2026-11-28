@@ -3,7 +3,7 @@ import { SITE_URL, toJsonLd, createBreadcrumbs } from '../../lib/seo';
 
 export const metadata = {
     title: 'Privacy Policy',
-    description: 'How SoftDevIn (Software Development Innovation Pvt. Ltd.) collects, uses, stores and protects personal data submitted through this website, and your rights over that data.',
+    description: 'How SoftDevIn collects, uses, stores and protects personal data from this website and its enquiry forms, and the rights you have over that data.',
     alternates: {
         canonical: '/privacy',
     },
@@ -13,6 +13,13 @@ export const metadata = {
         url: '/privacy',
         type: 'website',
         siteName: 'SoftDevIn',
+        images: [{ url: '/opengraph-image.png', width: 1200, height: 630, alt: 'SoftDevIn' }],
+    },
+    twitter: {
+        card: 'summary_large_image',
+        title: 'Privacy Policy | SoftDevIn',
+        description: 'How SoftDevIn collects, uses, stores and protects personal data submitted through this website.',
+        images: ['/twitter-image.png'],
     },
 };
 
@@ -59,6 +66,7 @@ export default function Page() {
                                 <li>your company name (where you provide it); and</li>
                                 <li>the project details you choose to share, such as requirements, timelines and budget ranges.</li>
                             </ul>
+                            <p>When you browse the site we also collect the usage data described in section 7.</p>
                             <p>
                                 We do not ask you for sensitive personal data. Please do not include such data in project details.
                             </p>
@@ -92,7 +100,10 @@ export default function Page() {
                                     <strong>Resend</strong>, an email delivery service that sends contact form submissions to our team.
                                 </li>
                                 <li>
-                                    <strong>Vercel</strong>, our website hosting provider.
+                                    <strong>Vercel</strong>, our website hosting and visit statistics provider.
+                                </li>
+                                <li>
+                                    <strong>Google</strong>, which provides Google Analytics.
                                 </li>
                             </ul>
                             <p>
@@ -121,7 +132,7 @@ export default function Page() {
                                 <li>withdraw consent at any time where we rely on it.</li>
                             </ul>
                             <p>
-                                To exercise any of these rights, email <a className="text-primary-700 underline" href="mailto:support@softdevin.com">support@softdevin.com</a>.
+                                To exercise any of these rights, email <a className="text-primary-700 underline" data-contact-method="none" href="mailto:support@softdevin.com">support@softdevin.com</a>.
                                 We will respond within one month, as the UK GDPR requires.
                             </p>
                             <p>
@@ -134,8 +145,18 @@ export default function Page() {
                         <section className="space-y-3">
                             <h2 className="text-xl font-semibold text-slate-900">7. Cookies and analytics</h2>
                             <p>
-                                This notice covers data you give us directly. Details of any cookies or analytics tools used on this
-                                site will be added here. [TO BE CONFIRMED]
+                                We use Google Analytics to understand how this site is used. It sets cookies in your browser and
+                                records information such as the pages you view, your approximate location and the type of device
+                                you use. We also record that an enquiry was sent (with the service, project type and budget range
+                                chosen) and that an email, phone, WhatsApp or booking link was clicked. Our event records do not
+                                include your name, email address, phone number, company or message.
+                            </p>
+                            <p>
+                                We also use Vercel Web Analytics for aggregated visit statistics. You can block or delete cookies in
+                                your browser settings, or use Google&apos;s{' '}
+                                <a className="text-primary-700 underline" href="https://tools.google.com/dlpage/gaoptout" rel="noopener noreferrer" target="_blank">
+                                    Google Analytics opt-out add-on
+                                </a>.
                             </p>
                         </section>
 
@@ -150,7 +171,7 @@ export default function Page() {
                             <h2 className="text-xl font-semibold text-slate-900">9. Contact us</h2>
                             <p>
                                 Software Development Innovation Pvt. Ltd. (SoftDevIn), Gulberg Greens, Islamabad, Pakistan.
-                                Email: <a className="text-primary-700 underline" href="mailto:support@softdevin.com">support@softdevin.com</a>.
+                                Email: <a className="text-primary-700 underline" data-contact-method="none" href="mailto:support@softdevin.com">support@softdevin.com</a>.
                             </p>
                         </section>
                     </div>

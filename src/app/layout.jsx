@@ -1,14 +1,29 @@
+import { Inter, Space_Grotesk } from 'next/font/google';
 import '../index.css';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import ClientProviders from '../components/ClientProviders';
 import { Analytics } from '@vercel/analytics/next';
 import { SITE_URL, toJsonLd } from '../lib/seo';
+import { services } from '../data/services';
+
+// Self-hosted by Next.js. CSS and Tailwind reach these fonts through the variables, never by family name.
+const inter = Inter({
+    subsets: ['latin'],
+    display: 'swap',
+    variable: '--font-inter',
+});
+
+const spaceGrotesk = Space_Grotesk({
+    subsets: ['latin'],
+    display: 'swap',
+    variable: '--font-space-grotesk',
+});
 
 export const metadata = {
     metadataBase: new URL(SITE_URL),
     title: {
-        default: 'SoftDevIn - Custom Software Development & AI Solutions Agency',
+        default: 'Custom Software & AI Development Company | SoftDevIn',
         template: '%s | SoftDevIn',
     },
     description: 'Technology-agnostic custom software development agency delivering high-performance web, mobile, cloud architectures, and production-grade AI solutions.',
@@ -38,7 +53,7 @@ export const metadata = {
         },
     },
     openGraph: {
-        title: 'SoftDevIn - Custom Software Development & AI Solutions Agency',
+        title: 'Custom Software & AI Development Company | SoftDevIn',
         description: 'Technology-agnostic custom software development agency delivering high-performance web, mobile, cloud architectures, and production-grade AI solutions.',
         siteName: 'SoftDevIn',
         url: SITE_URL,
@@ -49,13 +64,13 @@ export const metadata = {
                 url: '/opengraph-image.png',
                 width: 1200,
                 height: 630,
-                alt: 'SoftDevIn - Custom Software & AI Development Agency',
+                alt: 'SoftDevIn - Custom software, AI and mobile app development',
             },
         ],
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'SoftDevIn - Custom Software Development & AI Solutions Agency',
+        title: 'Custom Software & AI Development Company | SoftDevIn',
         description: 'Technology-agnostic custom software development agency delivering high-performance web, mobile, cloud architectures, and production-grade AI solutions.',
         images: ['/twitter-image.png'],
     },
@@ -71,7 +86,11 @@ export const metadata = {
         },
     },
     icons: {
-        icon: '/favicon.svg',
+        icon: [
+            { url: '/favicon.ico', sizes: '32x32' },
+            { url: '/favicon.svg', type: 'image/svg+xml' },
+        ],
+        apple: '/apple-touch-icon.png',
     },
 };
 
@@ -79,17 +98,15 @@ export default function RootLayout({ children }) {
     const organizationSchema = {
         '@context': 'https://schema.org',
         '@type': 'ProfessionalService',
+        '@id': `${SITE_URL}/#organization`,
         name: 'SoftDevIn',
         url: SITE_URL,
-        logo: `${SITE_URL}/web-logo1.svg`,
+        foundingDate: '2023',
+        logo: `${SITE_URL}/apple-touch-icon.png`,
         image: `${SITE_URL}/opengraph-image.png`,
         description:
             'Technology-agnostic custom software development agency delivering web, mobile, cloud, and enterprise AI solutions.',
-        sameAs: [
-            'https://www.linkedin.com/company/softdevin',
-            'https://twitter.com/softdevin',
-            'https://github.com/softdevin',
-        ],
+        sameAs: ['https://www.linkedin.com/company/softdevin-limited'],
         address: {
             '@type': 'PostalAddress',
             streetAddress: 'Gulberg Greens',
@@ -127,52 +144,20 @@ export default function RootLayout({ children }) {
         hasOfferCatalog: {
             '@type': 'OfferCatalog',
             name: 'Software Engineering Services',
-            itemListElement: [
-                {
-                    '@type': 'Offer',
-                    itemOffered: {
-                        '@type': 'Service',
-                        name: 'Custom Software Development',
-                        description: 'End-to-end full-stack web and mobile application engineering.',
-                    },
+            itemListElement: services.map((service) => ({
+                '@type': 'Offer',
+                itemOffered: {
+                    '@type': 'Service',
+                    '@id': `${SITE_URL}/services/${service.slug}#service`,
+                    name: service.name,
+                    url: `${SITE_URL}/services/${service.slug}`,
                 },
-                {
-                    '@type': 'Offer',
-                    itemOffered: {
-                        '@type': 'Service',
-                        name: 'AI & Machine Learning Solutions',
-                        description: 'Custom LLM integrations, predictive analytics, and automated AI pipelines.',
-                    },
-                },
-                {
-                    '@type': 'Offer',
-                    itemOffered: {
-                        '@type': 'Service',
-                        name: 'Cloud Infrastructure & DevOps',
-                        description: 'AWS, Azure, GCP infrastructure with Kubernetes, Docker, and CI/CD automation.',
-                    },
-                },
-                {
-                    '@type': 'Offer',
-                    itemOffered: {
-                        '@type': 'Service',
-                        name: 'Dedicated Engineering Teams',
-                        description: 'Pre-vetted senior software engineers to scale client product velocity.',
-                    },
-                },
-            ],
-        },
-        aggregateRating: {
-            '@type': 'AggregateRating',
-            ratingValue: '4.9',
-            reviewCount: '28',
-            bestRating: '5',
-            worstRating: '1',
+            })),
         },
     };
 
     return (
-        <html lang="en">
+        <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
             <body suppressHydrationWarning={true}>
                 <script
                     type="application/ld+json"
