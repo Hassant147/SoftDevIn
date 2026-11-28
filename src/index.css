@@ -586,8 +586,26 @@ button,
   @apply min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-100 text-neutral-900;
 }
 
+/* The header is fixed and transparent at the top, so page tops pad past it. */
+:root {
+  --header-h: 4rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --header-h: 4.75rem;
+  }
+}
+
 .page-hero {
-  @apply relative pt-24 md:pt-32 pb-16 md:pb-24;
+  @apply relative pb-16 md:pb-24;
+  padding-top: calc(var(--header-h) + 5.5rem);
+}
+
+@media (min-width: 768px) {
+  .page-hero {
+    padding-top: calc(var(--header-h) + 6.75rem);
+  }
 }
 
 .page-hero__content {

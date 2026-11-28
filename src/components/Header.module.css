@@ -1,0 +1,592 @@
+/* Header. The motion language is the logo's two circles: they assemble, travel and expand. */
+
+.header {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-glide: cubic-bezier(0.65, 0, 0.35, 1);
+  --ink: #0f172a;
+  --ink-soft: #475569;
+  --focus: #4f46e5;
+
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 50;
+  /* The strip around the floating bar stays click-through. */
+  pointer-events: none;
+  transition: padding 0.55s var(--ease-out);
+}
+
+.header[data-scrolled='true'] {
+  padding: 10px 10px 0;
+}
+
+.header ::selection {
+  background: #ddd6fe;
+  color: var(--ink);
+}
+
+/* ---------- Bar: flat over the page at the top, floating once scrolled ---------- */
+
+.bar {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  max-width: 1200px;
+  height: var(--header-h);
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 3vw, 1.5rem);
+  pointer-events: auto;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background-color: rgb(255 255 255 / 0);
+  box-shadow: 0 16px 36px -20px rgb(15 23 42 / 0), 0 4px 12px -8px rgb(15 23 42 / 0);
+  transition:
+    max-width 0.55s var(--ease-out),
+    height 0.55s var(--ease-out),
+    padding 0.55s var(--ease-out),
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.55s var(--ease-out);
+}
+
+.header[data-scrolled='true'] .bar {
+  max-width: 980px;
+  height: 60px;
+  padding: 0 7px;
+  border-color: rgb(148 163 184 / 0.3);
+  background-color: rgb(255 255 255 / 0.86);
+  box-shadow: 0 16px 36px -20px rgb(15 23 42 / 0.32), 0 4px 12px -8px rgb(15 23 42 / 0.14);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  backdrop-filter: blur(16px) saturate(1.6);
+}
+
+.header[data-open='true'] .bar {
+  border-color: transparent;
+  background-color: rgb(255 255 255 / 0);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ---------- Logo ---------- */
+
+.logo {
+  grid-column: 1;
+  justify-self: start;
+  display: inline-flex;
+  border-radius: 10px;
+  transition: margin 0.55s var(--ease-out);
+}
+
+/* Side padding stays equal so the nav is truly centred; the logo gets its own inset. */
+.header[data-scrolled='true'] .logo {
+  margin-left: 13px;
+}
+
+.logoSvg {
+  display: block;
+  width: auto;
+  height: 36px;
+  aspect-ratio: 112.5 / 30;
+  transition: height 0.55s var(--ease-out);
+}
+
+.header[data-scrolled='true'] .logoSvg {
+  height: 32px;
+}
+
+.orbit {
+  transform-box: view-box;
+  transform-origin: 25.148px 16.875px;
+}
+
+.satellite {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: satellite-arrive 0.8s var(--ease-out) 0.1s both;
+}
+
+@keyframes satellite-arrive {
+  from {
+    transform: translate(-3.3px, 4.35px) scale(0.2);
+  }
+  to {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+/* ---------- Desktop navigation ---------- */
+
+.nav {
+  display: none;
+  grid-column: 2;
+}
+
+.track {
+  position: relative;
+}
+
+.list {
+  display: flex;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.link:hover,
+.link[aria-current='page'] {
+  color: var(--ink);
+}
+
+/* Tint that slides to whichever link the pointer or keyboard is on. */
+.pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 40px;
+  border-radius: 999px;
+  background: rgb(79 70 229 / 0.09);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.pill[data-visible='true'] {
+  opacity: 1;
+}
+
+.pill[data-glide='true'] {
+  transition:
+    opacity 0.2s ease,
+    transform 0.4s var(--ease-out),
+    width 0.4s var(--ease-out);
+}
+
+/* "You are here": the two circles travel separately, so they split in flight and rejoin. */
+.marker {
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  transition: transform 0.5s var(--ease-glide);
+  animation: marker-in 0.3s ease both;
+}
+
+.markerTrail {
+  transition: transform 0.5s var(--ease-glide) 0.03s;
+}
+
+.markerDrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+@keyframes marker-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.planet,
+.moon {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+}
+
+.planet {
+  top: -4px;
+  left: -6.5px;
+  width: 9px;
+  height: 9px;
+  background: radial-gradient(circle at 10% 95%, #5de0e6, #8028ff 100%);
+}
+
+.moon {
+  top: -5.5px;
+  left: -1px;
+  width: 7px;
+  height: 7px;
+  background: linear-gradient(to top, #004aad, #cb6ce6);
+}
+
+/* ---------- Actions ---------- */
+
+.actions {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cta {
+  position: relative;
+  isolation: isolate;
+  display: none;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+  overflow: hidden;
+  padding: 0 6px 0 20px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Sits behind the arrow circle and swells to fill the button. */
+.ctaFill {
+  position: absolute;
+  z-index: -1;
+  top: 6px;
+  right: 6px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #004aad, #8028ff);
+  transition: transform 0.65s var(--ease-out);
+}
+
+.cta:hover .ctaFill,
+.cta:focus-visible .ctaFill,
+.cta[aria-current='page'] .ctaFill {
+  transform: scale(11);
+}
+
+.ctaOrb {
+  position: relative;
+  display: block;
+  width: 32px;
+  height: 32px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(circle at 0% 100%, #5de0e6 -20%, #8028ff 85%);
+}
+
+.ctaArrow {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 16px;
+  height: 16px;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.ctaArrowNext {
+  transform: translateX(-220%);
+}
+
+.cta:hover .ctaArrow,
+.cta:focus-visible .ctaArrow {
+  transform: translateX(220%);
+}
+
+.cta:hover .ctaArrowNext,
+.cta:focus-visible .ctaArrowNext {
+  transform: translateX(0);
+}
+
+.toggle {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgb(148 163 184 / 0.4);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.72);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.toggleLine {
+  position: absolute;
+  left: 13px;
+  width: 16px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.toggleLine:nth-child(1) {
+  top: 17px;
+}
+
+.toggleLine:nth-child(2) {
+  top: 23px;
+}
+
+.toggle[aria-expanded='true'] .toggleLine:nth-child(1) {
+  transform: translateY(3px) rotate(45deg);
+}
+
+.toggle[aria-expanded='true'] .toggleLine:nth-child(2) {
+  transform: translateY(-3px) rotate(-45deg);
+}
+
+.logo:focus-visible,
+.link:focus-visible,
+.cta:focus-visible,
+.toggle:focus-visible,
+.sheetLink:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Mobile menu: a circle that grows out of the toggle ---------- */
+
+.sheet {
+  --reveal-x: calc(100% - 38px);
+  --reveal-y: 32px;
+
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  padding: calc(var(--header-h) + 20px) 1.5rem max(1.5rem, env(safe-area-inset-bottom));
+  background: #fff;
+  pointer-events: auto;
+  visibility: hidden;
+  -webkit-clip-path: circle(0 at var(--reveal-x) var(--reveal-y));
+  clip-path: circle(0 at var(--reveal-x) var(--reveal-y));
+  transition:
+    -webkit-clip-path 0.45s var(--ease-glide),
+    clip-path 0.45s var(--ease-glide),
+    visibility 0s linear 0.45s;
+}
+
+.header[data-open='true'] .sheet {
+  visibility: visible;
+  -webkit-clip-path: circle(150% at var(--reveal-x) var(--reveal-y));
+  clip-path: circle(150% at var(--reveal-x) var(--reveal-y));
+  transition:
+    -webkit-clip-path 0.7s var(--ease-glide),
+    clip-path 0.7s var(--ease-glide),
+    visibility 0s;
+}
+
+.sheetList {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sheetItem,
+.sheetFoot {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.header[data-open='true'] .sheetItem,
+.header[data-open='true'] .sheetFoot {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.45s var(--ease-out) calc(0.14s + var(--i) * 0.045s),
+    transform 0.65s var(--ease-out) calc(0.14s + var(--i) * 0.045s);
+}
+
+.sheetLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+  border-bottom: 1px solid #e9edf5;
+  color: var(--ink-soft);
+  font-family: var(--font-heading);
+  font-size: clamp(1.625rem, 8vw, 2.125rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.sheetLink[aria-current='page'] {
+  color: var(--ink);
+}
+
+.sheetLink svg {
+  width: 20px;
+  height: 20px;
+  color: #94a3b8;
+}
+
+.sheetMark {
+  position: relative;
+  width: 0;
+  height: 0;
+  margin-right: 14px;
+  transform: scale(2.2);
+}
+
+.sheetFoot {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.ctaBlock {
+  display: flex;
+  justify-content: space-between;
+  height: 56px;
+  padding-left: 24px;
+  font-size: 1rem;
+}
+
+.ctaBlock .ctaFill,
+.ctaBlock .ctaOrb {
+  width: 44px;
+  height: 44px;
+}
+
+.ctaBlock .ctaArrow {
+  top: 14px;
+  left: 14px;
+}
+
+.ctaBlock:hover .ctaFill,
+.ctaBlock:focus-visible .ctaFill,
+.ctaBlock[aria-current='page'] .ctaFill {
+  transform: scale(24);
+}
+
+/* The mark, oversized and faint, in the corner of the open menu. */
+.sheetArt {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 240px;
+  height: 300px;
+  overflow: hidden;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.sheetArt span {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+}
+
+.sheetArt span:nth-child(1) {
+  right: -30px;
+  bottom: -70px;
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle at 10% 95%, #5de0e6, #8028ff 100%);
+}
+
+/* Same size ratio and offset as the logo's two circles. */
+.sheetArt span:nth-child(2) {
+  right: -42px;
+  bottom: 10px;
+  width: 195px;
+  height: 195px;
+  background: linear-gradient(to top, #004aad, #cb6ce6);
+}
+
+/* ---------- Breakpoints ---------- */
+
+@media (min-width: 640px) {
+  .actions .cta {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 1024px) {
+  .nav {
+    display: block;
+  }
+
+  .toggle,
+  .sheet {
+    display: none;
+  }
+}
+
+/* ---------- Reduced motion: keep the state changes, drop the travel ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .header .bar,
+  .header .logo,
+  .header .logoSvg,
+  .header .pill,
+  .header .marker,
+  .header .ctaFill,
+  .header .ctaArrow,
+  .header .toggleLine {
+    transition-duration: 0.01ms;
+    transition-delay: 0s;
+  }
+
+  .satellite {
+    animation: none;
+  }
+
+  .header .sheet,
+  .header[data-open='true'] .sheet {
+    -webkit-clip-path: none;
+    clip-path: none;
+  }
+
+  .header .sheet {
+    opacity: 0;
+    transition:
+      opacity 0.2s ease,
+      visibility 0s linear 0.2s;
+  }
+
+  .header[data-open='true'] .sheet {
+    opacity: 1;
+    transition: opacity 0.2s ease;
+  }
+
+  .header .sheetItem,
+  .header .sheetFoot {
+    transform: none;
+    transition: none;
+  }
+
+  .header[data-open='true'] .sheetItem,
+  .header[data-open='true'] .sheetFoot {
+    opacity: 1;
+    transition: none;
+  }
+}

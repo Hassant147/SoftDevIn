@@ -35,7 +35,7 @@ const BlogPostContent = ({ post }) => {
                     <div className="absolute right-10 -bottom-10 w-80 h-80 bg-accent-purple/20 rounded-full blur-3xl opacity-70" />
                 </div>
 
-                <div className="relative w-[92%] mx-auto max-w-5xl pt-20 pb-14 space-y-6">
+                <div className="relative w-[92%] mx-auto max-w-5xl pt-[calc(var(--header-h)+4.5rem)] pb-14 space-y-6">
                     <div className="flex items-center gap-3 text-sm text-slate-600">
                         <Link href="/blog" className="inline-flex items-center gap-2 text-primary-700 font-semibold">
                             <FiArrowLeft /> Back to blog

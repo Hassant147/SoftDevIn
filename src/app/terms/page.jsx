@@ -33,7 +33,7 @@ export default function Page() {
             />
             <div className="page-wrapper">
                 {/* TODO legal review: these website terms are a template and must be reviewed by qualified counsel before publication. */}
-                <section className="content-container pt-24 md:pt-32 pb-24">
+                <section className="content-container pt-[calc(var(--header-h)+5.5rem)] md:pt-[calc(var(--header-h)+6.75rem)] pb-24">
                     <div className="max-w-3xl mx-auto space-y-8 text-neutral-700 leading-relaxed">
                         <header className="space-y-3">
                             <h1 className="text-3xl md:text-4xl font-bold text-slate-900">Terms of Use</h1>

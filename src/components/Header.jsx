@@ -1,18 +1,86 @@
 'use client';
 
-// src/components/Header.jsx - Updated for Next.js
-import React, { useEffect, useState } from 'react';
+// src/components/Header.jsx
+import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-// import logo from '../assets/web-logo.svg'; // Removed for Next.js best practices
-// Import Image if we want to optimize later, but generic img is fine for now with unoptimized config
+import { FiArrowRight, FiArrowUpRight } from 'react-icons/fi';
+import BrandLogo, { LOGO_SATELLITE, LOGO_VIEWBOX } from './BrandLogo';
+import styles from './Header.module.css';
+
+const NAV_ITEMS = [
+  { label: 'Home', path: '/' },
+  { label: 'Work', path: '/work' },
+  { label: 'Blog', path: '/blog' },
+  { label: 'About', path: '/about' },
+  { label: 'Careers', path: '/careers' },
+  { label: 'Technologies', path: '/technologies' },
+];
+
+const CTA_PATH = '/custom-order';
+
+// A section stays marked on its child pages (e.g. /blog/some-post marks Blog).
+const isCurrent = (pathname, path) =>
+  path === '/' ? pathname === '/' : pathname === path || pathname.startsWith(`${path}/`);
+
+const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const subscribeToScroll = (onChange) => {
+  window.addEventListener('scroll', onChange, { passive: true });
+  return () => window.removeEventListener('scroll', onChange);
+};
+const getScrolled = () => window.scrollY > 24;
+const getServerScrolled = () => false;
+
+const StartProject = ({ block = false, current, onClick }) => (
+  <Link
+    href={CTA_PATH}
+    onClick={onClick}
+    aria-current={current ? 'page' : undefined}
+    className={block ? `${styles.cta} ${styles.ctaBlock}` : styles.cta}
+  >
+    <span className={styles.ctaFill} />
+    Start project
+    <span className={styles.ctaOrb}>
+      <FiArrowRight className={styles.ctaArrow} />
+      <FiArrowRight className={`${styles.ctaArrow} ${styles.ctaArrowNext}`} />
+    </span>
+  </Link>
+);
 
 const Header = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
+  const scrolled = useSyncExternalStore(subscribeToScroll, getScrolled, getServerScrolled);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [boxes, setBoxes] = useState(null);
+  const [pill, setPill] = useState({ path: null, visible: false, glide: false });
 
-  const toggleMenu = () => setIsMenuOpen((prev) => !prev);
+  const headerRef = useRef(null);
+  const toggleRef = useRef(null);
+  const sheetRef = useRef(null);
+  const trackRef = useRef(null);
+  const linkRefs = useRef(new Map());
+  const logoRef = useRef(null);
+  const orbitRef = useRef(null);
+  const satelliteRef = useRef(null);
+  const leadRef = useRef(null);
+  const trailRef = useRef(null);
+  const hasLaunched = useRef(false);
+
+  const activePath = NAV_ITEMS.find(({ path }) => isCurrent(pathname, path))?.path;
+  const activeBox = boxes?.[activePath];
+  const markerX = activeBox?.width ? activeBox.left + activeBox.width / 2 : null;
+  const pillBox = boxes?.[pill.path];
+
   const closeMenu = () => setIsMenuOpen(false);
+
+  const toggleMenu = () => {
+    // The menu grows from wherever the toggle currently is.
+    const rect = toggleRef.current.getBoundingClientRect();
+    sheetRef.current.style.setProperty('--reveal-x', `${rect.left + rect.width / 2}px`);
+    sheetRef.current.style.setProperty('--reveal-y', `${rect.top + rect.height / 2}px`);
+    setIsMenuOpen((open) => !open);
+  };
 
   // Close the mobile menu when the route changes (adjust state during render, no effect needed)
   const [menuPathname, setMenuPathname] = useState(pathname);
@@ -21,127 +89,237 @@ const Header = () => {
     setIsMenuOpen(false);
   }
 
-  // While the mobile menu is open: close on Escape and lock body scroll
+  // While the mobile menu is open: lock scroll, keep focus in the header, close on Escape or desktop width
   useEffect(() => {
     if (!isMenuOpen) return undefined;
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
+    const header = headerRef.current;
+    const outside = Array.from(header.parentElement.children).filter((el) => el !== header && !el.inert);
+    outside.forEach((el) => {
+      el.inert = true;
+    });
+
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         setIsMenuOpen(false);
+        toggleRef.current?.focus();
       }
     };
     document.addEventListener('keydown', handleKeyDown);
 
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const handleDesktop = (event) => {
+      if (event.matches) setIsMenuOpen(false);
+    };
+    desktop.addEventListener('change', handleDesktop);
+
     return () => {
       document.body.style.overflow = previousOverflow;
+      outside.forEach((el) => {
+        el.inert = false;
+      });
       document.removeEventListener('keydown', handleKeyDown);
+      desktop.removeEventListener('change', handleDesktop);
     };
   }, [isMenuOpen]);
 
-  const navItems = [
-    { link: 'Home', path: '/' },
-    { link: 'Work', path: '/work' },
-    { link: 'Blog', path: '/blog' },
-    { link: 'About', path: '/about' },
-    { link: 'Careers', path: '/careers' },
-    { link: 'Technologies', path: '/technologies' },
-    { link: 'Get Started', path: '/custom-order' },
-  ];
+  // Measure the desktop links so the hover tint and the marker can travel between them.
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return undefined;
+
+    const links = linkRefs.current;
+    const observer = new ResizeObserver(() => {
+      const next = {};
+      links.forEach((link, path) => {
+        next[path] = { left: link.offsetLeft, width: link.offsetWidth };
+      });
+      setBoxes(next);
+    });
+    observer.observe(track);
+    links.forEach((link) => observer.observe(link));
+    return () => observer.disconnect();
+  }, []);
+
+  // Once per page load, the marker leaves the logo and lands under the current page.
+  useEffect(() => {
+    if (!boxes || hasLaunched.current) return;
+    hasLaunched.current = true;
+    if (markerX === null || prefersReducedMotion()) return;
+
+    const logo = logoRef.current.getBoundingClientRect();
+    const track = trackRef.current.getBoundingClientRect();
+    const fromX = logo.left + (LOGO_SATELLITE.x / LOGO_VIEWBOX.width) * logo.width - track.left;
+    const fromY = logo.top + (LOGO_SATELLITE.y / LOGO_VIEWBOX.height) * logo.height - (track.bottom - 4);
+
+    [leadRef.current, trailRef.current].forEach((marker, index) => {
+      const timing = { duration: 800, delay: 650 + index * 45, fill: 'backwards' };
+      // No end keyframe: the marker lands wherever the link is by then (fonts can still be loading).
+      marker.animate([{ transform: `translateX(${fromX}px)`, offset: 0 }], {
+        ...timing,
+        easing: 'cubic-bezier(0.65, 0, 0.35, 1)',
+      });
+      marker.firstChild.animate(
+        [
+          { transform: `translateY(${fromY}px) scale(2)`, opacity: 0 },
+          { opacity: 1, offset: 0.15 },
+          { transform: 'translateY(0) scale(1)', opacity: 1 },
+        ],
+        { ...timing, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+      );
+    });
+  }, [boxes, markerX]);
+
+  // Hovering the logo sends its small circle once around the big one.
+  const swirlLogo = () => {
+    const orbit = orbitRef.current;
+    if (!orbit || prefersReducedMotion() || orbit.getAnimations().length) return;
+
+    const timing = { duration: 900, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' };
+    orbit.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], timing);
+    satelliteRef.current.animate(
+      [{ transform: 'scale(1)' }, { transform: 'scale(0.58)', offset: 0.5 }, { transform: 'scale(1)' }],
+      timing,
+    );
+  };
+
+  const showPill = (path) => setPill((current) => ({ path, visible: true, glide: current.visible }));
+  const hidePill = () => setPill((current) => ({ ...current, visible: false }));
 
   return (
-    <header className="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-200 shadow-sm">
-      <div className="w-full max-w-[1200px] mx-auto px-4 md:px-6">
-        <nav className="flex items-center justify-between py-2">
-          <Link href="/" className="flex items-center gap-3">
-            <img src="/web-logo.svg" alt="SoftDevIn Logo" className="h-9 w-auto" width="150" height="40" />
-            {/* <span className="hidden sm:inline-flex text-sm font-semibold text-slate-900 tracking-wide">
-              SoftDevIn
-            </span> */}
-          </Link>
+    <header ref={headerRef} className={styles.header} data-scrolled={scrolled} data-open={isMenuOpen}>
+      <div className={styles.bar}>
+        <Link
+          href="/"
+          onClick={closeMenu}
+          onPointerEnter={swirlLogo}
+          onFocus={swirlLogo}
+          className={styles.logo}
+        >
+          <BrandLogo
+            svgRef={logoRef}
+            className={styles.logoSvg}
+            orbitRef={orbitRef}
+            orbitClassName={styles.orbit}
+            satelliteRef={satelliteRef}
+            satelliteClassName={styles.satellite}
+          />
+        </Link>
 
-          <ul className="hidden lg:flex items-center gap-2">
-            {navItems.map(({ link, path }) => {
-              const isActive = pathname === path;
-              return (
+        <nav className={styles.nav} aria-label="Primary">
+          <div
+            ref={trackRef}
+            className={styles.track}
+            onPointerLeave={hidePill}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) hidePill();
+            }}
+          >
+            <ul className={styles.list}>
+              {NAV_ITEMS.map(({ label, path }) => (
                 <li key={path}>
                   <Link
+                    ref={(node) => {
+                      if (node) linkRefs.current.set(path, node);
+                      else linkRefs.current.delete(path);
+                    }}
                     href={path}
-                    className={`px-3 py-2 text-sm font-semibold transition-colors border-b-2 inline-flex ${isActive
-                      ? 'text-slate-900 border-primary-500'
-                      : 'text-slate-600 border-transparent hover:text-slate-900 hover:border-primary-200'
-                      }`}
+                    aria-current={activePath === path ? 'page' : undefined}
+                    onPointerEnter={() => showPill(path)}
+                    onFocus={() => showPill(path)}
+                    className={styles.link}
                   >
-                    {link}
+                    {label}
                   </Link>
                 </li>
-              );
-            })}
-          </ul>
+              ))}
+            </ul>
 
-          <div className="flex items-center gap-3">
-            <Link
-              href="/custom-order"
-              className="hidden md:inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-primary-500 to-primary-700 text-white px-4 py-2 text-sm font-semibold transition-transform hover:-translate-y-0.5 shadow-md"
-            >
-              Start project
-            </Link>
+            {pillBox && (
+              <span
+                className={styles.pill}
+                data-visible={pill.visible}
+                data-glide={pill.glide}
+                style={{ width: pillBox.width, transform: `translateX(${pillBox.left}px)` }}
+              />
+            )}
 
-            <button
-              onClick={toggleMenu}
-              className="lg:hidden inline-flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-lg border border-slate-200 text-slate-900 hover:bg-slate-100"
-              aria-label="Toggle navigation menu"
-              aria-expanded={isMenuOpen}
-              aria-controls="mobile-navigation"
-              type="button"
-            >
-              <span
-                className={`block w-5 h-0.5 bg-current transition-all ${isMenuOpen ? 'rotate-45 translate-y-[6px]' : ''}`}
-              />
-              <span
-                className={`block w-5 h-0.5 bg-current transition-all ${isMenuOpen ? 'opacity-0' : ''}`}
-              />
-              <span
-                className={`block w-5 h-0.5 bg-current transition-all ${isMenuOpen ? '-rotate-45 -translate-y-[6px]' : ''}`}
-              />
-            </button>
+            {markerX !== null && (
+              <>
+                <span ref={leadRef} className={styles.marker} style={{ transform: `translateX(${markerX}px)` }}>
+                  <span className={styles.markerDrop}>
+                    <span className={styles.planet} />
+                  </span>
+                </span>
+                <span
+                  ref={trailRef}
+                  className={`${styles.marker} ${styles.markerTrail}`}
+                  style={{ transform: `translateX(${markerX}px)` }}
+                >
+                  <span className={styles.markerDrop}>
+                    <span className={styles.moon} />
+                  </span>
+                </span>
+              </>
+            )}
           </div>
         </nav>
 
-        {/* Always rendered so aria-controls always points at an existing element; hidden when closed */}
-        <div
-          id="mobile-navigation"
-          hidden={!isMenuOpen}
-          className="lg:hidden mt-2 rounded-2xl border border-slate-200 bg-white shadow-lg backdrop-blur-xl overflow-hidden"
-        >
-          <ul className="flex flex-col divide-y divide-slate-200">
-            {navItems.map(({ link, path }) => {
-              const isActive = pathname === path;
-              return (
-                <li key={path}>
-                  <Link
-                    href={path}
-                    onClick={closeMenu}
-                    className={`block px-4 py-3 text-sm font-semibold transition-colors ${isActive ? 'bg-primary-50 text-primary-700' : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
-                      }`}
-                  >
-                    {link}
-                  </Link>
-                </li>
-              );
-            })}
+        <div className={styles.actions}>
+          <StartProject current={pathname === CTA_PATH} />
+
+          <button
+            ref={toggleRef}
+            onClick={toggleMenu}
+            className={styles.toggle}
+            aria-label="Toggle navigation menu"
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-navigation"
+            type="button"
+          >
+            <span className={styles.toggleLine} />
+            <span className={styles.toggleLine} />
+          </button>
+        </div>
+      </div>
+
+      {/* Always rendered so aria-controls always points at an existing element; invisible when closed */}
+      <div ref={sheetRef} id="mobile-navigation" className={styles.sheet}>
+        <nav aria-label="Mobile">
+          <ul className={styles.sheetList}>
+            {NAV_ITEMS.map(({ label, path }, index) => (
+              <li key={path} className={styles.sheetItem} style={{ '--i': index }}>
+                <Link
+                  href={path}
+                  onClick={closeMenu}
+                  aria-current={activePath === path ? 'page' : undefined}
+                  className={styles.sheetLink}
+                >
+                  {label}
+                  {activePath === path ? (
+                    <span className={styles.sheetMark}>
+                      <span className={styles.planet} />
+                      <span className={styles.moon} />
+                    </span>
+                  ) : (
+                    <FiArrowUpRight />
+                  )}
+                </Link>
+              </li>
+            ))}
           </ul>
-          <div className="p-4 border-t border-slate-200">
-            <Link
-              href="/custom-order"
-              onClick={closeMenu}
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-primary-500 to-primary-700 text-white px-4 py-3 text-sm font-semibold shadow-md"
-            >
-              Start project
-            </Link>
-          </div>
+        </nav>
+
+        <div className={styles.sheetFoot} style={{ '--i': NAV_ITEMS.length }}>
+          <StartProject block current={pathname === CTA_PATH} onClick={closeMenu} />
+        </div>
+
+        <div className={styles.sheetArt}>
+          <span />
+          <span />
         </div>
       </div>
     </header>
