@@ -15,7 +15,7 @@ const PlayBanner = () => (
             </div>
             <Link
                 href="/games/mission-launch"
-                className="inline-flex min-h-[48px] shrink-0 items-center gap-2 rounded-2xl bg-gradient-to-r from-fuchsia-500 via-violet-500 to-cyan-500 px-6 font-bold text-white shadow-[0_0_25px_rgba(167,139,250,0.5)] transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+                className="inline-flex min-h-[48px] shrink-0 items-center gap-2 rounded-2xl bg-gradient-to-r from-primary-500 to-primary-700 px-6 font-bold text-white shadow-md shadow-primary-500/30 transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
             >
                 Play Mission: Launch
                 <FiArrowRight className="h-4 w-4" aria-hidden="true" />
