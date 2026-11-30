@@ -7,6 +7,8 @@ import EngagementSteps from './EngagementSteps';
 import ServiceLinkCard from './ServiceLinkCard';
 import ServiceCta from './ServiceCta';
 import { getService } from '../../data/services';
+import { blogPosts } from '../../data/blogPosts';
+import { demos } from '../../data/demos';
 
 const headingClass = 'text-2xl md:text-3xl font-heading font-bold text-slate-900 mb-6';
 const cardClass = 'bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm';
@@ -30,6 +32,40 @@ const Section = ({ id, title, white = false, children }) => (
         </div>
     </section>
 );
+
+// Demos and articles that point to this service. Renders nothing when there are none.
+const ReadingList = ({ slug }) => {
+    const items = [
+        ...demos
+            .filter((demo) => demo.service.slug === slug)
+            .map((demo) => ({ href: `/demos/${demo.slug}`, kind: 'Sample demo', title: demo.title })),
+        ...blogPosts
+            .filter((post) => post.relatedService?.slug === slug)
+            .map((post) => ({ href: `/blog/${post.slug}`, kind: 'Article', title: post.title })),
+    ];
+
+    if (items.length === 0) {
+        return null;
+    }
+
+    return (
+        <Section id="reading-heading" title="Read and try">
+            <ul className="grid sm:grid-cols-2 gap-4">
+                {items.map((item) => (
+                    <li key={item.href}>
+                        <Link
+                            href={item.href}
+                            className="block h-full bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:border-primary-300 hover:shadow-md transition"
+                        >
+                            <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-primary-700 mb-2">{item.kind}</span>
+                            <span className="font-semibold text-slate-900">{item.title}</span>
+                        </Link>
+                    </li>
+                ))}
+            </ul>
+        </Section>
+    );
+};
 
 const ServiceDetail = ({ service }) => (
     <article className="page-wrapper">
@@ -136,6 +172,8 @@ const ServiceDetail = ({ service }) => (
                 ))}
             </div>
         </Section>
+
+        <ReadingList slug={service.slug} />
 
         <section className="py-12 md:py-16" aria-labelledby="related-heading">
             <div className="content-container">

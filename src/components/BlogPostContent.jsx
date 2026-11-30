@@ -8,6 +8,24 @@ import { blogPosts, TEAM_AUTHOR } from '../data/blogPosts';
 const formatDate = (date) =>
     new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
+// The two closest articles, plus the next one in the list so every article is linked from another.
+const getRelatedPosts = (post) => {
+    const total = blogPosts.length;
+    const index = blogPosts.findIndex((item) => item.slug === post.slug);
+    const next = blogPosts[(index + 1) % total];
+    const score = (item) =>
+        (post.relatedService && item.relatedService?.slug === post.relatedService.slug ? 3 : 0) +
+        (item.category === post.category ? 2 : 0) +
+        item.tags.filter((tag) => post.tags.includes(tag)).length;
+    // Ties go to the nearest article after this one, which spreads links across the list.
+    const distance = (item) => (blogPosts.indexOf(item) - index + total) % total;
+    const closest = blogPosts
+        .filter((item) => item.slug !== post.slug && item.slug !== next.slug)
+        .sort((a, b) => score(b) - score(a) || distance(a) - distance(b))
+        .slice(0, 2);
+    return [...closest, next];
+};
+
 const BlogPostContent = ({ post }) => {
     const [copied, setCopied] = useState(false);
     const slug = post.slug;
@@ -25,7 +43,7 @@ const BlogPostContent = ({ post }) => {
         }
     };
 
-    const relatedPosts = blogPosts.filter((item) => item.slug !== post.slug).slice(0, 3);
+    const relatedPosts = getRelatedPosts(post);
 
     return (
         <div className="bg-gradient-to-b from-slate-50 via-white to-slate-100 text-neutral-900">

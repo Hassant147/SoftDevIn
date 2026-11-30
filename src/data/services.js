@@ -522,9 +522,9 @@ export const services = [
   {
     slug: 'app-rescue-and-code-audit',
     name: 'App rescue and code audit',
-    metaTitle: 'App Rescue and Code Audit Services',
+    metaTitle: 'App Rescue and Code Audit for AI-Built Apps',
     metaDescription:
-      'Take over an app whose developer has left, or find the risks in an AI-built app before real users rely on it. A paid code audit first, then a fix-or-rebuild plan.',
+      'Take over an app whose developer has left, or check an AI-built app before real users rely on it. Starts with a paid code audit and a fix-or-rebuild plan.',
     updated: '2026-11-29',
     summary: 'A code audit and takeover for stalled projects and for apps built with AI tools that now need to be dependable.',
     intro:
